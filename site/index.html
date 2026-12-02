@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sthiti: a model that keeps learning, checked at every step</title>
-<meta name="description" content="A frozen 27B model went from 74.2% to 85.0% on 12,288 questions it had never seen, after five checked lessons, with no retraining and no change on GPQA, MMLU-Pro or HLE.">
+<title>Sthiti: a training method beyond fine-tuning</title>
+<meta name="description" content="A training method beyond fine-tuning, with no weight changed. A frozen 27B model went from 74.2% to 85.0% on 12,288 questions it had never seen, after five checked lessons, with no retraining and no change on GPQA, MMLU-Pro or HLE.">
 <meta property="og:title" content="Sthiti: a model that keeps learning, checked at every step">
 <meta property="og:description" content="Sthiti's first result: 74.2% to 85.0% on 12,288 unseen questions after five checked lessons, no retraining, other subjects unchanged.">
 <meta property="og:type" content="article">
@@ -23,10 +23,11 @@
 
 <main><article class="wrap">
   <div class="eyebrow">Sthiti · an open project on safe superintelligence</div>
-  <h1>A model that keeps learning, checked at every step</h1>
+  <h1>A training method beyond fine-tuning</h1>
   <div class="meta">Nandakishor M · Embedding Space · 2 December 2026</div>
 
-  <p class="lede">On 2 December 2026 an open 27 billion parameter language model, Qwen3.8-27B, answered
+  <p class="lede">Sthiti trains a frozen language model without changing a single weight: every lesson it learns
+  is checked before it is kept, works only on its own subject, and can be removed. On 2 December 2026 an open 27 billion parameter language model, Qwen3.8-27B, answered
   85.0% of 12,288 physics and biology questions it had never seen, against 74.2% for the same model as
   released. It got there by absorbing five lessons from checked results while in use, without a single
   step of retraining, and its scores on GPQA Diamond, MMLU-Pro and HLE did not move. This page describes
@@ -58,6 +59,24 @@
     <div class="card"><strong>Every lesson stays separate</strong><p>Each one can be listed, tested on its
     own and removed, so what the model learned can always be audited and undone.</p></div>
   </div>
+
+  <h2>Beyond fine-tuning</h2>
+  <p>Fine-tuning changes weights that every behaviour of the model passes through, so what it learned can only be
+  checked as a whole. Sthiti never touches a weight.</p>
+  <div class="table-scroll"><table class="data">
+    <thead><tr><th></th><th>Fine-tuning</th><th>Sthiti</th></tr></thead>
+    <tbody>
+      <tr><td>What changes</td><td>The weights</td><td>No weight; small lessons act inside the model</td></tr>
+      <tr><td>How it is fitted</td><td>Gradient descent, many steps</td><td>Closed form; the fit takes seconds</td></tr>
+      <tr><td>Checked</td><td>As a whole, after training</td><td>Each lesson, before it is kept</td></tr>
+      <tr><td>Where it acts</td><td>Everywhere</td><td>Only on the subject it was learned on</td></tr>
+      <tr><td>Undo</td><td>Retrain, or restore old weights</td><td>Remove the lesson</td></tr>
+      <tr><td>New knowledge</td><td>Can add it</td><td>Cannot: it uses what the model already knows</td></tr>
+      <tr><td>Kinds of output</td><td>Any</td><td>Multiple choice, for now</td></tr>
+    </tbody>
+  </table></div>
+  <p>"Beyond" means the rows above, not more accuracy: Sthiti has not yet been compared with fine-tuning on the same
+  data.</p>
 
   <h2>How it works</h2>
   <p>The model answers a multiple-choice question in one pass. From that same pass, Sthiti reads the model's
