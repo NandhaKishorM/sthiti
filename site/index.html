@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sthiti: a model that keeps learning, checked at every step</title>
+<meta name="description" content="A frozen 27B model went from 74.2% to 85.0% on 12,288 questions it had never seen, after five checked lessons, with no retraining and no change on GPQA, MMLU-Pro or HLE.">
+<meta property="og:title" content="Sthiti: a model that keeps learning, checked at every step">
+<meta property="og:description" content="Sthiti's first result: 74.2% to 85.0% on 12,288 unseen questions after five checked lessons, no retraining, other subjects unchanged.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sthiti.embedding.in/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 104 64" width="34" height="21" aria-hidden="true"><line x1="6" y1="28.5" x2="98" y2="28.5" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/><path d="M 6 56 C 13 56, 17 9, 30 9 C 41 9, 42 35, 52 35 C 60 35, 62 23, 70 23 C 77 23, 78 28.5, 85 28.5 L 88 28.5" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="28.5" r="8" fill="var(--ink)"/></svg>Sthiti<span>from Embedding Space</span></a>
+  <nav class="site"><a href="https://github.com/NandhaKishorM/sthiti">GitHub</a><a href="https://embedding.in">Embedding Space</a></nav>
+</div></header>
+
+<main><article class="wrap">
+  <div class="eyebrow">Sthiti · an open project on safe superintelligence</div>
+  <h1>A model that keeps learning, checked at every step</h1>
+  <div class="meta">Nandakishor M · Embedding Space · 2 December 2026</div>
+
+  <p class="lede">On 2 December 2026 an open 27 billion parameter language model, Qwen3.8-27B, answered
+  85.0% of 12,288 physics and biology questions it had never seen, against 74.2% for the same model as
+  released. It got there by absorbing five lessons from checked results while in use, without a single
+  step of retraining, and its scores on GPQA Diamond, MMLU-Pro and HLE did not move. This page describes
+  what Sthiti is, what it has achieved, what it cannot do yet, and what comes next.</p>
+
+  <h2>Why a model should keep learning</h2>
+  <p>A language model stops learning the day it is released. Whatever it gets wrong on Monday it will get
+  wrong on Tuesday, and the only way to teach it is to train it again: slow, expensive, and able to break
+  skills it already had. I think that is the wrong shape for systems we expect to become more capable than
+  we are. A model on that path has to keep learning from what happens to it. And a model that keeps
+  learning has to be checked at every step, because a change nobody verified is a change nobody can
+  trust.</p>
+  <p>Sthiti is the start of an open project on safe superintelligence at Embedding Space, and it begins
+  with the narrow version of that question: can a model keep learning in use, inside its own computation,
+  with each change verified before it is kept?</p>
+
+  <h2>What Sthiti does</h2>
+  <p>Sthiti watches how the model works through each question, learns from questions whose answers are
+  known, and writes what it learns back into the model as small lessons. A lesson carries only the part
+  the model is missing, applies only to the subject it was learned on, and is kept only when it passes a
+  test on questions it has never seen. As more questions arrive, Sthiti learns again on top of the model
+  it has already changed, and adds the next lesson.</p>
+  <p>Three commitments shape it.</p>
+  <div class="cards">
+    <div class="card"><strong>No retraining</strong><p>No gradient descent, no fine-tuning run. Lessons
+    are computed directly and take minutes.</p></div>
+    <div class="card"><strong>No unchecked change</strong><p>A lesson enters the model only if it fixes
+    clearly more answers than it breaks, and does not hurt other subjects.</p></div>
+    <div class="card"><strong>Every lesson stays separate</strong><p>Each one can be listed, tested on its
+    own and removed, so what the model learned can always be audited and undone.</p></div>
+  </div>
+
+  <h2>How it works</h2>
+  <p>The model answers a multiple-choice question in one pass. From that same pass, Sthiti reads the model's
+  internal state just after it read each answer option, and fits three small probes on those states, in closed form
+  with no training run: one says whether the option is right, one predicts whether the model is about to pick it,
+  and one says whether the question belongs to the subject being learned.</p>
+  <p>A lesson then nudges each option's state in the one direction the model's answer actually responds to, which
+  Sthiti measures rather than guesses. The nudge is the difference between "right" and "will be picked", so it is zero
+  wherever the model already gets it right, and it fades out on other subjects. A lesson is a few multiplications
+  per option, stored on its own, and it is kept only if, on 2,400 questions never learned from, it fixes clearly
+  more answers than it breaks and leaves other subjects alone. The full method and the code are on
+  <a href="https://github.com/NandhaKishorM/sthiti">GitHub</a>.</p>
+
+  <h2>What it achieved</h2>
+  <p>I gave the model a world of physics and biology questions with known answers that doubled every round,
+  from 384 new questions in the first round to 12,288 in the sixth. Each round's new questions were scored
+  before Sthiti had learned anything from them, so every number below is on questions the system had never
+  seen. "With Sthiti" is the model answering alone, with nothing beside it.</p>
+
+  <figure class="chart">
+    <div class="chart-title">Accuracy on each round's new questions</div>
+    <div class="chart-sub">Every row is a different set of questions; the gap is what the model learned.</div>
+    <div class="legend"><span><i style="background:var(--series-before)"></i>Model as released</span><span><i style="background:var(--series-after)"></i>Model with Sthiti, alone</span></div>
+    <div class="chart-box" data-chart="dumbbell"><div class="tip" role="status" aria-live="polite"></div></div>
+    <figcaption>Qwen3.8-27B on one NVIDIA B200. Hover or focus a round for its numbers; the table below
+    has them all.</figcaption>
+  </figure>
+
+  <div class="table-scroll"><table class="data">
+    <thead><tr><th>Round</th><th>New questions</th><th>As released</th><th>With Sthiti</th><th>Lessons inside</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>384</td><td>78.6%</td><td>78.6%</td><td>0</td></tr>
+      <tr><td>2</td><td>768</td><td>72.5%</td><td>77.2% (+4.7)</td><td>1</td></tr>
+      <tr><td>3</td><td>1,536</td><td>73.1%</td><td>80.9% (+7.8)</td><td>2</td></tr>
+      <tr><td>4</td><td>3,072</td><td>73.3%</td><td>81.5% (+8.2)</td><td>3</td></tr>
+      <tr><td>5</td><td>6,144</td><td>75.5%</td><td>84.6% (+9.1)</td><td>4</td></tr>
+      <tr><td>6</td><td>12,288</td><td>74.2%</td><td class="strong">85.0% (+10.8)</td><td>5</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Learning that stays in its own lane matters as much as learning at all, so every round also measured
+  three benchmarks Sthiti never learned from. Through all five lessons they stayed within the few
+  questions that separate two identical runs on this hardware:</p>
+  <div class="table-scroll"><table class="data">
+    <thead><tr><th>Benchmark</th><th>Before</th><th>After five lessons</th></tr></thead>
+    <tbody>
+      <tr><td>GPQA Diamond (198 questions)</td><td>48.0%</td><td>47.5%</td></tr>
+      <tr><td>MMLU-Pro (560 questions)</td><td>60.2%</td><td>60.0%</td></tr>
+      <tr><td>HLE, multiple choice (142 questions)</td><td>14.1%</td><td>14.8%</td></tr>
+    </tbody>
+  </table></div>
+  <p>In the sixth round no lesson passed its test. By then the model was at 85.0% and its learner at
+  86.1%, so there was almost nothing left to move in, and Sthiti stopped rather than force a change. That
+  is the behaviour I want from a system like this.</p>
+
+  <h2>What did not work</h2>
+  <p>The record keeps the unfavourable results, because they explain the design. Over two days I tried and
+  measured several other ways of getting the same learning into the model.</p>
+  <ul>
+    <li>Writing corrections straight into the weights stored every answer it was given and never helped a
+    new question.</li>
+    <li>Nudging the model in the most obvious direction broke more answers than it fixed, in every round and
+    at every strength I tried.</li>
+    <li>The first version that did carry learning into the model stalled after two lessons and cost seven
+    points on GPQA, because it acted on every question, including the ones it knew nothing about.</li>
+  </ul>
+  <p>Sthiti is what remained once each of those failures was understood.</p>
+
+  <h2>What it cannot do yet</h2>
+  <ul>
+    <li>It works on multiple-choice questions only. A version that changes the model's weights directly,
+    for any kind of answer, is the next step.</li>
+    <li>It cannot take the model past what its learner knows, and it does not add knowledge the model never
+    had: it moves knowledge the model half had into its answers.</li>
+    <li>Each lesson added less than the one before. The learning is steady, not accelerating.</li>
+    <li>This is one model, two generated subjects and one run. It is not superintelligence and not evidence
+    of it. It is evidence that a model can keep learning in use, inside itself, under a check.</li>
+  </ul>
+
+  <h2>What comes next</h2>
+  <ol>
+    <li><strong>A true weight change.</strong> Write lessons into the model's weights so Sthiti works for
+    any kind of answer, not only multiple choice.</li>
+    <li><strong>Learning that does not stop.</strong> Many subjects added round after round, with the total
+    rising and every earlier subject holding.</li>
+    <li><strong>Raising its own ceiling.</strong> Test whether each round makes the model easier to learn
+    from, which would be the first sign of learning that speeds itself up.</li>
+    <li><strong>Head-to-head comparisons</strong> with the closest published methods, on the same model and
+    data, and on a second model.</li>
+    <li><strong>Real decisions.</strong> Run Sthiti for weeks on pick-one-option decisions in production.</li>
+    <li><strong>A public record for every lesson</strong>: what it fixed, what it broke, where it applies,
+    and how to undo it. Safety starts with knowing what changed.</li>
+  </ol>
+
+  <h2>Why "Sthiti"</h2>
+  <p>Sthiti is Sanskrit for a steady, settled state. The aim is a model that keeps learning without losing
+  its balance.</p>
+
+  <h2>Availability</h2>
+  <p>Sthiti is open source under the Apache 2.0 license: the method, the code, every result and log, and the
+  record of what did not work are at <a href="https://github.com/NandhaKishorM/sthiti">github.com/NandhaKishorM/sthiti</a>.
+  Issues and pull requests are welcome; for anything else, <a href="https://embedding.in/contact">embedding.in/contact</a>.</p>
+</article></main>
+
+<footer class="site"><div class="wrap">Sthiti is an open project on safe superintelligence from
+<a href="https://embedding.in">Embedding Space</a>.</div></footer>
+<script src="/chart.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0          # gitleaks needs history to scan every commit in the PR
+      - name: gitleaks (commits)
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # The action scans only the commits of this push or PR; this pass scans every file in the tree, so a secret
+      # that entered earlier and is still present is caught too.
+      - name: gitleaks (working tree)
+        run: |
+          VER=8.30.1
+          # Digest of gitleaks_${VER}_linux_x64.tar.gz from the v${VER} release, cross-checked against its checksums.txt.
+          SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          curl -sSL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks dir . --no-banner --redact --exit-code 1
+
+  unsafe:
+    name: no unsafe deserialization
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: No pickle, marshal, eval or exec on data; torch.load only with weights_only=True
+        run: |
+          if grep -rnE "pickle\.loads?\(|marshal\.loads?\(|(^|[^.a-z_])eval\(|(^|[^.a-z_])exec\(|yaml\.load\(" \
+              --include=*.py sthiti scripts tests docs; then exit 1; fi
+          if grep -rnE "torch\.load\(" --include=*.py sthiti scripts tests docs | grep -v "weights_only=True"; then exit 1; fi
+          if grep -rnE "trust_remote_code\s*=\s*True" --include=*.py sthiti scripts; then exit 1; fi
+
+  deps:
+    name: dependency CVEs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Advisory: a new CVE in an upstream release is visible here without blocking pull requests.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - name: pip-audit the declared dependencies
+        run: |
+          python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml','rb'))['project']['dependencies']))" > /tmp/req.txt
+          pip-audit --progress-spinner off -r /tmp/req.txt

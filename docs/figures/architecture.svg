@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1a1815; }
+  .t1 { font-size: 20px; font-weight: 600; }
+  .t2 { font-size: 13.5px; fill: #6e6860; }
+  .lab { font-size: 13px; fill: #4a4640; }
+  .small { font-size: 11.5px; fill: #6e6860; }
+  .bold { font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  @keyframes fadein { 0%, 12% { opacity: 0; } 22%, 100% { opacity: 1; } }
+  @keyframes grow { 0%, 20% { transform: scaleX(0.05); } 32%, 100% { transform: scaleX(1); } }
+  @keyframes moveC { 0%, 38% { transform: translate(0, 0); } 55%, 100% { transform: translate(64px, -38px); } }
+  @keyframes moveB { 0%, 38% { transform: translate(0, 0); } 55%, 100% { transform: translate(-34px, 20px); } }
+  @keyframes lever { 0%, 34% { opacity: 0.25; } 40%, 58% { opacity: 1; } 70%, 100% { opacity: 0.6; } }
+  @keyframes before { 0%, 58% { opacity: 1; } 66%, 100% { opacity: 0; } }
+  @keyframes after { 0%, 58% { opacity: 0; } 66%, 100% { opacity: 1; } }
+  @keyframes barB { 0%, 58% { transform: scaleX(1); } 68%, 100% { transform: scaleX(0.46); } }
+  @keyframes barC { 0%, 58% { transform: scaleX(0.51); } 68%, 100% { transform: scaleX(1.18); } }
+  @keyframes badge { 0%, 68% { opacity: 0; transform: scale(0.6); } 76%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes gate { 0%, 72% { opacity: 0.35; } 80%, 100% { opacity: 1; } }
+  .fade { animation: fadein 10s ease-out infinite; }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow 10s ease-out infinite; }
+  @keyframes growy { 0%, 20% { transform: scaleY(0.05); } 32%, 100% { transform: scaleY(1); } }
+  .growy { transform-box: fill-box; transform-origin: center bottom; animation: growy 10s ease-out infinite; }
+  .mC { animation: moveC 10s ease-in-out infinite; transform: translate(64px, -38px); }
+  .mB { animation: moveB 10s ease-in-out infinite; transform: translate(-34px, 20px); }
+  .lever { animation: lever 10s ease-in-out infinite; }
+  .before { animation: before 10s ease-in-out infinite; opacity: 0; }
+  .after { animation: after 10s ease-in-out infinite; }
+  .bB { transform-box: fill-box; transform-origin: left center; animation: barB 10s ease-in-out infinite; transform: scaleX(0.46); }
+  .bC { transform-box: fill-box; transform-origin: left center; animation: barC 10s ease-in-out infinite; transform: scaleX(1.18); }
+  .badge { transform-box: fill-box; transform-origin: center; animation: badge 10s ease-out infinite; }
+  .gate { animation: gate 10s ease-out infinite; }
+</style>
+<rect x="0.5" y="0.5" width="999" height="559" rx="14" fill="#fbfaf8" stroke="#e7e3dc"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6860"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a3412"/></marker></defs>
+<text x="30" y="42" class="t1" text-anchor="start" >One lesson, inside the model</text>
+<text x="30" y="66" class="t2" text-anchor="start" >Sthiti reads the state after each option, learns what the model is missing, and pushes only that part, only in its subject, only if it passes the check.</text>
+<rect x="30" y="96" width="200" height="214" rx="10" fill="#f3f0eb" stroke="none" />
+<text x="46" y="122" class="lab bold" text-anchor="start" >Question</text>
+<text x="46" y="146" class="small" text-anchor="start" >A ball is thrown up at</text>
+<text x="46" y="162" class="small" text-anchor="start" >12 m/s. How high does</text>
+<text x="46" y="178" class="small" text-anchor="start" >it rise?</text>
+<text x="46" y="208" class="lab" text-anchor="start" >A)  5.2 m</text>
+<text x="46" y="232" class="lab" text-anchor="start" >B)  9.1 m</text>
+<text x="46" y="256" class="lab" text-anchor="start" >C)  7.3 m</text>
+<text x="46" y="280" class="lab" text-anchor="start" >D)  11.0 m</text>
+<text x="46" y="300" class="small" text-anchor="start" >right answer: C</text>
+<rect x="266" y="96" width="170" height="214" rx="10" fill="#ffffff" stroke="#e7e3dc" />
+<text x="351" y="122" class="lab bold" text-anchor="middle" >Frozen 27B model</text>
+<rect x="284" y="136.0" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="147.5" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="159.0" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="170.5" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="182.0" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="193.5" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="205.0" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="216.5" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="228.0" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="239.5" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="251.0" width="134" height="7" rx="3" fill="#9a3412"/>
+<rect x="284" y="262.5" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="274.0" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<rect x="284" y="285.5" width="134" height="7" rx="3" fill="#e7e3dc"/>
+<text x="351" y="302" class="small" text-anchor="middle" >layer 46 read and pushed</text>
+<path id="p1" d="M230,200 L266,200" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" fill="none"/>
+<path id="p2" d="M436,253 C460,253 466,220 486,220" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" fill="none"/>
+<path id="p3" d="M716,200 L744,200" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" fill="none"/>
+<path id="p4" d="M436,180 C560,40 860,40 860,330 L860,372" stroke="none" fill="none"/>
+<circle r="4.5" fill="#9a3412" opacity="0"><animateMotion dur="10s" begin="0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.15;1" calcMode="linear"><mpath href="#p1"/></animateMotion><animate attributeName="opacity" dur="10s" begin="0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.01;0.14;0.15;1"/></circle>
+<circle r="4.5" fill="#9a3412" opacity="0"><animateMotion dur="10s" begin="1.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.15;1" calcMode="linear"><mpath href="#p2"/></animateMotion><animate attributeName="opacity" dur="10s" begin="1.2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.01;0.14;0.15;1"/></circle>
+<circle r="4.5" fill="#9a3412" opacity="0"><animateMotion dur="10s" begin="2.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.15;1" calcMode="linear"><mpath href="#p3"/></animateMotion><animate attributeName="opacity" dur="10s" begin="2.2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.01;0.14;0.15;1"/></circle>
+<rect x="486" y="96" width="230" height="214" rx="10" fill="#f3f0eb" stroke="none" />
+<text x="500" y="120" class="lab bold" text-anchor="start" >Option states at layer 46</text>
+<line class="lever" x1="520" y1="280" x2="700" y2="174" stroke="#9a3412" stroke-width="2.5" marker-end="url(#aha)"/>
+<text x="700" y="166" class="small" text-anchor="end" fill="#9a3412">lever</text>
+<g class="fade"><g class=""><circle cx="535" cy="150" r="9" fill="#b8b1a7" stroke="#fbfaf8" stroke-width="2"/><text x="535" y="154" class="small" text-anchor="middle" fill="#ffffff" style="fill:#ffffff">A</text></g></g>
+<g class="fade"><g class="mB"><circle cx="650" cy="232" r="9" fill="#4a4640" stroke="#fbfaf8" stroke-width="2"/><text x="650" y="236" class="small" text-anchor="middle" fill="#ffffff" style="fill:#ffffff">B</text></g></g>
+<g class="fade"><g class="mC"><circle cx="548" cy="262" r="9" fill="#9a3412" stroke="#fbfaf8" stroke-width="2"/><text x="548" y="266" class="small" text-anchor="middle" fill="#ffffff" style="fill:#ffffff">C</text></g></g>
+<g class="fade"><g class=""><circle cx="672" cy="136" r="9" fill="#b8b1a7" stroke="#fbfaf8" stroke-width="2"/><text x="672" y="140" class="small" text-anchor="middle" fill="#ffffff" style="fill:#ffffff">D</text></g></g>
+<text x="500" y="298" class="small" text-anchor="start" >C (right) moves up the lever, B (picked) back</text>
+<rect x="744" y="96" width="226" height="214" rx="10" fill="#ffffff" stroke="#e7e3dc" />
+<text x="758" y="120" class="lab bold" text-anchor="start" >Three learners (closed form)</text>
+<text x="758" y="152" class="small" text-anchor="start" >right?</text>
+<rect class="growy" x="870" y="167.0" width="16" height="3.0" rx="3" fill="#b8b1a7"/>
+<text x="878" y="184" class="small" text-anchor="middle" >A</text>
+<rect class="growy" x="894" y="161.6" width="16" height="8.4" rx="3" fill="#b8b1a7"/>
+<text x="902" y="184" class="small" text-anchor="middle" >B</text>
+<rect class="growy" x="918" y="142.4" width="16" height="27.6" rx="3" fill="#9a3412"/>
+<text x="926" y="184" class="small" text-anchor="middle" >C</text>
+<rect class="growy" x="942" y="168.2" width="16" height="1.8" rx="3" fill="#b8b1a7"/>
+<text x="950" y="184" class="small" text-anchor="middle" >D</text>
+<text x="758" y="208" class="small" text-anchor="start" >model will pick?</text>
+<rect class="growy" x="870" y="222.4" width="16" height="3.6" rx="3" fill="#b8b1a7"/>
+<text x="878" y="240" class="small" text-anchor="middle" >A</text>
+<rect class="growy" x="894" y="201.7" width="16" height="24.3" rx="3" fill="#9a3412"/>
+<text x="902" y="240" class="small" text-anchor="middle" >B</text>
+<rect class="growy" x="918" y="216.1" width="16" height="9.9" rx="3" fill="#b8b1a7"/>
+<text x="926" y="240" class="small" text-anchor="middle" >C</text>
+<rect class="growy" x="942" y="224.5" width="16" height="1.5" rx="3" fill="#b8b1a7"/>
+<text x="950" y="240" class="small" text-anchor="middle" >D</text>
+<text x="758" y="264" class="small" text-anchor="start" >this subject?</text>
+<rect x="870" y="258" width="88" height="10" rx="5" fill="#e7e3dc"/>
+<rect class="grow" x="870" y="258" width="85.4" height="10" rx="5" fill="#9a3412"/>
+<rect x="486" y="330" width="484" height="44" rx="10" fill="#f6e3d8" stroke="none" />
+<text x="500" y="357" class="lab" text-anchor="start" style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">lesson:  h ← h + g · tanh((right − pick)/2) · subject · lever</text>
+<circle r="4.5" fill="#9a3412" opacity="0"><animateMotion dur="10s" begin="3.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.15;1" calcMode="linear"><mpath href="#p4"/></animateMotion><animate attributeName="opacity" dur="10s" begin="3.0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.01;0.14;0.15;1"/></circle>
+<rect x="486" y="392" width="484" height="140" rx="10" fill="#ffffff" stroke="#e7e3dc" />
+<text x="500" y="416" class="lab bold" text-anchor="start" >The model's own answer</text>
+<text x="956" y="416" class="small before" text-anchor="end" >before the lesson</text>
+<text x="956" y="416" class="small after" text-anchor="end" >after the lesson</text>
+<text x="500" y="444" class="small" text-anchor="start" >A</text>
+<rect x="520" y="433" width="340" height="14" rx="4" fill="#f3f0eb"/>
+<rect class="" x="520" y="433" width="26.4" height="14" rx="4" fill="#b8b1a7"/>
+<text x="500" y="466" class="small" text-anchor="start" >B</text>
+<rect x="520" y="455" width="340" height="14" rx="4" fill="#f3f0eb"/>
+<rect class="bB" x="520" y="455" width="171.6" height="14" rx="4" fill="#b8b1a7"/>
+<text x="500" y="488" class="small" text-anchor="start" >C</text>
+<rect x="520" y="477" width="340" height="14" rx="4" fill="#f3f0eb"/>
+<rect class="bC" x="520" y="477" width="171.6" height="14" rx="4" fill="#9a3412"/>
+<text x="500" y="510" class="small" text-anchor="start" >D</text>
+<rect x="520" y="499" width="340" height="14" rx="4" fill="#f3f0eb"/>
+<rect class="" x="520" y="499" width="23.1" height="14" rx="4" fill="#b8b1a7"/>
+<g class="badge"><rect x="878" y="474" width="78" height="26" rx="13" fill="#9a3412"/><text x="917" y="491" class="small" text-anchor="middle" style="fill:#ffffff">✓ right</text></g>
+<g class="gate">
+<rect x="30" y="330" width="436" height="202" rx="10" fill="#f3f0eb" stroke="none" />
+<text x="46" y="356" class="lab bold" text-anchor="start" >Kept only if it passes the check</text>
+<text x="46" y="382" class="small" text-anchor="start" >2,400 questions it never learned from:</text>
+<text x="46" y="404" class="lab" text-anchor="start" >fixed 174 · broken 68</text>
+<text x="46" y="428" class="small" text-anchor="start" >kept only if fixed − broken ≥ 2·√(fixed + broken)</text>
+<text x="46" y="452" class="small" text-anchor="start" >300 questions from other subjects:</text>
+<text x="46" y="474" class="lab" text-anchor="start" >1 fixed · 0 broken · no harm</text>
+<text x="46" y="508" class="lab bold" text-anchor="start" style="fill:#9a3412">→ lesson kept; next round learns on top of it</text>
+</g>
+</svg>

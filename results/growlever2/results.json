@@ -1,0 +1,421 @@
+{
+ "args": {
+  "student": "Qwen/Qwen3.8-27B",
+  "out": "/workspace/world_model/results/growlever2",
+  "layer": 46,
+  "dir": "grad",
+  "where": "opt",
+  "rounds": 5,
+  "n0": 384,
+  "n_probe": 600,
+  "n_grad": 384,
+  "grad_bs": 4,
+  "bs": 32,
+  "kl_cap": 0.03,
+  "gammas": "0.5,1,2,4",
+  "forget_dir": "/workspace/world_model/data/forget"
+ },
+ "bench_original": {
+  "gpqa_diamond": 0.4899,
+  "mmlupro": 0.6107,
+  "hle_mc": 0.1479
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "new": 384,
+   "world": 384,
+   "fresh": {
+    "all": {
+     "original": 0.7917,
+     "pushed": 0.7865,
+     "with_learner": 0.7865
+    },
+    "biology_gen": {
+     "original": 0.8281,
+     "pushed": 0.8281,
+     "with_learner": 0.8281
+    },
+    "physics_gen": {
+     "original": 0.7552,
+     "pushed": 0.7448,
+     "with_learner": 0.7448
+    }
+   },
+   "learner": {
+    "engine": 0.7891,
+    "accuracy": 0.8151,
+    "wins": 12,
+    "losses": 2,
+    "usable": true
+   },
+   "probe_before": 0.71,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.7333333333333333,
+     "wins": 24,
+     "losses": 10,
+     "kl": 0.0,
+     "ok": true
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.7466666666666667,
+     "wins": 36,
+     "losses": 14,
+     "kl": 0.0,
+     "ok": true
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.7516666666666667,
+     "wins": 47,
+     "losses": 22,
+     "kl": 0.0,
+     "ok": true
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7416666666666667,
+     "wins": 51,
+     "losses": 32,
+     "kl": 0.0,
+     "ok": true
+    }
+   ],
+   "kept_gamma": 2.0,
+   "pushes": 1,
+   "cos_with_earlier": [],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4646,
+    "mmlupro": 0.6,
+    "hle_mc": 0.1549
+   },
+   "sec": {
+    "read": 4,
+    "learn": 3,
+    "round": 88
+   }
+  },
+  {
+   "round": 2,
+   "new": 768,
+   "world": 1152,
+   "fresh": {
+    "all": {
+     "original": 0.7253,
+     "pushed": 0.7839,
+     "with_learner": 0.7669
+    },
+    "biology_gen": {
+     "original": 0.849,
+     "pushed": 0.8958,
+     "with_learner": 0.8828
+    },
+    "physics_gen": {
+     "original": 0.6016,
+     "pushed": 0.6719,
+     "with_learner": 0.651
+    }
+   },
+   "learner": {
+    "engine": 0.8012,
+    "accuracy": 0.8168,
+    "wins": 63,
+    "losses": 45,
+    "usable": false
+   },
+   "probe_before": 0.7533333333333333,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.7666666666666667,
+     "wins": 12,
+     "losses": 4,
+     "kl": 0.0,
+     "ok": true
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.775,
+     "wins": 20,
+     "losses": 7,
+     "kl": 0.0,
+     "ok": true
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.7866666666666666,
+     "wins": 35,
+     "losses": 15,
+     "kl": 0.0,
+     "ok": true
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7783333333333333,
+     "wins": 36,
+     "losses": 21,
+     "kl": 0.0,
+     "ok": false
+    }
+   ],
+   "kept_gamma": 2.0,
+   "pushes": 2,
+   "cos_with_earlier": [
+    0.7414476871490479
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4293,
+    "mmlupro": 0.5929,
+    "hle_mc": 0.1338
+   },
+   "sec": {
+    "read": 11,
+    "learn": 6,
+    "round": 112
+   }
+  },
+  {
+   "round": 3,
+   "new": 1536,
+   "world": 2688,
+   "fresh": {
+    "all": {
+     "original": 0.7318,
+     "pushed": 0.806,
+     "with_learner": 0.806
+    },
+    "biology_gen": {
+     "original": 0.8008,
+     "pushed": 0.8815,
+     "with_learner": 0.8815
+    },
+    "physics_gen": {
+     "original": 0.6628,
+     "pushed": 0.7305,
+     "with_learner": 0.7305
+    }
+   },
+   "learner": {
+    "engine": 0.8151,
+    "accuracy": 0.8397,
+    "wins": 137,
+    "losses": 71,
+    "usable": true
+   },
+   "probe_before": 0.7866666666666666,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.7916666666666666,
+     "wins": 12,
+     "losses": 9,
+     "kl": 0.0,
+     "ok": false
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.79,
+     "wins": 14,
+     "losses": 12,
+     "kl": 0.0,
+     "ok": false
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.77,
+     "wins": 24,
+     "losses": 34,
+     "kl": 0.0,
+     "ok": false
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7383333333333333,
+     "wins": 37,
+     "losses": 66,
+     "kl": 0.0,
+     "ok": false
+    }
+   ],
+   "kept_gamma": null,
+   "pushes": 2,
+   "cos_with_earlier": [
+    0.41606605052948,
+    0.8136754035949707
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4242,
+    "mmlupro": 0.5893,
+    "hle_mc": 0.1338
+   },
+   "sec": {
+    "read": 24,
+    "learn": 10,
+    "round": 136
+   }
+  },
+  {
+   "round": 4,
+   "new": 3072,
+   "world": 5760,
+   "fresh": {
+    "all": {
+     "original": 0.7321,
+     "pushed": 0.8027,
+     "with_learner": 0.8258
+    },
+    "biology_gen": {
+     "original": 0.8027,
+     "pushed": 0.8861,
+     "with_learner": 0.901
+    },
+    "physics_gen": {
+     "original": 0.6615,
+     "pushed": 0.7194,
+     "with_learner": 0.7507
+    }
+   },
+   "learner": {
+    "engine": 0.808,
+    "accuracy": 0.8337,
+    "wins": 340,
+    "losses": 192,
+    "usable": true
+   },
+   "probe_before": 0.7866666666666666,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.7883333333333333,
+     "wins": 10,
+     "losses": 9,
+     "kl": 0.0,
+     "ok": false
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.7816666666666666,
+     "wins": 17,
+     "losses": 20,
+     "kl": 0.0,
+     "ok": false
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.7516666666666667,
+     "wins": 22,
+     "losses": 43,
+     "kl": 0.0,
+     "ok": false
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7166666666666667,
+     "wins": 31,
+     "losses": 73,
+     "kl": 0.0,
+     "ok": false
+    }
+   ],
+   "kept_gamma": null,
+   "pushes": 2,
+   "cos_with_earlier": [
+    0.21957114338874817,
+    0.7112599611282349
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4293,
+    "mmlupro": 0.5893,
+    "hle_mc": 0.1338
+   },
+   "sec": {
+    "read": 51,
+    "learn": 17,
+    "round": 227
+   }
+  },
+  {
+   "round": 5,
+   "new": 6144,
+   "world": 11904,
+   "fresh": {
+    "all": {
+     "original": 0.7544,
+     "pushed": 0.818,
+     "with_learner": 0.8421
+    },
+    "biology_gen": {
+     "original": 0.8223,
+     "pushed": 0.8945,
+     "with_learner": 0.9108
+    },
+    "physics_gen": {
+     "original": 0.6865,
+     "pushed": 0.7415,
+     "with_learner": 0.7734
+    }
+   },
+   "learner": {
+    "engine": 0.8129,
+    "accuracy": 0.843,
+    "wins": 764,
+    "losses": 406,
+    "usable": true
+   },
+   "probe_before": 0.7816666666666666,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.7983333333333333,
+     "wins": 17,
+     "losses": 7,
+     "kl": 0.0,
+     "ok": true
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.7983333333333333,
+     "wins": 24,
+     "losses": 14,
+     "kl": 0.0,
+     "ok": false
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.78,
+     "wins": 33,
+     "losses": 34,
+     "kl": 0.0,
+     "ok": false
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7483333333333333,
+     "wins": 44,
+     "losses": 64,
+     "kl": 0.0,
+     "ok": false
+    }
+   ],
+   "kept_gamma": 0.5,
+   "pushes": 3,
+   "cos_with_earlier": [
+    0.35726359486579895,
+    0.7716960906982422
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4192,
+    "mmlupro": 0.5839,
+    "hle_mc": 0.1408
+   },
+   "sec": {
+    "read": 106,
+    "learn": 32,
+    "round": 380
+   }
+  }
+ ]
+}

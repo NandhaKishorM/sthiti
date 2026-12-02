@@ -1,0 +1,1348 @@
+{
+ "args": {
+  "student": "Qwen/Qwen3.8-27B",
+  "out": "/workspace/world_model/results/growlever",
+  "layers": "31,46",
+  "n_train": 3000,
+  "n_test": 600,
+  "n_grad": 384,
+  "grad_bs": 4,
+  "bs": 32,
+  "mem_frac": 0.0
+ },
+ "n_train": 3000,
+ "n_test": 600,
+ "original": {
+  "all": 0.7283,
+  "biology_gen": 0.8133,
+  "physics_gen": 0.6433
+ },
+ "layers": {
+  "31": {
+   "learner": {
+    "test": {
+     "all": 0.83,
+     "biology_gen": 0.9033,
+     "physics_gen": 0.7567
+    },
+    "report": {
+     "engine": 0.754,
+     "accuracy": 0.827,
+     "wins": 384,
+     "losses": 165,
+     "usable": true
+    }
+   },
+   "unit": 4.499436855316162,
+   "state_norm": 85.52404022216797,
+   "grad_consistency": {
+    "mean_cos": 0.35798476446875444,
+    "share_positive": 0.9947916666666666
+   },
+   "cosines": {
+    "sep~probe": 0.2991678075046175,
+    "sep~choice": 0.974642813205719,
+    "sep~grad": 0.10453441658844947,
+    "probe~choice": 0.2874595112635668,
+    "probe~grad": 0.05239430748868561,
+    "choice~grad": 0.12131922689023747
+   },
+   "trials": [
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7417,
+      "biology_gen": 0.8233,
+      "physics_gen": 0.66
+     },
+     "wins": 8,
+     "losses": 0
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7467,
+      "biology_gen": 0.8333,
+      "physics_gen": 0.66
+     },
+     "wins": 13,
+     "losses": 2
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7517,
+      "biology_gen": 0.8367,
+      "physics_gen": 0.6667
+     },
+     "wins": 16,
+     "losses": 2
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7567,
+      "biology_gen": 0.8433,
+      "physics_gen": 0.67
+     },
+     "wins": 24,
+     "losses": 7
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 8.0,
+     "test": {
+      "all": 0.7867,
+      "biology_gen": 0.8733,
+      "physics_gen": 0.7
+     },
+     "wins": 46,
+     "losses": 11
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.75,
+      "biology_gen": 0.8367,
+      "physics_gen": 0.6633
+     },
+     "wins": 13,
+     "losses": 0
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.8267,
+      "biology_gen": 0.8933,
+      "physics_gen": 0.76
+     },
+     "wins": 61,
+     "losses": 2
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 16.0,
+     "test": {
+      "all": 0.9417,
+      "biology_gen": 0.9533,
+      "physics_gen": 0.93
+     },
+     "wins": 129,
+     "losses": 1
+    },
+    {
+     "dir": "sep",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.745,
+      "biology_gen": 0.8333,
+      "physics_gen": 0.6567
+     },
+     "wins": 12,
+     "losses": 2
+    },
+    {
+     "dir": "sep",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.75,
+      "biology_gen": 0.8367,
+      "physics_gen": 0.6633
+     },
+     "wins": 20,
+     "losses": 7
+    },
+    {
+     "dir": "sep",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7367,
+      "biology_gen": 0.8267,
+      "physics_gen": 0.6467
+     },
+     "wins": 23,
+     "losses": 18
+    },
+    {
+     "dir": "sep",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7267,
+      "biology_gen": 0.8167,
+      "physics_gen": 0.6367
+     },
+     "wins": 33,
+     "losses": 34
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.74,
+      "biology_gen": 0.8233,
+      "physics_gen": 0.6567
+     },
+     "wins": 7,
+     "losses": 0
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7417,
+      "biology_gen": 0.8267,
+      "physics_gen": 0.6567
+     },
+     "wins": 8,
+     "losses": 0
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7467,
+      "biology_gen": 0.8267,
+      "physics_gen": 0.6667
+     },
+     "wins": 11,
+     "losses": 0
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.75,
+      "biology_gen": 0.83,
+      "physics_gen": 0.67
+     },
+     "wins": 14,
+     "losses": 1
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 8.0,
+     "test": {
+      "all": 0.77,
+      "biology_gen": 0.85,
+      "physics_gen": 0.69
+     },
+     "wins": 27,
+     "losses": 2
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.745,
+      "biology_gen": 0.8267,
+      "physics_gen": 0.6633
+     },
+     "wins": 11,
+     "losses": 1
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.77,
+      "biology_gen": 0.85,
+      "physics_gen": 0.69
+     },
+     "wins": 27,
+     "losses": 2
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 16.0,
+     "test": {
+      "all": 0.8633,
+      "biology_gen": 0.8967,
+      "physics_gen": 0.83
+     },
+     "wins": 86,
+     "losses": 5
+    },
+    {
+     "dir": "probe",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7367,
+      "biology_gen": 0.8233,
+      "physics_gen": 0.65
+     },
+     "wins": 6,
+     "losses": 1
+    },
+    {
+     "dir": "probe",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7417,
+      "biology_gen": 0.8267,
+      "physics_gen": 0.6567
+     },
+     "wins": 10,
+     "losses": 2
+    },
+    {
+     "dir": "probe",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7367,
+      "biology_gen": 0.8267,
+      "physics_gen": 0.6467
+     },
+     "wins": 16,
+     "losses": 11
+    },
+    {
+     "dir": "probe",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7367,
+      "biology_gen": 0.8133,
+      "physics_gen": 0.66
+     },
+     "wins": 27,
+     "losses": 22
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7433,
+      "biology_gen": 0.8267,
+      "physics_gen": 0.66
+     },
+     "wins": 9,
+     "losses": 0
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7467,
+      "biology_gen": 0.8333,
+      "physics_gen": 0.66
+     },
+     "wins": 12,
+     "losses": 1
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.75,
+      "biology_gen": 0.84,
+      "physics_gen": 0.66
+     },
+     "wins": 17,
+     "losses": 4
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.76,
+      "biology_gen": 0.8467,
+      "physics_gen": 0.6733
+     },
+     "wins": 26,
+     "losses": 7
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 8.0,
+     "test": {
+      "all": 0.785,
+      "biology_gen": 0.87,
+      "physics_gen": 0.7
+     },
+     "wins": 46,
+     "losses": 12
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7583,
+      "biology_gen": 0.85,
+      "physics_gen": 0.6667
+     },
+     "wins": 18,
+     "losses": 0
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.8367,
+      "biology_gen": 0.9033,
+      "physics_gen": 0.77
+     },
+     "wins": 67,
+     "losses": 2
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 16.0,
+     "test": {
+      "all": 0.9333,
+      "biology_gen": 0.95,
+      "physics_gen": 0.9167
+     },
+     "wins": 126,
+     "losses": 3
+    },
+    {
+     "dir": "choice",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7467,
+      "biology_gen": 0.83,
+      "physics_gen": 0.6633
+     },
+     "wins": 13,
+     "losses": 2
+    },
+    {
+     "dir": "choice",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7533,
+      "biology_gen": 0.8367,
+      "physics_gen": 0.67
+     },
+     "wins": 22,
+     "losses": 7
+    },
+    {
+     "dir": "choice",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7367,
+      "biology_gen": 0.8233,
+      "physics_gen": 0.65
+     },
+     "wins": 24,
+     "losses": 19
+    },
+    {
+     "dir": "choice",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.715,
+      "biology_gen": 0.8033,
+      "physics_gen": 0.6267
+     },
+     "wins": 36,
+     "losses": 44
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.755,
+      "biology_gen": 0.84,
+      "physics_gen": 0.67
+     },
+     "wins": 19,
+     "losses": 3
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7867,
+      "biology_gen": 0.86,
+      "physics_gen": 0.7133
+     },
+     "wins": 38,
+     "losses": 3
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.8083,
+      "biology_gen": 0.8833,
+      "physics_gen": 0.7333
+     },
+     "wins": 58,
+     "losses": 10
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.815,
+      "biology_gen": 0.89,
+      "physics_gen": 0.74
+     },
+     "wins": 76,
+     "losses": 24
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 8.0,
+     "test": {
+      "all": 0.8217,
+      "biology_gen": 0.91,
+      "physics_gen": 0.7333
+     },
+     "wins": 87,
+     "losses": 31
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.9,
+      "biology_gen": 0.9267,
+      "physics_gen": 0.8733
+     },
+     "wins": 103,
+     "losses": 0
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.9917,
+      "biology_gen": 0.9933,
+      "physics_gen": 0.99
+     },
+     "wins": 158,
+     "losses": 0
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 16.0,
+     "test": {
+      "all": 0.9983,
+      "biology_gen": 0.9967,
+      "physics_gen": 1.0
+     },
+     "wins": 162,
+     "losses": 0
+    },
+    {
+     "dir": "grad",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.765,
+      "biology_gen": 0.8533,
+      "physics_gen": 0.6767
+     },
+     "wins": 29,
+     "losses": 7
+    },
+    {
+     "dir": "grad",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.785,
+      "biology_gen": 0.87,
+      "physics_gen": 0.7
+     },
+     "wins": 48,
+     "losses": 14
+    },
+    {
+     "dir": "grad",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7883,
+      "biology_gen": 0.8633,
+      "physics_gen": 0.7133
+     },
+     "wins": 63,
+     "losses": 27
+    },
+    {
+     "dir": "grad",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7833,
+      "biology_gen": 0.8733,
+      "physics_gen": 0.6933
+     },
+     "wins": 82,
+     "losses": 49
+    }
+   ]
+  },
+  "46": {
+   "learner": {
+    "test": {
+     "all": 0.84,
+     "biology_gen": 0.9133,
+     "physics_gen": 0.7667
+    },
+    "report": {
+     "engine": 0.754,
+     "accuracy": 0.8273,
+     "wins": 361,
+     "losses": 141,
+     "usable": true
+    }
+   },
+   "unit": 8.3167085647583,
+   "state_norm": 103.08251953125,
+   "grad_consistency": {
+    "mean_cos": 0.6643604480338409,
+    "share_positive": 1.0
+   },
+   "cosines": {
+    "sep~probe": 0.27292565765547355,
+    "sep~choice": 0.984337329864502,
+    "sep~grad": 0.22574988071798258,
+    "probe~choice": 0.24035272228274443,
+    "probe~grad": 0.09236132716079931,
+    "choice~grad": 0.2332838474461086
+   },
+   "trials": [
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7467,
+      "biology_gen": 0.83,
+      "physics_gen": 0.6633
+     },
+     "wins": 13,
+     "losses": 2
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7483,
+      "biology_gen": 0.8333,
+      "physics_gen": 0.6633
+     },
+     "wins": 16,
+     "losses": 4
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7733,
+      "biology_gen": 0.86,
+      "physics_gen": 0.6867
+     },
+     "wins": 30,
+     "losses": 3
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7933,
+      "biology_gen": 0.8733,
+      "physics_gen": 0.7133
+     },
+     "wins": 47,
+     "losses": 8
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 8.0,
+     "test": {
+      "all": 0.7967,
+      "biology_gen": 0.8667,
+      "physics_gen": 0.7267
+     },
+     "wins": 54,
+     "losses": 13
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.8217,
+      "biology_gen": 0.8733,
+      "physics_gen": 0.77
+     },
+     "wins": 56,
+     "losses": 0
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.945,
+      "biology_gen": 0.9567,
+      "physics_gen": 0.9333
+     },
+     "wins": 130,
+     "losses": 0
+    },
+    {
+     "dir": "sep",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 16.0,
+     "test": {
+      "all": 0.9533,
+      "biology_gen": 0.9533,
+      "physics_gen": 0.9533
+     },
+     "wins": 136,
+     "losses": 1
+    },
+    {
+     "dir": "sep",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7567,
+      "biology_gen": 0.8433,
+      "physics_gen": 0.67
+     },
+     "wins": 18,
+     "losses": 1
+    },
+    {
+     "dir": "sep",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7667,
+      "biology_gen": 0.85,
+      "physics_gen": 0.6833
+     },
+     "wins": 32,
+     "losses": 9
+    },
+    {
+     "dir": "sep",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7817,
+      "biology_gen": 0.86,
+      "physics_gen": 0.7033
+     },
+     "wins": 46,
+     "losses": 14
+    },
+    {
+     "dir": "sep",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7783,
+      "biology_gen": 0.8633,
+      "physics_gen": 0.6933
+     },
+     "wins": 57,
+     "losses": 27
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7383,
+      "biology_gen": 0.8233,
+      "physics_gen": 0.6533
+     },
+     "wins": 6,
+     "losses": 0
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7417,
+      "biology_gen": 0.8233,
+      "physics_gen": 0.66
+     },
+     "wins": 10,
+     "losses": 2
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.75,
+      "biology_gen": 0.8333,
+      "physics_gen": 0.6667
+     },
+     "wins": 16,
+     "losses": 3
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7683,
+      "biology_gen": 0.85,
+      "physics_gen": 0.6867
+     },
+     "wins": 26,
+     "losses": 2
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 8.0,
+     "test": {
+      "all": 0.7817,
+      "biology_gen": 0.85,
+      "physics_gen": 0.7133
+     },
+     "wins": 37,
+     "losses": 5
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7633,
+      "biology_gen": 0.84,
+      "physics_gen": 0.6867
+     },
+     "wins": 21,
+     "losses": 0
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.85,
+      "biology_gen": 0.8967,
+      "physics_gen": 0.8033
+     },
+     "wins": 73,
+     "losses": 0
+    },
+    {
+     "dir": "probe",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 16.0,
+     "test": {
+      "all": 0.8617,
+      "biology_gen": 0.8967,
+      "physics_gen": 0.8267
+     },
+     "wins": 80,
+     "losses": 0
+    },
+    {
+     "dir": "probe",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7383,
+      "biology_gen": 0.8267,
+      "physics_gen": 0.65
+     },
+     "wins": 8,
+     "losses": 2
+    },
+    {
+     "dir": "probe",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.75,
+      "biology_gen": 0.8367,
+      "physics_gen": 0.6633
+     },
+     "wins": 15,
+     "losses": 2
+    },
+    {
+     "dir": "probe",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7617,
+      "biology_gen": 0.84,
+      "physics_gen": 0.6833
+     },
+     "wins": 25,
+     "losses": 5
+    },
+    {
+     "dir": "probe",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7617,
+      "biology_gen": 0.84,
+      "physics_gen": 0.6833
+     },
+     "wins": 35,
+     "losses": 15
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7467,
+      "biology_gen": 0.8333,
+      "physics_gen": 0.66
+     },
+     "wins": 13,
+     "losses": 2
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.755,
+      "biology_gen": 0.8433,
+      "physics_gen": 0.6667
+     },
+     "wins": 18,
+     "losses": 2
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7717,
+      "biology_gen": 0.86,
+      "physics_gen": 0.6833
+     },
+     "wins": 29,
+     "losses": 3
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.795,
+      "biology_gen": 0.8767,
+      "physics_gen": 0.7133
+     },
+     "wins": 48,
+     "losses": 8
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 8.0,
+     "test": {
+      "all": 0.7933,
+      "biology_gen": 0.8633,
+      "physics_gen": 0.7233
+     },
+     "wins": 53,
+     "losses": 14
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.8233,
+      "biology_gen": 0.88,
+      "physics_gen": 0.7667
+     },
+     "wins": 57,
+     "losses": 0
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.9467,
+      "biology_gen": 0.96,
+      "physics_gen": 0.9333
+     },
+     "wins": 131,
+     "losses": 0
+    },
+    {
+     "dir": "choice",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 16.0,
+     "test": {
+      "all": 0.9483,
+      "biology_gen": 0.95,
+      "physics_gen": 0.9467
+     },
+     "wins": 133,
+     "losses": 1
+    },
+    {
+     "dir": "choice",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.76,
+      "biology_gen": 0.84,
+      "physics_gen": 0.68
+     },
+     "wins": 22,
+     "losses": 3
+    },
+    {
+     "dir": "choice",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7667,
+      "biology_gen": 0.85,
+      "physics_gen": 0.6833
+     },
+     "wins": 32,
+     "losses": 9
+    },
+    {
+     "dir": "choice",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.7817,
+      "biology_gen": 0.8667,
+      "physics_gen": 0.6967
+     },
+     "wins": 44,
+     "losses": 12
+    },
+    {
+     "dir": "choice",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.77,
+      "biology_gen": 0.85,
+      "physics_gen": 0.69
+     },
+     "wins": 54,
+     "losses": 29
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.77,
+      "biology_gen": 0.8567,
+      "physics_gen": 0.6833
+     },
+     "wins": 30,
+     "losses": 5
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.7933,
+      "biology_gen": 0.8733,
+      "physics_gen": 0.7133
+     },
+     "wins": 47,
+     "losses": 8
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.8183,
+      "biology_gen": 0.9,
+      "physics_gen": 0.7367
+     },
+     "wins": 62,
+     "losses": 8
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.8167,
+      "biology_gen": 0.8967,
+      "physics_gen": 0.7367
+     },
+     "wins": 71,
+     "losses": 18
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "learner",
+     "gamma": 8.0,
+     "test": {
+      "all": 0.805,
+      "biology_gen": 0.88,
+      "physics_gen": 0.73
+     },
+     "wins": 70,
+     "losses": 24
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.9633,
+      "biology_gen": 0.98,
+      "physics_gen": 0.9467
+     },
+     "wins": 141,
+     "losses": 0
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 4.0,
+     "test": {
+      "all": 1.0,
+      "biology_gen": 1.0,
+      "physics_gen": 1.0
+     },
+     "wins": 163,
+     "losses": 0
+    },
+    {
+     "dir": "grad",
+     "where": "opt",
+     "signal": "oracle",
+     "gamma": 16.0,
+     "test": {
+      "all": 1.0,
+      "biology_gen": 1.0,
+      "physics_gen": 1.0
+     },
+     "wins": 163,
+     "losses": 0
+    },
+    {
+     "dir": "grad",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 0.5,
+     "test": {
+      "all": 0.7817,
+      "biology_gen": 0.87,
+      "physics_gen": 0.6933
+     },
+     "wins": 43,
+     "losses": 11
+    },
+    {
+     "dir": "grad",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 1.0,
+     "test": {
+      "all": 0.795,
+      "biology_gen": 0.8733,
+      "physics_gen": 0.7167
+     },
+     "wins": 58,
+     "losses": 18
+    },
+    {
+     "dir": "grad",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 2.0,
+     "test": {
+      "all": 0.795,
+      "biology_gen": 0.88,
+      "physics_gen": 0.71
+     },
+     "wins": 66,
+     "losses": 26
+    },
+    {
+     "dir": "grad",
+     "where": "all",
+     "signal": "learner",
+     "gamma": 4.0,
+     "test": {
+      "all": 0.7833,
+      "biology_gen": 0.8667,
+      "physics_gen": 0.7
+     },
+     "wins": 69,
+     "losses": 36
+    }
+   ]
+  }
+ },
+ "learner_both_layers": {
+  "test": {
+   "all": 0.8467,
+   "biology_gen": 0.92,
+   "physics_gen": 0.7733
+  },
+  "report": {
+   "engine": 0.754,
+   "accuracy": 0.8353,
+   "wins": 375,
+   "losses": 131,
+   "usable": true
+  }
+ }
+}

@@ -1,0 +1,559 @@
+{
+ "args": {
+  "student": "Qwen/Qwen3.8-27B",
+  "out": "/workspace/world_model/results/growlever4",
+  "layer": 46,
+  "dir": "grad",
+  "where": "opt",
+  "rounds": 6,
+  "n0": 384,
+  "n_probe": 2400,
+  "n_grad": 384,
+  "grad_bs": 4,
+  "bs": 32,
+  "kl_cap": 0.03,
+  "gammas": "0.5,1,2,4",
+  "signal": "residual",
+  "gate": "field",
+  "n_other": 2000,
+  "n_other_check": 300,
+  "forget_dir": "/workspace/world_model/data/forget"
+ },
+ "bench_original": {
+  "gpqa_diamond": 0.4798,
+  "mmlupro": 0.6018,
+  "hle_mc": 0.1408
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "new": 384,
+   "world": 384,
+   "fresh": {
+    "all": {
+     "original": 0.7865,
+     "pushed": 0.7865,
+     "with_learner": 0.7865
+    },
+    "biology_gen": {
+     "original": 0.8281,
+     "pushed": 0.8281,
+     "with_learner": 0.8281
+    },
+    "physics_gen": {
+     "original": 0.7448,
+     "pushed": 0.7448,
+     "with_learner": 0.7448
+    }
+   },
+   "learner": {
+    "engine": 0.7917,
+    "accuracy": 0.8177,
+    "wins": 11,
+    "losses": 1,
+    "usable": true
+   },
+   "probe_before": 0.74125,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.7608333333333334,
+     "wins": 83,
+     "losses": 36,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 1,
+     "ok": true
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.7854166666666667,
+     "wins": 174,
+     "losses": 68,
+     "kl": 0.0,
+     "other_wins": 1,
+     "other_losses": 0,
+     "ok": true
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.7583333333333333,
+     "wins": 263,
+     "losses": 222,
+     "kl": 0.0,
+     "other_wins": 5,
+     "other_losses": 2,
+     "ok": false
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.63375,
+     "wins": 301,
+     "losses": 559,
+     "kl": 0.0,
+     "other_wins": 3,
+     "other_losses": 6,
+     "ok": false
+    }
+   ],
+   "kept_gamma": 1.0,
+   "pushes": 1,
+   "cos_with_earlier": [],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4697,
+    "mmlupro": 0.6036,
+    "hle_mc": 0.1549
+   },
+   "sec": {
+    "read": 4,
+    "learn": 2,
+    "round": 238
+   }
+  },
+  {
+   "round": 2,
+   "new": 768,
+   "world": 1152,
+   "fresh": {
+    "all": {
+     "original": 0.7253,
+     "pushed": 0.7721,
+     "with_learner": 0.7721
+    },
+    "biology_gen": {
+     "original": 0.849,
+     "pushed": 0.8672,
+     "with_learner": 0.8854
+    },
+    "physics_gen": {
+     "original": 0.6016,
+     "pushed": 0.6771,
+     "with_learner": 0.6589
+    }
+   },
+   "learner": {
+    "engine": 0.7908,
+    "accuracy": 0.8177,
+    "wins": 75,
+    "losses": 44,
+    "usable": true
+   },
+   "probe_before": 0.7845833333333333,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.8029166666666666,
+     "wins": 67,
+     "losses": 23,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 1,
+     "ok": true
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.8216666666666667,
+     "wins": 153,
+     "losses": 64,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 1,
+     "ok": true
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.81375,
+     "wins": 234,
+     "losses": 164,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 1,
+     "ok": true
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.71875,
+     "wins": 268,
+     "losses": 426,
+     "kl": 0.0,
+     "other_wins": 3,
+     "other_losses": 1,
+     "ok": false
+    }
+   ],
+   "kept_gamma": 1.0,
+   "pushes": 2,
+   "cos_with_earlier": [
+    0.9941130876541138
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4798,
+    "mmlupro": 0.6071,
+    "hle_mc": 0.1408
+   },
+   "sec": {
+    "read": 10,
+    "learn": 6,
+    "round": 264
+   }
+  },
+  {
+   "round": 3,
+   "new": 1536,
+   "world": 2688,
+   "fresh": {
+    "all": {
+     "original": 0.7305,
+     "pushed": 0.8092,
+     "with_learner": 0.8288
+    },
+    "biology_gen": {
+     "original": 0.7995,
+     "pushed": 0.8789,
+     "with_learner": 0.8932
+    },
+    "physics_gen": {
+     "original": 0.6615,
+     "pushed": 0.7396,
+     "with_learner": 0.7643
+    }
+   },
+   "learner": {
+    "engine": 0.8237,
+    "accuracy": 0.8501,
+    "wins": 161,
+    "losses": 90,
+    "usable": true
+   },
+   "probe_before": 0.8208333333333333,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.8283333333333334,
+     "wins": 53,
+     "losses": 35,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 2,
+     "ok": false
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.8354166666666667,
+     "wins": 105,
+     "losses": 70,
+     "kl": 0.0,
+     "other_wins": 1,
+     "other_losses": 0,
+     "ok": true
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.8233333333333334,
+     "wins": 165,
+     "losses": 159,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 2,
+     "ok": false
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7479166666666667,
+     "wins": 192,
+     "losses": 367,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 0,
+     "ok": false
+    }
+   ],
+   "kept_gamma": 1.0,
+   "pushes": 3,
+   "cos_with_earlier": [
+    0.9873217344284058,
+    0.9906047582626343
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4798,
+    "mmlupro": 0.6036,
+    "hle_mc": 0.1479
+   },
+   "sec": {
+    "read": 24,
+    "learn": 10,
+    "round": 310
+   }
+  },
+  {
+   "round": 4,
+   "new": 3072,
+   "world": 5760,
+   "fresh": {
+    "all": {
+     "original": 0.7334,
+     "pushed": 0.8148,
+     "with_learner": 0.8372
+    },
+    "biology_gen": {
+     "original": 0.8053,
+     "pushed": 0.8874,
+     "with_learner": 0.9069
+    },
+    "physics_gen": {
+     "original": 0.6615,
+     "pushed": 0.7422,
+     "with_learner": 0.7676
+    }
+   },
+   "learner": {
+    "engine": 0.829,
+    "accuracy": 0.8538,
+    "wins": 279,
+    "losses": 136,
+    "usable": true
+   },
+   "probe_before": 0.8358333333333333,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.8458333333333333,
+     "wins": 54,
+     "losses": 30,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 1,
+     "ok": true
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.8491666666666666,
+     "wins": 85,
+     "losses": 53,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 0,
+     "ok": true
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.8370833333333333,
+     "wins": 128,
+     "losses": 125,
+     "kl": 0.0,
+     "other_wins": 3,
+     "other_losses": 2,
+     "ok": false
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7783333333333333,
+     "wins": 168,
+     "losses": 306,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 0,
+     "ok": false
+    }
+   ],
+   "kept_gamma": 1.0,
+   "pushes": 4,
+   "cos_with_earlier": [
+    0.9890533089637756,
+    0.9909194111824036,
+    0.9928581714630127
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4848,
+    "mmlupro": 0.6089,
+    "hle_mc": 0.1408
+   },
+   "sec": {
+    "read": 52,
+    "learn": 17,
+    "round": 392
+   }
+  },
+  {
+   "round": 5,
+   "new": 6144,
+   "world": 11904,
+   "fresh": {
+    "all": {
+     "original": 0.7554,
+     "pushed": 0.846,
+     "with_learner": 0.8613
+    },
+    "biology_gen": {
+     "original": 0.8219,
+     "pushed": 0.9027,
+     "with_learner": 0.9238
+    },
+    "physics_gen": {
+     "original": 0.6888,
+     "pushed": 0.7894,
+     "with_learner": 0.7988
+    }
+   },
+   "learner": {
+    "engine": 0.8486,
+    "accuracy": 0.87,
+    "wins": 414,
+    "losses": 160,
+    "usable": true
+   },
+   "probe_before": 0.84875,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.85625,
+     "wins": 44,
+     "losses": 26,
+     "kl": 0.0,
+     "other_wins": 1,
+     "other_losses": 1,
+     "ok": true
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.8604166666666667,
+     "wins": 79,
+     "losses": 51,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 1,
+     "ok": true
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.8529166666666667,
+     "wins": 123,
+     "losses": 113,
+     "kl": 0.0,
+     "other_wins": 3,
+     "other_losses": 1,
+     "ok": false
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7970833333333334,
+     "wins": 157,
+     "losses": 281,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 0,
+     "ok": false
+    }
+   ],
+   "kept_gamma": 1.0,
+   "pushes": 5,
+   "cos_with_earlier": [
+    0.9878144264221191,
+    0.9912682771682739,
+    0.9930564165115356,
+    0.9944830536842346
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4747,
+    "mmlupro": 0.6054,
+    "hle_mc": 0.1549
+   },
+   "sec": {
+    "read": 106,
+    "learn": 31,
+    "round": 553
+   }
+  },
+  {
+   "round": 6,
+   "new": 12288,
+   "world": 24192,
+   "fresh": {
+    "all": {
+     "original": 0.7423,
+     "pushed": 0.8495,
+     "with_learner": 0.8614
+    },
+    "biology_gen": {
+     "original": 0.8223,
+     "pushed": 0.9159,
+     "with_learner": 0.932
+    },
+    "physics_gen": {
+     "original": 0.6623,
+     "pushed": 0.7832,
+     "with_learner": 0.7909
+    }
+   },
+   "learner": {
+    "engine": 0.8586,
+    "accuracy": 0.8773,
+    "wins": 1016,
+    "losses": 565,
+    "usable": true
+   },
+   "probe_before": 0.8625,
+   "trials": [
+    {
+     "gamma": 0.5,
+     "probe": 0.8620833333333333,
+     "wins": 32,
+     "losses": 33,
+     "kl": 0.0,
+     "other_wins": 3,
+     "other_losses": 2,
+     "ok": false
+    },
+    {
+     "gamma": 1.0,
+     "probe": 0.8616666666666667,
+     "wins": 76,
+     "losses": 78,
+     "kl": 0.0,
+     "other_wins": 1,
+     "other_losses": 1,
+     "ok": false
+    },
+    {
+     "gamma": 2.0,
+     "probe": 0.8408333333333333,
+     "wins": 113,
+     "losses": 165,
+     "kl": 0.0,
+     "other_wins": 2,
+     "other_losses": 1,
+     "ok": false
+    },
+    {
+     "gamma": 4.0,
+     "probe": 0.7929166666666667,
+     "wins": 140,
+     "losses": 307,
+     "kl": 0.0,
+     "other_wins": 1,
+     "other_losses": 3,
+     "ok": false
+    }
+   ],
+   "kept_gamma": null,
+   "pushes": 5,
+   "cos_with_earlier": [
+    0.9884063005447388,
+    0.9902620315551758,
+    0.9935801029205322,
+    0.9946401119232178,
+    0.9948846101760864
+   ],
+   "bench_pushed": {
+    "gpqa_diamond": 0.4747,
+    "mmlupro": 0.6,
+    "hle_mc": 0.1479
+   },
+   "sec": {
+    "read": 216,
+    "learn": 66,
+    "round": 878
+   }
+  }
+ ]
+}

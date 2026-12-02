@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+
+  # Actions are half of the supply chain: a compromised action runs with the workflow's token. They are pinned to
+  # commit SHAs; Dependabot keeps the pins current.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels: [dependencies, ci]
+    groups:
+      # init and analyze must move together, or CodeQL refuses to run
+      codeql:
+        patterns: ["github/codeql-action*"]

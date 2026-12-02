@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1a1815; }
+  .t1 { font-size: 20px; font-weight: 600; }
+  .t2 { font-size: 13.5px; fill: #6e6860; }
+  .lab { font-size: 13px; fill: #4a4640; }
+  .small { font-size: 11.5px; fill: #6e6860; }
+  .bold { font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@keyframes s0 { 0%, 8% { transform: translateX(var(--d0)); opacity: 0; } 10% { opacity: 1; } 16%, 100% { transform: translateX(0); opacity: 1; } }
+.s0 { animation: s0 12s ease-out infinite; }
+@keyframes l0 { 0%, 15% { opacity: 0; } 17%, 100% { opacity: 1; } }
+.l0 { animation: l0 12s ease-out infinite; }
+@keyframes s1 { 0%, 18% { transform: translateX(var(--d1)); opacity: 0; } 20% { opacity: 1; } 26%, 100% { transform: translateX(0); opacity: 1; } }
+.s1 { animation: s1 12s ease-out infinite; }
+@keyframes l1 { 0%, 25% { opacity: 0; } 27%, 100% { opacity: 1; } }
+.l1 { animation: l1 12s ease-out infinite; }
+@keyframes s2 { 0%, 28% { transform: translateX(var(--d2)); opacity: 0; } 30% { opacity: 1; } 36%, 100% { transform: translateX(0); opacity: 1; } }
+.s2 { animation: s2 12s ease-out infinite; }
+@keyframes l2 { 0%, 35% { opacity: 0; } 37%, 100% { opacity: 1; } }
+.l2 { animation: l2 12s ease-out infinite; }
+@keyframes s3 { 0%, 38% { transform: translateX(var(--d3)); opacity: 0; } 40% { opacity: 1; } 46%, 100% { transform: translateX(0); opacity: 1; } }
+.s3 { animation: s3 12s ease-out infinite; }
+@keyframes l3 { 0%, 45% { opacity: 0; } 47%, 100% { opacity: 1; } }
+.l3 { animation: l3 12s ease-out infinite; }
+@keyframes s4 { 0%, 48% { transform: translateX(var(--d4)); opacity: 0; } 50% { opacity: 1; } 56%, 100% { transform: translateX(0); opacity: 1; } }
+.s4 { animation: s4 12s ease-out infinite; }
+@keyframes l4 { 0%, 55% { opacity: 0; } 57%, 100% { opacity: 1; } }
+.l4 { animation: l4 12s ease-out infinite; }
+@keyframes s5 { 0%, 58% { transform: translateX(var(--d5)); opacity: 0; } 60% { opacity: 1; } 66%, 100% { transform: translateX(0); opacity: 1; } }
+.s5 { animation: s5 12s ease-out infinite; }
+@keyframes l5 { 0%, 65% { opacity: 0; } 67%, 100% { opacity: 1; } }
+.l5 { animation: l5 12s ease-out infinite; }
+@keyframes bm { 0%, 72% { opacity: 0; } 80%, 100% { opacity: 1; } } .bm { animation: bm 12s ease-out infinite; }</style>
+<rect x="0.5" y="0.5" width="999" height="499" rx="14" fill="#fbfaf8" stroke="#e7e3dc"/>
+<text x="30" y="42" class="t1" text-anchor="start" >The record: 74.2% → 85.0% on questions never seen</text>
+<text x="30" y="66" class="t2" text-anchor="start" >Qwen3.8-27B on one B200. Each row is that round's new questions, scored before Sthiti learned from them; the model answers alone.</text>
+<line x1="230.0" x2="230.0" y1="102" y2="374" stroke="#e7e3dc"/>
+<text x="230.0" y="394" class="small" text-anchor="middle" >70%</text>
+<line x1="397.5" x2="397.5" y1="102" y2="374" stroke="#e7e3dc"/>
+<text x="397.5" y="394" class="small" text-anchor="middle" >75%</text>
+<line x1="565.0" x2="565.0" y1="102" y2="374" stroke="#e7e3dc"/>
+<text x="565.0" y="394" class="small" text-anchor="middle" >80%</text>
+<line x1="732.5" x2="732.5" y1="102" y2="374" stroke="#e7e3dc"/>
+<text x="732.5" y="394" class="small" text-anchor="middle" >85%</text>
+<line x1="900.0" x2="900.0" y1="102" y2="374" stroke="#e7e3dc"/>
+<text x="900.0" y="394" class="small" text-anchor="middle" >90%</text>
+<circle cx="40" cy="424" r="5" fill="#e0956e"/>
+<text x="50" y="428" class="small" text-anchor="start" >model as released</text>
+<circle cx="190" cy="424" r="5.5" fill="#9a3412"/>
+<text x="200" y="428" class="small" text-anchor="start" >model with Sthiti, alone</text>
+<text x="30" y="116" class="lab" text-anchor="start" >Round 1</text>
+<text x="110" y="116" class="small" text-anchor="start" >384 new</text>
+<circle cx="518.1" cy="112" r="5" fill="#e0956e"/>
+<line class="l0" x1="518.1" x2="518.1" y1="112" y2="112" stroke="#9a3412" stroke-width="2" opacity="0.5"/>
+<circle class="s0" style="--d0: -0.0px" cx="518.1" cy="112" r="6" fill="#9a3412" stroke="#fbfaf8" stroke-width="2"/>
+<g class="l0"><text x="530.0999999999998" y="116" class="lab" text-anchor="start" >78.6%</text></g>
+<text x="30" y="162" class="lab" text-anchor="start" >Round 2</text>
+<text x="110" y="162" class="small" text-anchor="start" >768 new</text>
+<circle cx="313.8" cy="158" r="5" fill="#e0956e"/>
+<line class="l1" x1="313.8" x2="471.2" y1="158" y2="158" stroke="#9a3412" stroke-width="2" opacity="0.5"/>
+<circle class="s1" style="--d1: -157.5px" cx="471.2" cy="158" r="6" fill="#9a3412" stroke="#fbfaf8" stroke-width="2"/>
+<g class="l1"><text x="483.2000000000001" y="162" class="lab" text-anchor="start" >77.2%  (+4.7)</text></g>
+<text x="30" y="208" class="lab" text-anchor="start" >Round 3</text>
+<text x="110" y="208" class="small" text-anchor="start" >1,536 new</text>
+<circle cx="333.8" cy="204" r="5" fill="#e0956e"/>
+<line class="l2" x1="333.8" x2="595.2" y1="204" y2="204" stroke="#9a3412" stroke-width="2" opacity="0.5"/>
+<circle class="s2" style="--d2: -261.3px" cx="595.2" cy="204" r="6" fill="#9a3412" stroke="#fbfaf8" stroke-width="2"/>
+<g class="l2"><text x="607.1500000000001" y="208" class="lab" text-anchor="start" >80.9%  (+7.8)</text></g>
+<text x="30" y="254" class="lab" text-anchor="start" >Round 4</text>
+<text x="110" y="254" class="small" text-anchor="start" >3,072 new</text>
+<circle cx="340.5" cy="250" r="5" fill="#e0956e"/>
+<line class="l3" x1="340.5" x2="615.2" y1="250" y2="250" stroke="#9a3412" stroke-width="2" opacity="0.5"/>
+<circle class="s3" style="--d3: -274.7px" cx="615.2" cy="250" r="6" fill="#9a3412" stroke="#fbfaf8" stroke-width="2"/>
+<g class="l3"><text x="627.25" y="254" class="lab" text-anchor="start" >81.5%  (+8.2)</text></g>
+<text x="30" y="300" class="lab" text-anchor="start" >Round 5</text>
+<text x="110" y="300" class="small" text-anchor="start" >6,144 new</text>
+<circle cx="414.2" cy="296" r="5" fill="#e0956e"/>
+<line class="l4" x1="414.2" x2="719.1" y1="296" y2="296" stroke="#9a3412" stroke-width="2" opacity="0.5"/>
+<circle class="s4" style="--d4: -304.8px" cx="719.1" cy="296" r="6" fill="#9a3412" stroke="#fbfaf8" stroke-width="2"/>
+<g class="l4"><text x="731.0999999999999" y="300" class="lab" text-anchor="start" >84.6%  (+9.1)</text></g>
+<text x="30" y="346" class="lab" text-anchor="start" >Round 6</text>
+<text x="110" y="346" class="small" text-anchor="start" >12,288 new</text>
+<circle cx="370.7" cy="342" r="5" fill="#e0956e"/>
+<line class="l5" x1="370.7" x2="732.5" y1="342" y2="342" stroke="#9a3412" stroke-width="2" opacity="0.5"/>
+<circle class="s5" style="--d5: -361.8px" cx="732.5" cy="342" r="6" fill="#9a3412" stroke="#fbfaf8" stroke-width="2"/>
+<g class="l5"><text x="744.5" y="346" class="lab bold" text-anchor="start" >85.0%  (+10.8)</text></g>
+<g class="bm"><text x="560" y="428" class="small" text-anchor="start" >Other subjects, before → after five lessons:</text><text x="560" y="448" class="lab" text-anchor="start" >GPQA 48.0 → 47.5 · MMLU-Pro 60.2 → 60.0 · HLE 14.1 → 14.8</text></g>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1a1815; }
+  .t1 { font-size: 20px; font-weight: 600; }
+  .t2 { font-size: 13.5px; fill: #6e6860; }
+  .lab { font-size: 13px; fill: #4a4640; }
+  .small { font-size: 11.5px; fill: #6e6860; }
+  .bold { font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@keyframes hl { 0% { fill: #f3f0eb; } 0.5%, 16.167% { fill: #f6e3d8; } 16.667%, 100% { fill: #f3f0eb; } }
+@keyframes hlt { 0%, 16.167% { fill: #9a3412; } 16.667%, 100% { fill: #1a1815; } }
+@keyframes r0 { 0%, 0.000% { opacity: 0; } 0.300%, 16.367% { opacity: 1; } 16.667%, 100% { opacity: 0; } }
+.r0 { animation: r0 21.6s linear infinite; opacity: 0; }
+@keyframes d0 { 0%, 13.333% { opacity: 0; } 15.000%, 100% { opacity: 1; } }
+.d0 { animation: d0 21.6s linear infinite; }
+@keyframes r1 { 0%, 16.657% { opacity: 0; } 16.967%, 33.033% { opacity: 1; } 33.333%, 100% { opacity: 0; } }
+.r1 { animation: r1 21.6s linear infinite; opacity: 0; }
+@keyframes d1 { 0%, 30.000% { opacity: 0; } 31.667%, 100% { opacity: 1; } }
+.d1 { animation: d1 21.6s linear infinite; }
+@keyframes r2 { 0%, 33.323% { opacity: 0; } 33.633%, 49.700% { opacity: 1; } 50.000%, 100% { opacity: 0; } }
+.r2 { animation: r2 21.6s linear infinite; opacity: 0; }
+@keyframes d2 { 0%, 46.667% { opacity: 0; } 48.333%, 100% { opacity: 1; } }
+.d2 { animation: d2 21.6s linear infinite; }
+@keyframes r3 { 0%, 49.990% { opacity: 0; } 50.300%, 66.367% { opacity: 1; } 66.667%, 100% { opacity: 0; } }
+.r3 { animation: r3 21.6s linear infinite; opacity: 0; }
+@keyframes d3 { 0%, 63.333% { opacity: 0; } 65.000%, 100% { opacity: 1; } }
+.d3 { animation: d3 21.6s linear infinite; }
+@keyframes r4 { 0%, 66.657% { opacity: 0; } 66.967%, 83.033% { opacity: 1; } 83.333%, 100% { opacity: 0; } }
+.r4 { animation: r4 21.6s linear infinite; opacity: 0; }
+@keyframes d4 { 0%, 80.000% { opacity: 0; } 81.667%, 100% { opacity: 1; } }
+.d4 { animation: d4 21.6s linear infinite; }
+@keyframes r5 { 0%, 83.323% { opacity: 0; } 83.633%, 99.700% { opacity: 1; } 100.000%, 100% { opacity: 0; } }
+.r5 { animation: r5 21.6s linear infinite; opacity: 0; }
+@keyframes d5 { 0%, 96.667% { opacity: 0; } 98.333%, 100% { opacity: 1; } }
+.d5 { animation: d5 21.6s linear infinite; }
+.r5 { opacity: 1; }</style>
+<rect x="0.5" y="0.5" width="999" height="539" rx="14" fill="#fbfaf8" stroke="#e7e3dc"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6860"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a3412"/></marker></defs>
+<text x="30" y="42" class="t1" text-anchor="start" >Round after round: what training means here</text>
+<text x="30" y="66" class="t2" text-anchor="start" >No gradient descent: each round the world doubles, the changed model reads everything again, and a lesson is kept only if it passes.</text>
+<path d="M353.3,153.8 Q406.7,157.2 437.2,191.2" fill="none" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="0" opacity="0.8" transform="translate(0,0)"/>
+<path d="M490.5,262.6 Q513.4,300.0 490.5,337.4" fill="none" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="0" opacity="0.8" transform="translate(0,0)"/>
+<path d="M437.2,408.8 Q406.7,442.8 353.3,446.2" fill="none" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="0" opacity="0.8" transform="translate(0,0)"/>
+<path d="M246.7,446.2 Q193.3,442.8 162.8,408.8" fill="none" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="0" opacity="0.8" transform="translate(0,0)"/>
+<path d="M109.5,337.4 Q86.6,300.0 109.5,262.6" fill="none" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="0" opacity="0.8" transform="translate(0,0)"/>
+<path d="M162.8,191.2 Q193.3,157.2 246.7,153.8" fill="none" stroke="#6e6860" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="0" opacity="0.8" transform="translate(0,0)"/>
+<rect x="225.0" y="104.0" width="150" height="52" rx="10" fill="#f3f0eb" stroke="#e7e3dc" style="animation: hl 3.6s linear 0.0s infinite"/>
+<text x="300.0" y="126.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 0.0s infinite">New questions</text>
+<text x="300.0" y="142.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 0.0s infinite">arrive</text>
+<rect x="415.5" y="189.0" width="150" height="52" rx="10" fill="#f3f0eb" stroke="#e7e3dc" style="animation: hl 3.6s linear 0.6s infinite"/>
+<text x="490.5" y="211.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 0.6s infinite">Score them</text>
+<text x="490.5" y="227.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 0.6s infinite">before learning</text>
+<rect x="415.5" y="359.0" width="150" height="52" rx="10" fill="#f3f0eb" stroke="#e7e3dc" style="animation: hl 3.6s linear 1.2s infinite"/>
+<text x="490.5" y="381.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 1.2s infinite">Read every question</text>
+<text x="490.5" y="397.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 1.2s infinite">through the model</text>
+<rect x="225.0" y="444.0" width="150" height="52" rx="10" fill="#f3f0eb" stroke="#e7e3dc" style="animation: hl 3.6s linear 1.8s infinite"/>
+<text x="300.0" y="466.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 1.8s infinite">Fit three</text>
+<text x="300.0" y="482.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 1.8s infinite">learners</text>
+<rect x="34.5" y="359.0" width="150" height="52" rx="10" fill="#f3f0eb" stroke="#e7e3dc" style="animation: hl 3.6s linear 2.4s infinite"/>
+<text x="109.5" y="381.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 2.4s infinite">Find the</text>
+<text x="109.5" y="397.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 2.4s infinite">lever</text>
+<rect x="34.5" y="189.0" width="150" height="52" rx="10" fill="#f3f0eb" stroke="#e7e3dc" style="animation: hl 3.6s linear 3.0s infinite"/>
+<text x="109.5" y="211.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 3.0s infinite">Check, then keep</text>
+<text x="109.5" y="227.0" class="lab" text-anchor="middle" style="animation: hlt 3.6s linear 3.0s infinite">or refuse</text>
+<g class="r0"><text x="300" y="278" class="t1" text-anchor="middle" >Round 1</text><text x="300" y="304" class="lab" text-anchor="middle" >384 new questions</text><text x="300" y="324" class="small" text-anchor="middle" >world so far 384</text><text x="300" y="348" class="lab bold" text-anchor="middle" style="fill:#9a3412">lesson 1 kept</text></g>
+<g class="r1"><text x="300" y="278" class="t1" text-anchor="middle" >Round 2</text><text x="300" y="304" class="lab" text-anchor="middle" >768 new questions</text><text x="300" y="324" class="small" text-anchor="middle" >world so far 1,152</text><text x="300" y="348" class="lab bold" text-anchor="middle" style="fill:#9a3412">lesson 2 kept</text></g>
+<g class="r2"><text x="300" y="278" class="t1" text-anchor="middle" >Round 3</text><text x="300" y="304" class="lab" text-anchor="middle" >1,536 new questions</text><text x="300" y="324" class="small" text-anchor="middle" >world so far 2,688</text><text x="300" y="348" class="lab bold" text-anchor="middle" style="fill:#9a3412">lesson 3 kept</text></g>
+<g class="r3"><text x="300" y="278" class="t1" text-anchor="middle" >Round 4</text><text x="300" y="304" class="lab" text-anchor="middle" >3,072 new questions</text><text x="300" y="324" class="small" text-anchor="middle" >world so far 5,760</text><text x="300" y="348" class="lab bold" text-anchor="middle" style="fill:#9a3412">lesson 4 kept</text></g>
+<g class="r4"><text x="300" y="278" class="t1" text-anchor="middle" >Round 5</text><text x="300" y="304" class="lab" text-anchor="middle" >6,144 new questions</text><text x="300" y="324" class="small" text-anchor="middle" >world so far 11,904</text><text x="300" y="348" class="lab bold" text-anchor="middle" style="fill:#9a3412">lesson 5 kept</text></g>
+<g class="r5"><text x="300" y="278" class="t1" text-anchor="middle" >Round 6</text><text x="300" y="304" class="lab" text-anchor="middle" >12,288 new questions</text><text x="300" y="324" class="small" text-anchor="middle" >world so far 24,192</text><text x="300" y="348" class="lab bold" text-anchor="middle" style="fill:#9a3412">no lesson passed: stop</text></g>
+<rect x="600" y="96" width="370" height="412" rx="10" fill="#ffffff" stroke="#e7e3dc" />
+<text x="616" y="122" class="lab bold" text-anchor="start" >Model alone on that round's new questions</text>
+<circle cx="622" cy="144" r="5" fill="#e0956e"/>
+<text x="632" y="148" class="small" text-anchor="start" >as released</text>
+<circle cx="722" cy="144" r="5" fill="#9a3412"/>
+<text x="732" y="148" class="small" text-anchor="start" >with Sthiti</text>
+<line x1="670.0" x2="670.0" y1="162" y2="442" stroke="#e7e3dc"/>
+<text x="670.0" y="462" class="small" text-anchor="middle" >70%</text>
+<line x1="732.5" x2="732.5" y1="162" y2="442" stroke="#e7e3dc"/>
+<text x="732.5" y="462" class="small" text-anchor="middle" >75%</text>
+<line x1="795.0" x2="795.0" y1="162" y2="442" stroke="#e7e3dc"/>
+<text x="795.0" y="462" class="small" text-anchor="middle" >80%</text>
+<line x1="857.5" x2="857.5" y1="162" y2="442" stroke="#e7e3dc"/>
+<text x="857.5" y="462" class="small" text-anchor="middle" >85%</text>
+<line x1="920.0" x2="920.0" y1="162" y2="442" stroke="#e7e3dc"/>
+<text x="920.0" y="462" class="small" text-anchor="middle" >90%</text>
+<g class="d0"><text x="616" y="188" class="small" text-anchor="start" >Round 1</text><line x1="777.5" x2="777.5" y1="184" y2="184" stroke="#9a3412" stroke-width="2" opacity="0.5"/><circle cx="777.5" cy="184" r="5" fill="#e0956e"/><circle cx="777.5" cy="184" r="5.5" fill="#9a3412"/><text x="787.4999999999999" y="188" class="small" text-anchor="start" >78.6%</text></g>
+<g class="d1"><text x="616" y="232" class="small" text-anchor="start" >Round 2</text><line x1="701.2" x2="760.0" y1="228" y2="228" stroke="#9a3412" stroke-width="2" opacity="0.5"/><circle cx="701.2" cy="228" r="5" fill="#e0956e"/><circle cx="760.0" cy="228" r="5.5" fill="#9a3412"/><text x="770.0" y="232" class="small" text-anchor="start" >77.2%</text></g>
+<g class="d2"><text x="616" y="276" class="small" text-anchor="start" >Round 3</text><line x1="708.7" x2="806.2" y1="272" y2="272" stroke="#9a3412" stroke-width="2" opacity="0.5"/><circle cx="708.7" cy="272" r="5" fill="#e0956e"/><circle cx="806.2" cy="272" r="5.5" fill="#9a3412"/><text x="816.25" y="276" class="small" text-anchor="start" >80.9%</text></g>
+<g class="d3"><text x="616" y="320" class="small" text-anchor="start" >Round 4</text><line x1="711.2" x2="813.8" y1="316" y2="316" stroke="#9a3412" stroke-width="2" opacity="0.5"/><circle cx="711.2" cy="316" r="5" fill="#e0956e"/><circle cx="813.8" cy="316" r="5.5" fill="#9a3412"/><text x="823.75" y="320" class="small" text-anchor="start" >81.5%</text></g>
+<g class="d4"><text x="616" y="364" class="small" text-anchor="start" >Round 5</text><line x1="738.8" x2="852.5" y1="360" y2="360" stroke="#9a3412" stroke-width="2" opacity="0.5"/><circle cx="738.8" cy="360" r="5" fill="#e0956e"/><circle cx="852.5" cy="360" r="5.5" fill="#9a3412"/><text x="862.5" y="364" class="small" text-anchor="start" >84.6%</text></g>
+<g class="d5"><text x="616" y="408" class="small" text-anchor="start" >Round 6</text><line x1="722.5" x2="857.5" y1="404" y2="404" stroke="#9a3412" stroke-width="2" opacity="0.5"/><circle cx="722.5" cy="404" r="5" fill="#e0956e"/><circle cx="857.5" cy="404" r="5.5" fill="#9a3412"/><text x="867.5" y="408" class="small" text-anchor="start" >85.0%</text></g>
+<text x="616" y="496" class="small" text-anchor="start" >Lessons stop when the model reaches its learner (86.1%).</text>
+</svg>

@@ -1,0 +1,104 @@
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 103/851 [00:00<00:00, 1012.67it/s]Loading weights:  24%|██▍       | 205/851 [00:00<00:00, 791.88it/s] Loading weights:  34%|███▍      | 288/851 [00:00<00:00, 806.68it/s]Loading weights:  44%|████▎     | 371/851 [00:00<00:00, 655.07it/s]Loading weights:  55%|█████▍    | 465/851 [00:00<00:00, 732.16it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 1199.39it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+04:10:55 27B loaded; 3000 train / 600 test questions read; 27B alone on test {'all': 0.7283, 'biology_gen': 0.8133, 'physics_gen': 0.6433}
+04:11:17 learner over layers [31, 46]: test {'all': 0.8467, 'biology_gen': 0.92, 'physics_gen': 0.7733}, trusted True
+04:13:20 gradients of the 27B's answer at 384 questions, 123s: {31: (0.358, 0.995), 46: (0.664, 1.0)}
+04:13:33 layer 31: learner on test {'all': 0.83, 'biology_gen': 0.9033, 'physics_gen': 0.7567} (trusted True) | |d| 4.5 vs |state| 85.5 | cosines {'sep~probe': 0.299, 'sep~choice': 0.975, 'sep~grad': 0.105, 'probe~choice': 0.287, 'probe~grad': 0.052, 'choice~grad': 0.121}
+04:13:38 layer 31 sep    opt learner gamma  0.5: pushed 27B 0.742 (fixes 8, breaks 0) | {'biology_gen': 0.8233, 'physics_gen': 0.66}
+04:13:44 layer 31 sep    opt learner gamma  1.0: pushed 27B 0.747 (fixes 13, breaks 2) | {'biology_gen': 0.8333, 'physics_gen': 0.66}
+04:13:49 layer 31 sep    opt learner gamma  2.0: pushed 27B 0.752 (fixes 16, breaks 2) | {'biology_gen': 0.8367, 'physics_gen': 0.6667}
+04:13:55 layer 31 sep    opt learner gamma  4.0: pushed 27B 0.757 (fixes 24, breaks 7) | {'biology_gen': 0.8433, 'physics_gen': 0.67}
+04:14:00 layer 31 sep    opt learner gamma  8.0: pushed 27B 0.787 (fixes 46, breaks 11) | {'biology_gen': 0.8733, 'physics_gen': 0.7}
+04:14:06 layer 31 sep    opt oracle  gamma  1.0: pushed 27B 0.750 (fixes 13, breaks 0) | {'biology_gen': 0.8367, 'physics_gen': 0.6633}
+04:14:11 layer 31 sep    opt oracle  gamma  4.0: pushed 27B 0.827 (fixes 61, breaks 2) | {'biology_gen': 0.8933, 'physics_gen': 0.76}
+04:14:17 layer 31 sep    opt oracle  gamma 16.0: pushed 27B 0.942 (fixes 129, breaks 1) | {'biology_gen': 0.9533, 'physics_gen': 0.93}
+04:14:22 layer 31 sep    all learner gamma  0.5: pushed 27B 0.745 (fixes 12, breaks 2) | {'biology_gen': 0.8333, 'physics_gen': 0.6567}
+04:14:28 layer 31 sep    all learner gamma  1.0: pushed 27B 0.750 (fixes 20, breaks 7) | {'biology_gen': 0.8367, 'physics_gen': 0.6633}
+04:14:33 layer 31 sep    all learner gamma  2.0: pushed 27B 0.737 (fixes 23, breaks 18) | {'biology_gen': 0.8267, 'physics_gen': 0.6467}
+04:14:39 layer 31 sep    all learner gamma  4.0: pushed 27B 0.727 (fixes 33, breaks 34) | {'biology_gen': 0.8167, 'physics_gen': 0.6367}
+04:14:44 layer 31 probe  opt learner gamma  0.5: pushed 27B 0.740 (fixes 7, breaks 0) | {'biology_gen': 0.8233, 'physics_gen': 0.6567}
+04:14:50 layer 31 probe  opt learner gamma  1.0: pushed 27B 0.742 (fixes 8, breaks 0) | {'biology_gen': 0.8267, 'physics_gen': 0.6567}
+04:14:55 layer 31 probe  opt learner gamma  2.0: pushed 27B 0.747 (fixes 11, breaks 0) | {'biology_gen': 0.8267, 'physics_gen': 0.6667}
+04:15:01 layer 31 probe  opt learner gamma  4.0: pushed 27B 0.750 (fixes 14, breaks 1) | {'biology_gen': 0.83, 'physics_gen': 0.67}
+04:15:06 layer 31 probe  opt learner gamma  8.0: pushed 27B 0.770 (fixes 27, breaks 2) | {'biology_gen': 0.85, 'physics_gen': 0.69}
+04:15:12 layer 31 probe  opt oracle  gamma  1.0: pushed 27B 0.745 (fixes 11, breaks 1) | {'biology_gen': 0.8267, 'physics_gen': 0.6633}
+04:15:17 layer 31 probe  opt oracle  gamma  4.0: pushed 27B 0.770 (fixes 27, breaks 2) | {'biology_gen': 0.85, 'physics_gen': 0.69}
+04:15:23 layer 31 probe  opt oracle  gamma 16.0: pushed 27B 0.863 (fixes 86, breaks 5) | {'biology_gen': 0.8967, 'physics_gen': 0.83}
+04:15:28 layer 31 probe  all learner gamma  0.5: pushed 27B 0.737 (fixes 6, breaks 1) | {'biology_gen': 0.8233, 'physics_gen': 0.65}
+04:15:34 layer 31 probe  all learner gamma  1.0: pushed 27B 0.742 (fixes 10, breaks 2) | {'biology_gen': 0.8267, 'physics_gen': 0.6567}
+04:15:39 layer 31 probe  all learner gamma  2.0: pushed 27B 0.737 (fixes 16, breaks 11) | {'biology_gen': 0.8267, 'physics_gen': 0.6467}
+04:15:45 layer 31 probe  all learner gamma  4.0: pushed 27B 0.737 (fixes 27, breaks 22) | {'biology_gen': 0.8133, 'physics_gen': 0.66}
+04:15:50 layer 31 choice opt learner gamma  0.5: pushed 27B 0.743 (fixes 9, breaks 0) | {'biology_gen': 0.8267, 'physics_gen': 0.66}
+04:15:56 layer 31 choice opt learner gamma  1.0: pushed 27B 0.747 (fixes 12, breaks 1) | {'biology_gen': 0.8333, 'physics_gen': 0.66}
+04:16:01 layer 31 choice opt learner gamma  2.0: pushed 27B 0.750 (fixes 17, breaks 4) | {'biology_gen': 0.84, 'physics_gen': 0.66}
+04:16:07 layer 31 choice opt learner gamma  4.0: pushed 27B 0.760 (fixes 26, breaks 7) | {'biology_gen': 0.8467, 'physics_gen': 0.6733}
+04:16:12 layer 31 choice opt learner gamma  8.0: pushed 27B 0.785 (fixes 46, breaks 12) | {'biology_gen': 0.87, 'physics_gen': 0.7}
+04:16:18 layer 31 choice opt oracle  gamma  1.0: pushed 27B 0.758 (fixes 18, breaks 0) | {'biology_gen': 0.85, 'physics_gen': 0.6667}
+04:16:23 layer 31 choice opt oracle  gamma  4.0: pushed 27B 0.837 (fixes 67, breaks 2) | {'biology_gen': 0.9033, 'physics_gen': 0.77}
+04:16:29 layer 31 choice opt oracle  gamma 16.0: pushed 27B 0.933 (fixes 126, breaks 3) | {'biology_gen': 0.95, 'physics_gen': 0.9167}
+04:16:34 layer 31 choice all learner gamma  0.5: pushed 27B 0.747 (fixes 13, breaks 2) | {'biology_gen': 0.83, 'physics_gen': 0.6633}
+04:16:40 layer 31 choice all learner gamma  1.0: pushed 27B 0.753 (fixes 22, breaks 7) | {'biology_gen': 0.8367, 'physics_gen': 0.67}
+04:16:45 layer 31 choice all learner gamma  2.0: pushed 27B 0.737 (fixes 24, breaks 19) | {'biology_gen': 0.8233, 'physics_gen': 0.65}
+04:16:51 layer 31 choice all learner gamma  4.0: pushed 27B 0.715 (fixes 36, breaks 44) | {'biology_gen': 0.8033, 'physics_gen': 0.6267}
+04:16:56 layer 31 grad   opt learner gamma  0.5: pushed 27B 0.755 (fixes 19, breaks 3) | {'biology_gen': 0.84, 'physics_gen': 0.67}
+04:17:02 layer 31 grad   opt learner gamma  1.0: pushed 27B 0.787 (fixes 38, breaks 3) | {'biology_gen': 0.86, 'physics_gen': 0.7133}
+04:17:07 layer 31 grad   opt learner gamma  2.0: pushed 27B 0.808 (fixes 58, breaks 10) | {'biology_gen': 0.8833, 'physics_gen': 0.7333}
+04:17:13 layer 31 grad   opt learner gamma  4.0: pushed 27B 0.815 (fixes 76, breaks 24) | {'biology_gen': 0.89, 'physics_gen': 0.74}
+04:17:18 layer 31 grad   opt learner gamma  8.0: pushed 27B 0.822 (fixes 87, breaks 31) | {'biology_gen': 0.91, 'physics_gen': 0.7333}
+04:17:24 layer 31 grad   opt oracle  gamma  1.0: pushed 27B 0.900 (fixes 103, breaks 0) | {'biology_gen': 0.9267, 'physics_gen': 0.8733}
+04:17:29 layer 31 grad   opt oracle  gamma  4.0: pushed 27B 0.992 (fixes 158, breaks 0) | {'biology_gen': 0.9933, 'physics_gen': 0.99}
+04:17:35 layer 31 grad   opt oracle  gamma 16.0: pushed 27B 0.998 (fixes 162, breaks 0) | {'biology_gen': 0.9967, 'physics_gen': 1.0}
+04:17:40 layer 31 grad   all learner gamma  0.5: pushed 27B 0.765 (fixes 29, breaks 7) | {'biology_gen': 0.8533, 'physics_gen': 0.6767}
+04:17:46 layer 31 grad   all learner gamma  1.0: pushed 27B 0.785 (fixes 48, breaks 14) | {'biology_gen': 0.87, 'physics_gen': 0.7}
+04:17:51 layer 31 grad   all learner gamma  2.0: pushed 27B 0.788 (fixes 63, breaks 27) | {'biology_gen': 0.8633, 'physics_gen': 0.7133}
+04:17:57 layer 31 grad   all learner gamma  4.0: pushed 27B 0.783 (fixes 82, breaks 49) | {'biology_gen': 0.8733, 'physics_gen': 0.6933}
+04:18:07 layer 46: learner on test {'all': 0.84, 'biology_gen': 0.9133, 'physics_gen': 0.7667} (trusted True) | |d| 8.3 vs |state| 103.1 | cosines {'sep~probe': 0.273, 'sep~choice': 0.984, 'sep~grad': 0.226, 'probe~choice': 0.24, 'probe~grad': 0.092, 'choice~grad': 0.233}
+04:18:13 layer 46 sep    opt learner gamma  0.5: pushed 27B 0.747 (fixes 13, breaks 2) | {'biology_gen': 0.83, 'physics_gen': 0.6633}
+04:18:18 layer 46 sep    opt learner gamma  1.0: pushed 27B 0.748 (fixes 16, breaks 4) | {'biology_gen': 0.8333, 'physics_gen': 0.6633}
+04:18:24 layer 46 sep    opt learner gamma  2.0: pushed 27B 0.773 (fixes 30, breaks 3) | {'biology_gen': 0.86, 'physics_gen': 0.6867}
+04:18:29 layer 46 sep    opt learner gamma  4.0: pushed 27B 0.793 (fixes 47, breaks 8) | {'biology_gen': 0.8733, 'physics_gen': 0.7133}
+04:18:35 layer 46 sep    opt learner gamma  8.0: pushed 27B 0.797 (fixes 54, breaks 13) | {'biology_gen': 0.8667, 'physics_gen': 0.7267}
+04:18:40 layer 46 sep    opt oracle  gamma  1.0: pushed 27B 0.822 (fixes 56, breaks 0) | {'biology_gen': 0.8733, 'physics_gen': 0.77}
+04:18:46 layer 46 sep    opt oracle  gamma  4.0: pushed 27B 0.945 (fixes 130, breaks 0) | {'biology_gen': 0.9567, 'physics_gen': 0.9333}
+04:18:51 layer 46 sep    opt oracle  gamma 16.0: pushed 27B 0.953 (fixes 136, breaks 1) | {'biology_gen': 0.9533, 'physics_gen': 0.9533}
+04:18:57 layer 46 sep    all learner gamma  0.5: pushed 27B 0.757 (fixes 18, breaks 1) | {'biology_gen': 0.8433, 'physics_gen': 0.67}
+04:19:02 layer 46 sep    all learner gamma  1.0: pushed 27B 0.767 (fixes 32, breaks 9) | {'biology_gen': 0.85, 'physics_gen': 0.6833}
+04:19:08 layer 46 sep    all learner gamma  2.0: pushed 27B 0.782 (fixes 46, breaks 14) | {'biology_gen': 0.86, 'physics_gen': 0.7033}
+04:19:13 layer 46 sep    all learner gamma  4.0: pushed 27B 0.778 (fixes 57, breaks 27) | {'biology_gen': 0.8633, 'physics_gen': 0.6933}
+04:19:19 layer 46 probe  opt learner gamma  0.5: pushed 27B 0.738 (fixes 6, breaks 0) | {'biology_gen': 0.8233, 'physics_gen': 0.6533}
+04:19:24 layer 46 probe  opt learner gamma  1.0: pushed 27B 0.742 (fixes 10, breaks 2) | {'biology_gen': 0.8233, 'physics_gen': 0.66}
+04:19:30 layer 46 probe  opt learner gamma  2.0: pushed 27B 0.750 (fixes 16, breaks 3) | {'biology_gen': 0.8333, 'physics_gen': 0.6667}
+04:19:35 layer 46 probe  opt learner gamma  4.0: pushed 27B 0.768 (fixes 26, breaks 2) | {'biology_gen': 0.85, 'physics_gen': 0.6867}
+04:19:41 layer 46 probe  opt learner gamma  8.0: pushed 27B 0.782 (fixes 37, breaks 5) | {'biology_gen': 0.85, 'physics_gen': 0.7133}
+04:19:46 layer 46 probe  opt oracle  gamma  1.0: pushed 27B 0.763 (fixes 21, breaks 0) | {'biology_gen': 0.84, 'physics_gen': 0.6867}
+04:19:52 layer 46 probe  opt oracle  gamma  4.0: pushed 27B 0.850 (fixes 73, breaks 0) | {'biology_gen': 0.8967, 'physics_gen': 0.8033}
+04:19:57 layer 46 probe  opt oracle  gamma 16.0: pushed 27B 0.862 (fixes 80, breaks 0) | {'biology_gen': 0.8967, 'physics_gen': 0.8267}
+04:20:03 layer 46 probe  all learner gamma  0.5: pushed 27B 0.738 (fixes 8, breaks 2) | {'biology_gen': 0.8267, 'physics_gen': 0.65}
+04:20:08 layer 46 probe  all learner gamma  1.0: pushed 27B 0.750 (fixes 15, breaks 2) | {'biology_gen': 0.8367, 'physics_gen': 0.6633}
+04:20:14 layer 46 probe  all learner gamma  2.0: pushed 27B 0.762 (fixes 25, breaks 5) | {'biology_gen': 0.84, 'physics_gen': 0.6833}
+04:20:19 layer 46 probe  all learner gamma  4.0: pushed 27B 0.762 (fixes 35, breaks 15) | {'biology_gen': 0.84, 'physics_gen': 0.6833}
+04:20:25 layer 46 choice opt learner gamma  0.5: pushed 27B 0.747 (fixes 13, breaks 2) | {'biology_gen': 0.8333, 'physics_gen': 0.66}
+04:20:30 layer 46 choice opt learner gamma  1.0: pushed 27B 0.755 (fixes 18, breaks 2) | {'biology_gen': 0.8433, 'physics_gen': 0.6667}
+04:20:36 layer 46 choice opt learner gamma  2.0: pushed 27B 0.772 (fixes 29, breaks 3) | {'biology_gen': 0.86, 'physics_gen': 0.6833}
+04:20:41 layer 46 choice opt learner gamma  4.0: pushed 27B 0.795 (fixes 48, breaks 8) | {'biology_gen': 0.8767, 'physics_gen': 0.7133}
+04:20:47 layer 46 choice opt learner gamma  8.0: pushed 27B 0.793 (fixes 53, breaks 14) | {'biology_gen': 0.8633, 'physics_gen': 0.7233}
+04:20:52 layer 46 choice opt oracle  gamma  1.0: pushed 27B 0.823 (fixes 57, breaks 0) | {'biology_gen': 0.88, 'physics_gen': 0.7667}
+04:20:58 layer 46 choice opt oracle  gamma  4.0: pushed 27B 0.947 (fixes 131, breaks 0) | {'biology_gen': 0.96, 'physics_gen': 0.9333}
+04:21:03 layer 46 choice opt oracle  gamma 16.0: pushed 27B 0.948 (fixes 133, breaks 1) | {'biology_gen': 0.95, 'physics_gen': 0.9467}
+04:21:09 layer 46 choice all learner gamma  0.5: pushed 27B 0.760 (fixes 22, breaks 3) | {'biology_gen': 0.84, 'physics_gen': 0.68}
+04:21:14 layer 46 choice all learner gamma  1.0: pushed 27B 0.767 (fixes 32, breaks 9) | {'biology_gen': 0.85, 'physics_gen': 0.6833}
+04:21:20 layer 46 choice all learner gamma  2.0: pushed 27B 0.782 (fixes 44, breaks 12) | {'biology_gen': 0.8667, 'physics_gen': 0.6967}
+04:21:25 layer 46 choice all learner gamma  4.0: pushed 27B 0.770 (fixes 54, breaks 29) | {'biology_gen': 0.85, 'physics_gen': 0.69}
+04:21:31 layer 46 grad   opt learner gamma  0.5: pushed 27B 0.770 (fixes 30, breaks 5) | {'biology_gen': 0.8567, 'physics_gen': 0.6833}
+04:21:36 layer 46 grad   opt learner gamma  1.0: pushed 27B 0.793 (fixes 47, breaks 8) | {'biology_gen': 0.8733, 'physics_gen': 0.7133}
+04:21:42 layer 46 grad   opt learner gamma  2.0: pushed 27B 0.818 (fixes 62, breaks 8) | {'biology_gen': 0.9, 'physics_gen': 0.7367}
+04:21:47 layer 46 grad   opt learner gamma  4.0: pushed 27B 0.817 (fixes 71, breaks 18) | {'biology_gen': 0.8967, 'physics_gen': 0.7367}
+04:21:52 layer 46 grad   opt learner gamma  8.0: pushed 27B 0.805 (fixes 70, breaks 24) | {'biology_gen': 0.88, 'physics_gen': 0.73}
+04:21:58 layer 46 grad   opt oracle  gamma  1.0: pushed 27B 0.963 (fixes 141, breaks 0) | {'biology_gen': 0.98, 'physics_gen': 0.9467}
+04:22:04 layer 46 grad   opt oracle  gamma  4.0: pushed 27B 1.000 (fixes 163, breaks 0) | {'biology_gen': 1.0, 'physics_gen': 1.0}
+04:22:09 layer 46 grad   opt oracle  gamma 16.0: pushed 27B 1.000 (fixes 163, breaks 0) | {'biology_gen': 1.0, 'physics_gen': 1.0}
+04:22:15 layer 46 grad   all learner gamma  0.5: pushed 27B 0.782 (fixes 43, breaks 11) | {'biology_gen': 0.87, 'physics_gen': 0.6933}
+04:22:20 layer 46 grad   all learner gamma  1.0: pushed 27B 0.795 (fixes 58, breaks 18) | {'biology_gen': 0.8733, 'physics_gen': 0.7167}
+04:22:25 layer 46 grad   all learner gamma  2.0: pushed 27B 0.795 (fixes 66, breaks 26) | {'biology_gen': 0.88, 'physics_gen': 0.71}
+04:22:31 layer 46 grad   all learner gamma  4.0: pushed 27B 0.783 (fixes 69, breaks 36) | {'biology_gen': 0.8667, 'physics_gen': 0.7}
+04:22:31 DONE in 13 min
