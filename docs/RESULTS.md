@@ -18,19 +18,19 @@ produce identical questions.
 |---|---|---|---|---|---|---|---|
 | 1 | 384 | 78.6% | 78.6% | - | 74.1% → 78.5% | 174 / 68 | yes |
 | 2 | 768 | 72.5% | 77.2% (+4.7) | - | 78.5% → 82.2% | 153 / 64 | yes |
-| 3 | 1,536 | 73.1% | 80.9% (+7.8) | 82.9% | 82.1% → 83.5% | 105 / 70 | yes |
-| 4 | 3,072 | 73.3% | 81.5% (+8.2) | 83.7% | 83.6% → 84.9% | 85 / 53 | yes |
+| 3 | 1,536 | 73.0% | 80.9% (+7.9) | 82.9% | 82.1% → 83.5% | 105 / 70 | yes |
+| 4 | 3,072 | 73.3% | 81.5% (+8.1) | 83.7% | 83.6% → 84.9% | 85 / 53 | yes |
 | 5 | 6,144 | 75.5% | 84.6% (+9.1) | 86.1% | 84.9% → 86.0% | 79 / 51 | yes |
-| 6 | 12,288 | 74.2% | 85.0% (+10.8) | 86.1% | 86.3% (no lesson) | 76 / 78 | no |
+| 6 | 12,288 | 74.2% | 85.0% (+10.7) | 86.1% | 86.3% (no lesson) | 76 / 78 | no |
 
-Benchmarks, start → after five lessons: GPQA 48.0 → 47.5, MMLU-Pro 60.2 → 60.0, HLE 14.1 → 14.8. Lessons
-changed at most 3 of the 300 out-of-subject check questions in any trial.
+Benchmarks, start → after five lessons: GPQA 48.0 → 47.5, MMLU-Pro 60.2 → 60.0, HLE 14.1 → 14.8. Each kept
+lesson changed at most 3 of the 300 out-of-subject check questions, and broke at most one.
 
 ## The road to it
 
 | Run | What changed | With lessons, on new questions | Benchmarks |
 |---|---|---|---|
-| `growlever3` | the defaults with a 600-question check set | +4.6, +7.9, +9.3, +7.7; 3 lessons, then gains of about one point too small for 600 questions to confirm | GPQA 48.0, MMLU-Pro 60.4, HLE 14.8 (flat) |
+| `growlever3` | the defaults with a 600-question check set | +4.6, +7.9, +9.3, +7.8; 3 lessons, then gains of about one point too small for 600 questions to confirm | GPQA 48.0, MMLU-Pro 60.4, HLE 14.8 (flat) |
 | `growlever2` | `--signal full --gate none`, 600-question check | +5.9, +7.4, +7.1, +6.4; stalled at 2 lessons | GPQA 49.0 → 41.9, MMLU-Pro 61.1 → 58.4 |
 | `growlever` | the lever test: one learner, 600 unseen questions, four directions, two signals, two placements | alone 72.8%; learner beside 84.0%; pushed along the lever 81.8% (layer 46) / 82.2% (layer 31); along mean right − mean wrong 79.7% / 78.7%; true labels along the lever 100% / 99.2%; at every token 79.5% / 78.8% | - |
 
@@ -55,5 +55,5 @@ here for the record. All of them kept the learning beside the model, or failed t
    almost completely.
 4. Pushing the whole judgement overshoots and stalls; pushing only the disagreement with the model's own pick,
    gated to its subject, keeps stacking and leaves other subjects alone.
-5. Learning stops at the learner's level, and each lesson adds less than the one before (4.4, 3.7, 1.4, 1.3, 1.1
+5. Learning stops at the learner's level, and each lesson adds less than the one before (4.4, 3.7, 1.5, 1.3, 1.2
    points on the check set): steady, not accelerating.

@@ -85,10 +85,10 @@ round that finds no such lesson adds nothing. The full method, step by step, is 
 |---|---|---|---|---|
 | 1 | 384 | 78.6% | 78.6% | 0 |
 | 2 | 768 | 72.5% | 77.2% (+4.7) | 1 |
-| 3 | 1,536 | 73.1% | 80.9% (+7.8) | 2 |
-| 4 | 3,072 | 73.3% | 81.5% (+8.2) | 3 |
+| 3 | 1,536 | 73.0% | 80.9% (+7.9) | 2 |
+| 4 | 3,072 | 73.3% | 81.5% (+8.1) | 3 |
 | 5 | 6,144 | 75.5% | 84.6% (+9.1) | 4 |
-| 6 | 12,288 | 74.2% | **85.0% (+10.8)** | 5 |
+| 6 | 12,288 | 74.2% | **85.0% (+10.7)** | 5 |
 
 | Benchmark, never learned from | Before | After five lessons |
 |---|---|---|
@@ -112,7 +112,7 @@ without the subject gate, cost seven points on GPQA. Every run is in [docs/RESUL
 Lessons act where each answer option ends, so this works on multiple-choice questions only; applied at every token, as
 a plain change of weights would be, the earlier, simpler push was weaker. The model cannot pass its learner, and
 because the learner reads only what is already in the model's state, the lessons move knowledge the model half had
-into its answers and add none it never had. Each lesson added less than the one before (4.4, 3.7, 1.4, 1.3 and 1.1
+into its answers and add none it never had. Each lesson added less than the one before (4.4, 3.7, 1.5, 1.3 and 1.2
 points on the check set), so the learning is steady, not accelerating. All of it is one model, two generated subjects
 and one run. None of it is evidence of superintelligence; it is evidence that a model can keep learning in use, inside
 itself, under a check. [docs/FUTURE.md](docs/FUTURE.md) lists the next experiments.
