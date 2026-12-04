@@ -1,0 +1,9450 @@
+{
+ "same_rel_check": [
+  {
+   "id": "P106_369",
+   "relation": "job",
+   "question": "What does David Yost do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P176_1608",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Prince R380?",
+   "refs": [
+    "Nissan"
+   ]
+  },
+  {
+   "id": "P19_20122",
+   "relation": "born",
+   "question": "What is the birthplace of Henry Mayhew?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P641_14097",
+   "relation": "sport",
+   "question": "In what sport does Elroy Hirsch compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P159_7640",
+   "relation": "hq",
+   "question": "Where is the head office of AIK Fotboll?",
+   "refs": [
+    "Stockholm"
+   ]
+  },
+  {
+   "id": "P159_3030",
+   "relation": "hq",
+   "question": "Where is the head office of Glitch Mode Recordings?",
+   "refs": [
+    "Chicago"
+   ]
+  },
+  {
+   "id": "P103_11330",
+   "relation": "lang",
+   "question": "Which language did Colette Darfeuil grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_19271",
+   "relation": "instr",
+   "question": "What instrument is Dean Friedman known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P103_7382",
+   "relation": "lang",
+   "question": "Which language did Ehud Olmert grow up speaking?",
+   "refs": [
+    "Hebrew"
+   ]
+  },
+  {
+   "id": "P106_3819",
+   "relation": "job",
+   "question": "What does Henry Chaplin, 1st Viscount Chaplin do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P103_6073",
+   "relation": "lang",
+   "question": "Which language did Isaac Vossius grow up speaking?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P19_8104",
+   "relation": "born",
+   "question": "What is the birthplace of Edward Duyker?",
+   "refs": [
+    "Melbourne"
+   ]
+  },
+  {
+   "id": "P103_2934",
+   "relation": "lang",
+   "question": "Which language did Marc Caro grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P641_10548",
+   "relation": "sport",
+   "question": "In what sport does Honus Wagner compete?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_17002",
+   "relation": "sport",
+   "question": "In what sport does Jason Kidd compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P1303_13885",
+   "relation": "instr",
+   "question": "What instrument is Artur Balsam known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P176_4180",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Alfa Romeo Montreal?",
+   "refs": [
+    "Fiat"
+   ]
+  },
+  {
+   "id": "P19_11623",
+   "relation": "born",
+   "question": "What is the birthplace of Jacques-Jean Barre?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P19_18198",
+   "relation": "born",
+   "question": "What is the birthplace of Gustav Struve?",
+   "refs": [
+    "Munich"
+   ]
+  },
+  {
+   "id": "P159_13539",
+   "relation": "hq",
+   "question": "Where is the head office of Starwood Capital Group?",
+   "refs": [
+    "Greenwich"
+   ]
+  },
+  {
+   "id": "P176_9119",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the BMW M50?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P106_10521",
+   "relation": "job",
+   "question": "What does Maurice Duverger do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P19_11203",
+   "relation": "born",
+   "question": "What is the birthplace of Guy Deghy?",
+   "refs": [
+    "Budapest"
+   ]
+  },
+  {
+   "id": "P1303_20703",
+   "relation": "instr",
+   "question": "What instrument is Ralph Towner known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P106_4164",
+   "relation": "job",
+   "question": "What does Thomas Hailes Lacy do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_9723",
+   "relation": "born",
+   "question": "What is the birthplace of Asad Malik?",
+   "refs": [
+    "Karachi"
+   ]
+  },
+  {
+   "id": "P19_425",
+   "relation": "born",
+   "question": "What is the birthplace of Haydn Bendall?",
+   "refs": [
+    "Essex"
+   ]
+  },
+  {
+   "id": "P159_421",
+   "relation": "hq",
+   "question": "Where is the head office of Bajaj Electricals?",
+   "refs": [
+    "Mumbai"
+   ]
+  },
+  {
+   "id": "P176_20690",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Suzuki Cappuccino?",
+   "refs": [
+    "Suzuki"
+   ]
+  },
+  {
+   "id": "P176_11210",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Apple IIGS?",
+   "refs": [
+    "Apple"
+   ]
+  },
+  {
+   "id": "P159_20376",
+   "relation": "hq",
+   "question": "Where is the head office of Mac Guff?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P159_3430",
+   "relation": "hq",
+   "question": "Where is the head office of Lokalbahn AG?",
+   "refs": [
+    "Munich"
+   ]
+  },
+  {
+   "id": "P176_6233",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Volvo Amazon?",
+   "refs": [
+    "Volvo"
+   ]
+  },
+  {
+   "id": "P159_3483",
+   "relation": "hq",
+   "question": "Where is the head office of Eros International?",
+   "refs": [
+    "Mumbai"
+   ]
+  },
+  {
+   "id": "P19_5929",
+   "relation": "born",
+   "question": "What is the birthplace of Lincoln Plumer?",
+   "refs": [
+    "Maryland"
+   ]
+  },
+  {
+   "id": "P103_5621",
+   "relation": "lang",
+   "question": "Which language did Jean-Jacques Pauvert grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_7870",
+   "relation": "job",
+   "question": "What does Raimundo Pereira do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P1303_17265",
+   "relation": "instr",
+   "question": "What instrument is Blind Willie McTell known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P106_14563",
+   "relation": "job",
+   "question": "What does Rick Genest do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P106_6382",
+   "relation": "job",
+   "question": "What does Albert Sharpe do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P1303_2034",
+   "relation": "instr",
+   "question": "What instrument is Pete Johnson known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P19_11460",
+   "relation": "born",
+   "question": "What is the birthplace of Carl H. Brans?",
+   "refs": [
+    "Dallas"
+   ]
+  },
+  {
+   "id": "P159_1955",
+   "relation": "hq",
+   "question": "Where is the head office of St Patrick's Athletic F.C.?",
+   "refs": [
+    "Dublin"
+   ]
+  },
+  {
+   "id": "P1303_14207",
+   "relation": "instr",
+   "question": "What instrument is Louis Moreau Gottschalk known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P641_16841",
+   "relation": "sport",
+   "question": "In what sport does Maurice Richard compete?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P103_13327",
+   "relation": "lang",
+   "question": "Which language did Yevgeny Yevtushenko grow up speaking?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P641_13654",
+   "relation": "sport",
+   "question": "In what sport does Stan Mikita compete?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_5547",
+   "relation": "sport",
+   "question": "In what sport does Michael Bradley compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P176_9331",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Eagle Medallion?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P159_21881",
+   "relation": "hq",
+   "question": "Where is the head office of Germanischer Lloyd SE?",
+   "refs": [
+    "Hamburg"
+   ]
+  },
+  {
+   "id": "P159_13704",
+   "relation": "hq",
+   "question": "Where is the head office of Destineer?",
+   "refs": [
+    "Minnesota"
+   ]
+  },
+  {
+   "id": "P106_10686",
+   "relation": "job",
+   "question": "What does Alberto Prebisch do for a living?",
+   "refs": [
+    "architect"
+   ]
+  },
+  {
+   "id": "P176_18809",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Porsche 936?",
+   "refs": [
+    "Porsche"
+   ]
+  },
+  {
+   "id": "P176_19645",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the IBM 6150 RT?",
+   "refs": [
+    "IBM"
+   ]
+  },
+  {
+   "id": "P103_12014",
+   "relation": "lang",
+   "question": "Which language did Marc-Philippe Daubresse grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_9415",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Pontiac Firebird?",
+   "refs": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "P106_17970",
+   "relation": "job",
+   "question": "What does Jan Tennant do for a living?",
+   "refs": [
+    "journalist"
+   ]
+  },
+  {
+   "id": "P1303_6604",
+   "relation": "instr",
+   "question": "What instrument is David Isberg known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P176_9507",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Suzuki Ertiga?",
+   "refs": [
+    "Suzuki"
+   ]
+  },
+  {
+   "id": "P19_6047",
+   "relation": "born",
+   "question": "What is the birthplace of Lawrence Bayne?",
+   "refs": [
+    "Toronto"
+   ]
+  },
+  {
+   "id": "P103_3988",
+   "relation": "lang",
+   "question": "Which language did Michel Subor grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_21544",
+   "relation": "lang",
+   "question": "Which language did Marie Glory grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P641_21559",
+   "relation": "sport",
+   "question": "In what sport does Joe Garagiola Sr. compete?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P176_3213",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Daihatsu Terios?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P176_10257",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Lumia series?",
+   "refs": [
+    "Microsoft"
+   ]
+  },
+  {
+   "id": "P106_12076",
+   "relation": "job",
+   "question": "What does Jef Gaitan do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P103_21442",
+   "relation": "lang",
+   "question": "Which language did Luc Besson grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P159_8152",
+   "relation": "hq",
+   "question": "Where is the head office of Vortex Comics?",
+   "refs": [
+    "Toronto"
+   ]
+  },
+  {
+   "id": "P106_8846",
+   "relation": "job",
+   "question": "What does Anders Fogh Rasmussen do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P176_4171",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Renault 21?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P176_17545",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Honda Civic (ninth generation)?",
+   "refs": [
+    "Honda"
+   ]
+  },
+  {
+   "id": "P106_10979",
+   "relation": "job",
+   "question": "What does Pearse Doherty do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P176_12981",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Ferrari 550?",
+   "refs": [
+    "Ferrari"
+   ]
+  },
+  {
+   "id": "P103_18600",
+   "relation": "lang",
+   "question": "Which language did Frans G. Bengtsson grow up speaking?",
+   "refs": [
+    "Swedish"
+   ]
+  },
+  {
+   "id": "P19_2884",
+   "relation": "born",
+   "question": "What is the birthplace of Cory Bernardi?",
+   "refs": [
+    "Adelaide"
+   ]
+  },
+  {
+   "id": "P176_7894",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Daihatsu Sirion?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P1303_8223",
+   "relation": "instr",
+   "question": "What instrument is Hal Russell known for playing?",
+   "refs": [
+    "trumpet"
+   ]
+  },
+  {
+   "id": "P176_2099",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Cadillac Fleetwood?",
+   "refs": [
+    "Cadillac"
+   ]
+  },
+  {
+   "id": "P103_13118",
+   "relation": "lang",
+   "question": "Which language did Florent Chrestien grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P159_16209",
+   "relation": "hq",
+   "question": "Where is the head office of MacMillan Bloedel?",
+   "refs": [
+    "Vancouver"
+   ]
+  },
+  {
+   "id": "P176_19508",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Cyber-shot?",
+   "refs": [
+    "Sony"
+   ]
+  },
+  {
+   "id": "P1303_6459",
+   "relation": "instr",
+   "question": "What instrument is Martin McCarrick known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P103_15479",
+   "relation": "lang",
+   "question": "Which language did Albert Sarraut grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P159_4854",
+   "relation": "hq",
+   "question": "Where is the head office of Wimm-Bill-Dann Foods?",
+   "refs": [
+    "Moscow"
+   ]
+  },
+  {
+   "id": "P159_11782",
+   "relation": "hq",
+   "question": "Where is the head office of HSH Nordbank?",
+   "refs": [
+    "Hamburg"
+   ]
+  },
+  {
+   "id": "P103_11188",
+   "relation": "lang",
+   "question": "Which language did Eugene Roshal grow up speaking?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P176_7580",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Suzuki GSX-R1000?",
+   "refs": [
+    "Suzuki"
+   ]
+  },
+  {
+   "id": "P103_11941",
+   "relation": "lang",
+   "question": "Which language did Woodrow Wilson grow up speaking?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P1303_3955",
+   "relation": "instr",
+   "question": "What instrument is Millard Powers known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P641_18964",
+   "relation": "sport",
+   "question": "In what sport does Phil Jackson compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_900",
+   "relation": "sport",
+   "question": "In what sport does Michael Umaña compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P159_9494",
+   "relation": "hq",
+   "question": "Where is the head office of Weta Digital?",
+   "refs": [
+    "Wellington"
+   ]
+  },
+  {
+   "id": "P176_9092",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Toyota Land Cruiser Prado?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P159_13943",
+   "relation": "hq",
+   "question": "Where is the head office of Beijing Guoan F.C.?",
+   "refs": [
+    "Beijing"
+   ]
+  },
+  {
+   "id": "P106_9450",
+   "relation": "job",
+   "question": "What does Lucha Villa do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P106_7819",
+   "relation": "job",
+   "question": "What does Kether Donohue do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P103_7100",
+   "relation": "lang",
+   "question": "Which language did Aletta Jacobs grow up speaking?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P106_8385",
+   "relation": "job",
+   "question": "What does Christiane Noll do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P103_17914",
+   "relation": "lang",
+   "question": "Which language did Paul Le Person grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_19454",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Ferrari 166 S?",
+   "refs": [
+    "Ferrari"
+   ]
+  },
+  {
+   "id": "P106_16245",
+   "relation": "job",
+   "question": "What does Dude Harlino do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P159_16406",
+   "relation": "hq",
+   "question": "Where is the head office of Henry Ford Health System?",
+   "refs": [
+    "Detroit"
+   ]
+  },
+  {
+   "id": "P103_3704",
+   "relation": "lang",
+   "question": "Which language did Corinne Calvet grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_8701",
+   "relation": "instr",
+   "question": "What instrument is Lee Jong-hyun known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P19_6662",
+   "relation": "born",
+   "question": "What is the birthplace of Sylvain Chauveau?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P176_17499",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Cadillac Series 355?",
+   "refs": [
+    "Cadillac"
+   ]
+  },
+  {
+   "id": "P106_17186",
+   "relation": "job",
+   "question": "What does Josephine Mitchell do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P106_2382",
+   "relation": "job",
+   "question": "What does Ledisi do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P103_19509",
+   "relation": "lang",
+   "question": "Which language did Thom Hoffman grow up speaking?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P19_564",
+   "relation": "born",
+   "question": "What is the birthplace of Raimondo Van Riel?",
+   "refs": [
+    "Rome"
+   ]
+  },
+  {
+   "id": "P1303_12835",
+   "relation": "instr",
+   "question": "What instrument is Dennis Coffey known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P176_3453",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Cadillac XTS?",
+   "refs": [
+    "Cadillac"
+   ]
+  },
+  {
+   "id": "P159_4908",
+   "relation": "hq",
+   "question": "Where is the head office of John B. Stetson Company?",
+   "refs": [
+    "Philadelphia"
+   ]
+  },
+  {
+   "id": "P19_14818",
+   "relation": "born",
+   "question": "What is the birthplace of Giuseppe Baini?",
+   "refs": [
+    "Rome"
+   ]
+  },
+  {
+   "id": "P106_19859",
+   "relation": "job",
+   "question": "What does Ashok Mitra do for a living?",
+   "refs": [
+    "economist"
+   ]
+  },
+  {
+   "id": "P1303_16933",
+   "relation": "instr",
+   "question": "What instrument is Nat King Cole known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P159_7582",
+   "relation": "hq",
+   "question": "Where is the head office of HAVELSAN?",
+   "refs": [
+    "Ankara"
+   ]
+  },
+  {
+   "id": "P641_6839",
+   "relation": "sport",
+   "question": "In what sport does Carlos Bocanegra compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P176_19046",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the BMW M62?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P19_4470",
+   "relation": "born",
+   "question": "What is the birthplace of Eddie Creatchman?",
+   "refs": [
+    "Montreal"
+   ]
+  },
+  {
+   "id": "P103_17228",
+   "relation": "lang",
+   "question": "Which language did Jean-Pierre Thiollet grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_20189",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Renault Laguna?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P106_21473",
+   "relation": "job",
+   "question": "What does Alfred Francis Russell do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P106_20488",
+   "relation": "job",
+   "question": "What does Rita Bahuguna do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P19_10651",
+   "relation": "born",
+   "question": "What is the birthplace of Edward Joseph Kelly?",
+   "refs": [
+    "Chicago"
+   ]
+  },
+  {
+   "id": "P106_16339",
+   "relation": "job",
+   "question": "What does Helen Lederer do for a living?",
+   "refs": [
+    "comedian"
+   ]
+  },
+  {
+   "id": "P19_14101",
+   "relation": "born",
+   "question": "What is the birthplace of Tony Rumble?",
+   "refs": [
+    "Boston"
+   ]
+  },
+  {
+   "id": "P176_1996",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Chrysler 200?",
+   "refs": [
+    "Chrysler"
+   ]
+  },
+  {
+   "id": "P103_15982",
+   "relation": "lang",
+   "question": "Which language did Victor Horta grow up speaking?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P159_8985",
+   "relation": "hq",
+   "question": "Where is the head office of Reaktion Books?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P176_2889",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Porsche 996?",
+   "refs": [
+    "Porsche"
+   ]
+  },
+  {
+   "id": "P106_5692",
+   "relation": "job",
+   "question": "What does Morris Carnovsky do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P159_13263",
+   "relation": "hq",
+   "question": "Where is the head office of Aer Arann?",
+   "refs": [
+    "Dublin"
+   ]
+  },
+  {
+   "id": "P106_5776",
+   "relation": "job",
+   "question": "What does Enrique Granados do for a living?",
+   "refs": [
+    "composer"
+   ]
+  },
+  {
+   "id": "P1303_1831",
+   "relation": "instr",
+   "question": "What instrument is James Honeyman-Scott known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P1303_1383",
+   "relation": "instr",
+   "question": "What instrument is Jean-Jacques Goldman known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P106_1229",
+   "relation": "job",
+   "question": "What does Hugh Bonneville do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P641_11404",
+   "relation": "sport",
+   "question": "In what sport does Barry Bonds compete?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P176_20501",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Chevrolet Aveo T200?",
+   "refs": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "P1303_2063",
+   "relation": "instr",
+   "question": "What instrument is Bert Joris known for playing?",
+   "refs": [
+    "trumpet"
+   ]
+  },
+  {
+   "id": "P103_1897",
+   "relation": "lang",
+   "question": "Which language did Ivan Puni grow up speaking?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P106_7967",
+   "relation": "job",
+   "question": "What does Jinpachi Nezu do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_10098",
+   "relation": "born",
+   "question": "What is the birthplace of Achille Campanile?",
+   "refs": [
+    "Rome"
+   ]
+  },
+  {
+   "id": "P641_20853",
+   "relation": "sport",
+   "question": "In what sport does Viacheslav Fetisov compete?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P159_301",
+   "relation": "hq",
+   "question": "Where is the head office of BSC Young Boys?",
+   "refs": [
+    "Bern"
+   ]
+  },
+  {
+   "id": "P159_20924",
+   "relation": "hq",
+   "question": "Where is the head office of Packt Publishing Ltd.?",
+   "refs": [
+    "Birmingham"
+   ]
+  },
+  {
+   "id": "P159_12724",
+   "relation": "hq",
+   "question": "Where is the head office of Hinkley Locomotive Works?",
+   "refs": [
+    "Boston"
+   ]
+  },
+  {
+   "id": "P106_2622",
+   "relation": "job",
+   "question": "What does Trevor Sargent do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P103_10528",
+   "relation": "lang",
+   "question": "Which language did Michel Boujenah grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_4344",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the BMW M52?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P641_10668",
+   "relation": "sport",
+   "question": "In what sport does Hakeem Olajuwon compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P106_15621",
+   "relation": "job",
+   "question": "What does Colleen Zenk Pinter do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_20235",
+   "relation": "born",
+   "question": "What is the birthplace of Tomomi Kasai?",
+   "refs": [
+    "Tokyo"
+   ]
+  },
+  {
+   "id": "P106_2886",
+   "relation": "job",
+   "question": "What does Poojappura Ravi do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_4044",
+   "relation": "born",
+   "question": "What is the birthplace of David Don?",
+   "refs": [
+    "Angus"
+   ]
+  },
+  {
+   "id": "P106_476",
+   "relation": "job",
+   "question": "What does Raoul Trujillo do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P641_20958",
+   "relation": "sport",
+   "question": "In what sport does Thierry Henry compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P19_651",
+   "relation": "born",
+   "question": "What is the birthplace of Karim Lala?",
+   "refs": [
+    "Afghanistan"
+   ]
+  },
+  {
+   "id": "P159_18483",
+   "relation": "hq",
+   "question": "Where is the head office of Egyptian Exchange?",
+   "refs": [
+    "Cairo"
+   ]
+  },
+  {
+   "id": "P1303_8525",
+   "relation": "instr",
+   "question": "What instrument is Ken Lane known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P19_20453",
+   "relation": "born",
+   "question": "What is the birthplace of Doreen Kimura?",
+   "refs": [
+    "Winnipeg"
+   ]
+  },
+  {
+   "id": "P19_11723",
+   "relation": "born",
+   "question": "What is the birthplace of Jerzy Ficowski?",
+   "refs": [
+    "Warsaw"
+   ]
+  },
+  {
+   "id": "P19_11171",
+   "relation": "born",
+   "question": "What is the birthplace of Bob Brady?",
+   "refs": [
+    "Philadelphia"
+   ]
+  },
+  {
+   "id": "P19_7753",
+   "relation": "born",
+   "question": "What is the birthplace of Inoue Genan Inseki?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P159_10638",
+   "relation": "hq",
+   "question": "Where is the head office of Mimar Sinan Fine Arts University?",
+   "refs": [
+    "Istanbul"
+   ]
+  },
+  {
+   "id": "P19_13553",
+   "relation": "born",
+   "question": "What is the birthplace of Paul Epworth?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P176_9726",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Dardo IFV?",
+   "refs": [
+    "Fiat"
+   ]
+  },
+  {
+   "id": "P1303_8025",
+   "relation": "instr",
+   "question": "What instrument is Gerry Beckley known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P19_16968",
+   "relation": "born",
+   "question": "What is the birthplace of Ace Kefford?",
+   "refs": [
+    "Birmingham"
+   ]
+  },
+  {
+   "id": "P103_5257",
+   "relation": "lang",
+   "question": "Which language did Alain Savary grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_2143",
+   "relation": "instr",
+   "question": "What instrument is David Gates known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P176_18886",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Dodge Omni?",
+   "refs": [
+    "Dodge"
+   ]
+  },
+  {
+   "id": "P159_15572",
+   "relation": "hq",
+   "question": "Where is the head office of Matson, Inc.?",
+   "refs": [
+    "Hawaii"
+   ]
+  },
+  {
+   "id": "P19_20000",
+   "relation": "born",
+   "question": "What is the birthplace of Grace Lynn Kung?",
+   "refs": [
+    "Ottawa"
+   ]
+  },
+  {
+   "id": "P1303_14639",
+   "relation": "instr",
+   "question": "What instrument is Beck known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P176_1932",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the BMW M54?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P106_16627",
+   "relation": "job",
+   "question": "What does Suzanne Roberts do for a living?",
+   "refs": [
+    "photographer"
+   ]
+  },
+  {
+   "id": "P176_7920",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Nissan Be-1?",
+   "refs": [
+    "Nissan"
+   ]
+  },
+  {
+   "id": "P159_8298",
+   "relation": "hq",
+   "question": "Where is the head office of Sora Ltd.?",
+   "refs": [
+    "Tokyo"
+   ]
+  },
+  {
+   "id": "P106_4792",
+   "relation": "job",
+   "question": "What does Michel Mossessian do for a living?",
+   "refs": [
+    "architect"
+   ]
+  },
+  {
+   "id": "P19_5683",
+   "relation": "born",
+   "question": "What is the birthplace of Kerry Hill?",
+   "refs": [
+    "Perth"
+   ]
+  },
+  {
+   "id": "P176_10934",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Nissan MR engine?",
+   "refs": [
+    "Nissan"
+   ]
+  },
+  {
+   "id": "P159_15001",
+   "relation": "hq",
+   "question": "Where is the head office of Dominican Order?",
+   "refs": [
+    "Rome"
+   ]
+  },
+  {
+   "id": "P106_601",
+   "relation": "job",
+   "question": "What does Eduardo De Filippo do for a living?",
+   "refs": [
+    "poet"
+   ]
+  },
+  {
+   "id": "P176_7512",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Renault Sport Spider?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P159_5703",
+   "relation": "hq",
+   "question": "Where is the head office of The Denver Dry Goods Company?",
+   "refs": [
+    "Denver"
+   ]
+  },
+  {
+   "id": "P103_21749",
+   "relation": "lang",
+   "question": "Which language did Jean-Paul Belmondo grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_13545",
+   "relation": "born",
+   "question": "What is the birthplace of Geoffrey Hinsliff?",
+   "refs": [
+    "Leeds"
+   ]
+  },
+  {
+   "id": "P159_2745",
+   "relation": "hq",
+   "question": "Where is the head office of Birkbeck, University of London?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P106_9377",
+   "relation": "job",
+   "question": "What does Walter Dinsdale do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P19_1555",
+   "relation": "born",
+   "question": "What is the birthplace of Claudio Coello?",
+   "refs": [
+    "Madrid"
+   ]
+  },
+  {
+   "id": "P106_6283",
+   "relation": "job",
+   "question": "What does Ysanne Churchman do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P641_15738",
+   "relation": "sport",
+   "question": "In what sport does Daniel Santiago compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P103_1299",
+   "relation": "lang",
+   "question": "Which language did Clio Goldsmith grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_10787",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Dodge Nitro?",
+   "refs": [
+    "Dodge"
+   ]
+  },
+  {
+   "id": "P159_15354",
+   "relation": "hq",
+   "question": "Where is the head office of Layar?",
+   "refs": [
+    "Amsterdam"
+   ]
+  },
+  {
+   "id": "P103_14600",
+   "relation": "lang",
+   "question": "Which language did Alice Isaaz grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_20278",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Toyota Mirai?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P103_15297",
+   "relation": "lang",
+   "question": "Which language did Gough Whitlam grow up speaking?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P103_18593",
+   "relation": "lang",
+   "question": "Which language did Paul Doumer grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_12079",
+   "relation": "job",
+   "question": "What does Augusto Boal do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P159_13888",
+   "relation": "hq",
+   "question": "Where is the head office of Fairfax Media?",
+   "refs": [
+    "Sydney"
+   ]
+  },
+  {
+   "id": "P641_7277",
+   "relation": "sport",
+   "question": "In what sport does Connie Mack compete?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_12790",
+   "relation": "sport",
+   "question": "In what sport does Steve Nash compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P106_7079",
+   "relation": "job",
+   "question": "What does Paul Baxendale-Walker do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_1400",
+   "relation": "born",
+   "question": "What is the birthplace of Max Wilson?",
+   "refs": [
+    "Hamburg"
+   ]
+  },
+  {
+   "id": "P159_7929",
+   "relation": "hq",
+   "question": "Where is the head office of Stelco?",
+   "refs": [
+    "Hamilton"
+   ]
+  },
+  {
+   "id": "P103_7068",
+   "relation": "lang",
+   "question": "Which language did Louis Jourdan grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_1767",
+   "relation": "job",
+   "question": "What does Ethan Wayne do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P176_934",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Chevrolet Brookwood?",
+   "refs": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "P103_7884",
+   "relation": "lang",
+   "question": "Which language did Tylman van Gameren grow up speaking?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P641_19417",
+   "relation": "sport",
+   "question": "In what sport does Wim Suurbier compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P19_16135",
+   "relation": "born",
+   "question": "What is the birthplace of Povel Ramel?",
+   "refs": [
+    "Stockholm"
+   ]
+  },
+  {
+   "id": "P19_1194",
+   "relation": "born",
+   "question": "What is the birthplace of Nicky Ryan?",
+   "refs": [
+    "Dublin"
+   ]
+  },
+  {
+   "id": "P1303_8660",
+   "relation": "instr",
+   "question": "What instrument is Frank Mills known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P159_6034",
+   "relation": "hq",
+   "question": "Where is the head office of Uprok Records?",
+   "refs": [
+    "Seattle"
+   ]
+  },
+  {
+   "id": "P159_15200",
+   "relation": "hq",
+   "question": "Where is the head office of Bayerischer Rundfunk?",
+   "refs": [
+    "Munich"
+   ]
+  },
+  {
+   "id": "P103_16181",
+   "relation": "lang",
+   "question": "Which language did Alexandra Marinina grow up speaking?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P159_7015",
+   "relation": "hq",
+   "question": "Where is the head office of LWRC International?",
+   "refs": [
+    "Cambridge"
+   ]
+  },
+  {
+   "id": "P176_17869",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Nissan R89C?",
+   "refs": [
+    "Nissan"
+   ]
+  },
+  {
+   "id": "P106_18687",
+   "relation": "job",
+   "question": "What does Vauro Senesi do for a living?",
+   "refs": [
+    "journalist"
+   ]
+  },
+  {
+   "id": "P103_18331",
+   "relation": "lang",
+   "question": "Which language did Dmitry Muratov grow up speaking?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P641_18522",
+   "relation": "sport",
+   "question": "In what sport does Nani compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_19695",
+   "relation": "sport",
+   "question": "In what sport does Emanuel Pogatetz compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P103_11629",
+   "relation": "lang",
+   "question": "Which language did Roger Nimier grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_4846",
+   "relation": "born",
+   "question": "What is the birthplace of Cathal Goulding?",
+   "refs": [
+    "Dublin"
+   ]
+  },
+  {
+   "id": "P106_21206",
+   "relation": "job",
+   "question": "What does Tom Verica do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P106_16447",
+   "relation": "job",
+   "question": "What does Dimitris Horn do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P176_19434",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Renault 5 Turbo?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P176_15954",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Toyota Aygo?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P103_20856",
+   "relation": "lang",
+   "question": "Which language did Manuel Blanc grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_14228",
+   "relation": "instr",
+   "question": "What instrument is Svend Asmussen known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P641_10680",
+   "relation": "sport",
+   "question": "In what sport does Marco Di Vaio compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P176_620",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Nokia Lumia 900?",
+   "refs": [
+    "Nokia"
+   ]
+  },
+  {
+   "id": "P176_2601",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Fiat Dino?",
+   "refs": [
+    "Fiat"
+   ]
+  },
+  {
+   "id": "P19_10601",
+   "relation": "born",
+   "question": "What is the birthplace of Johannes R. Becher?",
+   "refs": [
+    "Munich"
+   ]
+  },
+  {
+   "id": "P19_254",
+   "relation": "born",
+   "question": "What is the birthplace of Maurice de Vlaminck?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P106_16017",
+   "relation": "job",
+   "question": "What does Paul Kehoe do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P1303_15979",
+   "relation": "instr",
+   "question": "What instrument is Jared Leto known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P176_661",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Chevrolet El Camino?",
+   "refs": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "P176_9140",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Toyota Mega Cruiser?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P176_3887",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Fiat Linea?",
+   "refs": [
+    "Fiat"
+   ]
+  },
+  {
+   "id": "P106_1138",
+   "relation": "job",
+   "question": "What does Ilia Chavchavadze do for a living?",
+   "refs": [
+    "poet"
+   ]
+  },
+  {
+   "id": "P176_4669",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Nokia N900?",
+   "refs": [
+    "Nokia"
+   ]
+  },
+  {
+   "id": "P106_9227",
+   "relation": "job",
+   "question": "What does John Adams Whipple do for a living?",
+   "refs": [
+    "photographer"
+   ]
+  },
+  {
+   "id": "P106_18650",
+   "relation": "job",
+   "question": "What does Carmelita Geraghty do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P103_17723",
+   "relation": "lang",
+   "question": "Which language did Brigitte Bardot grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P641_4585",
+   "relation": "sport",
+   "question": "In what sport does O. J. Simpson compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P106_6042",
+   "relation": "job",
+   "question": "What does Dov Ber of Mezeritch do for a living?",
+   "refs": [
+    "rabbi"
+   ]
+  },
+  {
+   "id": "P159_5728",
+   "relation": "hq",
+   "question": "Where is the head office of Alligator Records?",
+   "refs": [
+    "Chicago"
+   ]
+  },
+  {
+   "id": "P1303_4056",
+   "relation": "instr",
+   "question": "What instrument is Shmuel Ashkenasi known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P103_19189",
+   "relation": "lang",
+   "question": "Which language did Jean Lacouture grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_9943",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Intel 8085?",
+   "refs": [
+    "Intel"
+   ]
+  },
+  {
+   "id": "P159_15476",
+   "relation": "hq",
+   "question": "Where is the head office of Tokyo Actor's Consumer's Cooperative Society?",
+   "refs": [
+    "Tokyo"
+   ]
+  },
+  {
+   "id": "P106_19340",
+   "relation": "job",
+   "question": "What does Bruce Mahler do for a living?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P159_19712",
+   "relation": "hq",
+   "question": "Where is the head office of Bisexual Resource Center?",
+   "refs": [
+    "Boston"
+   ]
+  },
+  {
+   "id": "P176_20825",
+   "relation": "maker",
+   "question": "Who is the manufacturer of the Porsche 944?",
+   "refs": [
+    "Porsche"
+   ]
+  },
+  {
+   "id": "P103_17888",
+   "relation": "lang",
+   "question": "Which language did Guy Sorman grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_648",
+   "relation": "job",
+   "question": "What does John Ashburnham, 1st Baron Ashburnham do for a living?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P106_19338",
+   "relation": "job",
+   "question": "What does Jude Wanniski do for a living?",
+   "refs": [
+    "journalist"
+   ]
+  },
+  {
+   "id": "P19_21335",
+   "relation": "born",
+   "question": "What is the birthplace of Francisco Valls Galán?",
+   "refs": [
+    "Barcelona"
+   ]
+  },
+  {
+   "id": "P103_6411",
+   "relation": "lang",
+   "question": "Which language did Clovis Cornillac grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P641_3689",
+   "relation": "sport",
+   "question": "In what sport does Ed O'Neill compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P106_13990",
+   "relation": "job",
+   "question": "What does Benjamin Fondane do for a living?",
+   "refs": [
+    "philosopher"
+   ]
+  },
+  {
+   "id": "P103_7895",
+   "relation": "lang",
+   "question": "Which language did Margot Anand grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_19761",
+   "relation": "lang",
+   "question": "Which language did JoeyStarr grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_10017",
+   "relation": "instr",
+   "question": "What instrument is Herbert Fryer known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P103_9258",
+   "relation": "lang",
+   "question": "Which language did Lev Kulidzhanov grow up speaking?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P1303_1365",
+   "relation": "instr",
+   "question": "What instrument is Herbie Nichols known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P19_5907",
+   "relation": "born",
+   "question": "What is the birthplace of Karl Ferdinand von Graefe?",
+   "refs": [
+    "Warsaw"
+   ]
+  },
+  {
+   "id": "P103_3432",
+   "relation": "lang",
+   "question": "Which language did Leo Tolstoy grow up speaking?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P19_8182",
+   "relation": "born",
+   "question": "What is the birthplace of Heinz Lammerding?",
+   "refs": [
+    "Dortmund"
+   ]
+  },
+  {
+   "id": "P103_20307",
+   "relation": "lang",
+   "question": "Which language did Nikolay Nekrasov grow up speaking?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P103_9006",
+   "relation": "lang",
+   "question": "Which language did Panagiotis Lafazanis grow up speaking?",
+   "refs": [
+    "Greek"
+   ]
+  },
+  {
+   "id": "P159_277",
+   "relation": "hq",
+   "question": "Where is the head office of British Tanker Company?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P1303_19166",
+   "relation": "instr",
+   "question": "What instrument is Mark Knopfler known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P159_10771",
+   "relation": "hq",
+   "question": "Where is the head office of BayernLB?",
+   "refs": [
+    "Munich"
+   ]
+  },
+  {
+   "id": "P19_21464",
+   "relation": "born",
+   "question": "What is the birthplace of Ranavalona I?",
+   "refs": [
+    "Madagascar"
+   ]
+  },
+  {
+   "id": "P159_18516",
+   "relation": "hq",
+   "question": "Where is the head office of Fudan University?",
+   "refs": [
+    "Shanghai"
+   ]
+  },
+  {
+   "id": "P159_21228",
+   "relation": "hq",
+   "question": "Where is the head office of Delhi Transport Corporation?",
+   "refs": [
+    "Delhi"
+   ]
+  },
+  {
+   "id": "P103_7462",
+   "relation": "lang",
+   "question": "Which language did Jean de La Fontaine grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_16439",
+   "relation": "instr",
+   "question": "What instrument is Jan Ladislav Dussek known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P19_16774",
+   "relation": "born",
+   "question": "What is the birthplace of Big Gipp?",
+   "refs": [
+    "Atlanta"
+   ]
+  },
+  {
+   "id": "P19_20873",
+   "relation": "born",
+   "question": "What is the birthplace of David Matranga?",
+   "refs": [
+    "Houston"
+   ]
+  },
+  {
+   "id": "P19_18311",
+   "relation": "born",
+   "question": "What is the birthplace of Franciszek Smuglewicz?",
+   "refs": [
+    "Warsaw"
+   ]
+  },
+  {
+   "id": "P19_13554",
+   "relation": "born",
+   "question": "What is the birthplace of Vincent Persichetti?",
+   "refs": [
+    "Philadelphia"
+   ]
+  },
+  {
+   "id": "P19_17802",
+   "relation": "born",
+   "question": "What is the birthplace of Marty Roth?",
+   "refs": [
+    "Toronto"
+   ]
+  },
+  {
+   "id": "P103_11192",
+   "relation": "lang",
+   "question": "Which language did Benjamin Constant grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_14850",
+   "relation": "instr",
+   "question": "What instrument is Jonas Berggren known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P159_9504",
+   "relation": "hq",
+   "question": "Where is the head office of Gerrit Rietveld Academie?",
+   "refs": [
+    "Amsterdam"
+   ]
+  },
+  {
+   "id": "P19_3011",
+   "relation": "born",
+   "question": "What is the birthplace of Isabel Granada?",
+   "refs": [
+    "Manila"
+   ]
+  },
+  {
+   "id": "P19_8432",
+   "relation": "born",
+   "question": "What is the birthplace of Frederick William II of Prussia?",
+   "refs": [
+    "Berlin"
+   ]
+  },
+  {
+   "id": "P159_1780",
+   "relation": "hq",
+   "question": "Where is the head office of Cardiff City Ladies F.C.?",
+   "refs": [
+    "Cardiff"
+   ]
+  },
+  {
+   "id": "P159_12884",
+   "relation": "hq",
+   "question": "Where is the head office of Euronext?",
+   "refs": [
+    "Amsterdam"
+   ]
+  },
+  {
+   "id": "P159_12532",
+   "relation": "hq",
+   "question": "Where is the head office of Krauss-Maffei?",
+   "refs": [
+    "Munich"
+   ]
+  },
+  {
+   "id": "P19_13787",
+   "relation": "born",
+   "question": "What is the birthplace of Erik Lindahl?",
+   "refs": [
+    "Stockholm"
+   ]
+  },
+  {
+   "id": "P103_8426",
+   "relation": "lang",
+   "question": "Which language did Philippe de Mornay grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P159_8348",
+   "relation": "hq",
+   "question": "Where is the head office of John Thompson Productions?",
+   "refs": [
+    "Berlin"
+   ]
+  },
+  {
+   "id": "P159_1043",
+   "relation": "hq",
+   "question": "Where is the head office of Digital Eel?",
+   "refs": [
+    "Seattle"
+   ]
+  },
+  {
+   "id": "P641_981",
+   "relation": "sport",
+   "question": "In what sport does Ashley Cole compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_9413",
+   "relation": "sport",
+   "question": "In what sport does Kaká compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_843",
+   "relation": "sport",
+   "question": "In what sport does Tom Harmon compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P19_14018",
+   "relation": "born",
+   "question": "What is the birthplace of Giacomo Meyerbeer?",
+   "refs": [
+    "Berlin"
+   ]
+  },
+  {
+   "id": "P103_10615",
+   "relation": "lang",
+   "question": "Which language did Antoine Bourdelle grow up speaking?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_18274",
+   "relation": "lang",
+   "question": "Which language did Mithat Bayrak grow up speaking?",
+   "refs": [
+    "Turkish"
+   ]
+  },
+  {
+   "id": "P1303_4034",
+   "relation": "instr",
+   "question": "What instrument is Noel Mewton-Wood known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_11935",
+   "relation": "instr",
+   "question": "What instrument is Percy Grainger known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_16691",
+   "relation": "instr",
+   "question": "What instrument is Merl Saunders known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_5686",
+   "relation": "instr",
+   "question": "What instrument is Henry Schradieck known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P1303_965",
+   "relation": "instr",
+   "question": "What instrument is Arthur Grumiaux known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_17956",
+   "relation": "instr",
+   "question": "What instrument is Franz Benda known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P1303_20676",
+   "relation": "instr",
+   "question": "What instrument is Henry Flynt known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P641_13562",
+   "relation": "sport",
+   "question": "In what sport does Alex Karras compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P1303_5352",
+   "relation": "instr",
+   "question": "What instrument is Bella Davidovich known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_7644",
+   "relation": "instr",
+   "question": "What instrument is Lewis Kaplan known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P641_9741",
+   "relation": "sport",
+   "question": "In what sport does Dick Butkus compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_5513",
+   "relation": "sport",
+   "question": "In what sport does Howie Morenz compete?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P1303_10139",
+   "relation": "instr",
+   "question": "What instrument is Boris Berman known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P641_304",
+   "relation": "sport",
+   "question": "In what sport does Jari Kurri compete?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P1303_6725",
+   "relation": "instr",
+   "question": "What instrument is Carl Flesch known for playing?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P641_10840",
+   "relation": "sport",
+   "question": "In what sport does Chase Young compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P1303_6804",
+   "relation": "instr",
+   "question": "What instrument is Count Basie known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P641_18028",
+   "relation": "sport",
+   "question": "In what sport does Hope Solo compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P1303_9907",
+   "relation": "instr",
+   "question": "What instrument is Jill Tracy known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_778",
+   "relation": "instr",
+   "question": "What instrument is Johan De Farfalla known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P1303_8730",
+   "relation": "instr",
+   "question": "What instrument is Michael Nyman known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_17955",
+   "relation": "instr",
+   "question": "What instrument is Phranc known for playing?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P1303_13912",
+   "relation": "instr",
+   "question": "What instrument is Bob Ralston known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_6692",
+   "relation": "instr",
+   "question": "What instrument is Kaikhosru Shapurji Sorabji known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_19186",
+   "relation": "instr",
+   "question": "What instrument is Erik Truffaz known for playing?",
+   "refs": [
+    "trumpet"
+   ]
+  },
+  {
+   "id": "P1303_11160",
+   "relation": "instr",
+   "question": "What instrument is Bill Anschell known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_4229",
+   "relation": "instr",
+   "question": "What instrument is Ludovico Einaudi known for playing?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P641_10702",
+   "relation": "sport",
+   "question": "In what sport does Tom Seaver compete?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_10718",
+   "relation": "sport",
+   "question": "In what sport does Tim Duncan compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_10299",
+   "relation": "sport",
+   "question": "In what sport does Tommie Smith compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_4339",
+   "relation": "sport",
+   "question": "In what sport does Joe DiMaggio compete?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_79",
+   "relation": "sport",
+   "question": "In what sport does Roberto Clemente compete?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_6221",
+   "relation": "sport",
+   "question": "In what sport does Otto Graham compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_7455",
+   "relation": "sport",
+   "question": "In what sport does Robbie Rogers compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_15068",
+   "relation": "sport",
+   "question": "In what sport does John Elway compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_5175",
+   "relation": "sport",
+   "question": "In what sport does Pedro Martinez compete?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_7011",
+   "relation": "sport",
+   "question": "In what sport does Tim Horton compete?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_11195",
+   "relation": "sport",
+   "question": "In what sport does Sergei Makarov compete?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_14892",
+   "relation": "sport",
+   "question": "In what sport does DaMarcus Beasley compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_21844",
+   "relation": "sport",
+   "question": "In what sport does Megan Rapinoe compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_988",
+   "relation": "sport",
+   "question": "In what sport does Dennis Rodman compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_6592",
+   "relation": "sport",
+   "question": "In what sport does Shaquille O'Neal compete?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_18854",
+   "relation": "sport",
+   "question": "In what sport does Tony Dungy compete?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_14419",
+   "relation": "sport",
+   "question": "In what sport does Tim Howard compete?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_20167",
+   "relation": "sport",
+   "question": "In what sport does Rick Fox compete?",
+   "refs": [
+    "basketball"
+   ]
+  }
+ ],
+ "same_rel_test": [
+  {
+   "id": "P106_20555",
+   "relation": "job",
+   "question": "Lisa Nicole Carson works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P159_3161",
+   "relation": "hq",
+   "question": "Nintendo Software Planning & Development has its headquarters in which city?",
+   "refs": [
+    "Kyoto"
+   ]
+  },
+  {
+   "id": "P103_20478",
+   "relation": "lang",
+   "question": "Dany Robin's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P159_3903",
+   "relation": "hq",
+   "question": "Crosley Broadcasting Corporation has its headquarters in which city?",
+   "refs": [
+    "Cincinnati"
+   ]
+  },
+  {
+   "id": "P103_10314",
+   "relation": "lang",
+   "question": "Paul Morand's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_75",
+   "relation": "lang",
+   "question": "Tanya Lopert's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_21705",
+   "relation": "lang",
+   "question": "Olaus Rudbeck's mother tongue is which language?",
+   "refs": [
+    "Swedish"
+   ]
+  },
+  {
+   "id": "P176_4912",
+   "relation": "maker",
+   "question": "The Apple II is produced by which company?",
+   "refs": [
+    "Apple"
+   ]
+  },
+  {
+   "id": "P106_5679",
+   "relation": "job",
+   "question": "Billy Aaron Brown works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_19897",
+   "relation": "born",
+   "question": "June Carroll was born in which city?",
+   "refs": [
+    "Detroit"
+   ]
+  },
+  {
+   "id": "P103_2266",
+   "relation": "lang",
+   "question": "Roger Coggio's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_2963",
+   "relation": "instr",
+   "question": "Bud Scott is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P176_20509",
+   "relation": "maker",
+   "question": "The BMW Z4 (E89) is produced by which company?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P106_15345",
+   "relation": "job",
+   "question": "Huo Guang works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P103_17473",
+   "relation": "lang",
+   "question": "Erick van Egeraat's mother tongue is which language?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P103_11712",
+   "relation": "lang",
+   "question": "Georges Courteline's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_19133",
+   "relation": "instr",
+   "question": "Tony Sales is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P19_13171",
+   "relation": "born",
+   "question": "Ray Loriga was born in which city?",
+   "refs": [
+    "Madrid"
+   ]
+  },
+  {
+   "id": "P159_9703",
+   "relation": "hq",
+   "question": "North Carolina Central University has its headquarters in which city?",
+   "refs": [
+    "Durham"
+   ]
+  },
+  {
+   "id": "P19_5386",
+   "relation": "born",
+   "question": "Crystal Renn was born in which city?",
+   "refs": [
+    "Miami"
+   ]
+  },
+  {
+   "id": "P103_1279",
+   "relation": "lang",
+   "question": "Nadezhda Krupskaya's mother tongue is which language?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P19_15746",
+   "relation": "born",
+   "question": "Tony Vidmar was born in which city?",
+   "refs": [
+    "Adelaide"
+   ]
+  },
+  {
+   "id": "P159_18349",
+   "relation": "hq",
+   "question": "Institution of Structural Engineers has its headquarters in which city?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P106_729",
+   "relation": "job",
+   "question": "Johann von Rist works in which profession?",
+   "refs": [
+    "poet"
+   ]
+  },
+  {
+   "id": "P19_3688",
+   "relation": "born",
+   "question": "Martin Sweet was born in which city?",
+   "refs": [
+    "Stockholm"
+   ]
+  },
+  {
+   "id": "P19_18047",
+   "relation": "born",
+   "question": "Avraam Russo was born in which city?",
+   "refs": [
+    "Aleppo"
+   ]
+  },
+  {
+   "id": "P159_20158",
+   "relation": "hq",
+   "question": "Uranium One has its headquarters in which city?",
+   "refs": [
+    "Toronto"
+   ]
+  },
+  {
+   "id": "P159_10251",
+   "relation": "hq",
+   "question": "Germanwings has its headquarters in which city?",
+   "refs": [
+    "Cologne"
+   ]
+  },
+  {
+   "id": "P1303_10248",
+   "relation": "instr",
+   "question": "Ruth Laredo is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_1493",
+   "relation": "instr",
+   "question": "Hilary Hahn is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P159_13419",
+   "relation": "hq",
+   "question": "CTV Television Network has its headquarters in which city?",
+   "refs": [
+    "Toronto"
+   ]
+  },
+  {
+   "id": "P19_9288",
+   "relation": "born",
+   "question": "Grace Sherwood was born in which city?",
+   "refs": [
+    "Virginia"
+   ]
+  },
+  {
+   "id": "P159_6638",
+   "relation": "hq",
+   "question": "Iron Mountain Incorporated has its headquarters in which city?",
+   "refs": [
+    "Boston"
+   ]
+  },
+  {
+   "id": "P176_19796",
+   "relation": "maker",
+   "question": "The Toyota TS010 is produced by which company?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P641_4920",
+   "relation": "sport",
+   "question": "Gonzalo Higuaín is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P103_19784",
+   "relation": "lang",
+   "question": "Irina Shayk's mother tongue is which language?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P19_592",
+   "relation": "born",
+   "question": "Max Neal was born in which city?",
+   "refs": [
+    "Munich"
+   ]
+  },
+  {
+   "id": "P103_5530",
+   "relation": "lang",
+   "question": "Pedro de la Rosa's mother tongue is which language?",
+   "refs": [
+    "Spanish"
+   ]
+  },
+  {
+   "id": "P103_9539",
+   "relation": "lang",
+   "question": "Twm o'r Nant's mother tongue is which language?",
+   "refs": [
+    "Welsh"
+   ]
+  },
+  {
+   "id": "P159_8963",
+   "relation": "hq",
+   "question": "Eos Press has its headquarters in which city?",
+   "refs": [
+    "Seattle"
+   ]
+  },
+  {
+   "id": "P106_10841",
+   "relation": "job",
+   "question": "Bob Uecker works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P159_1527",
+   "relation": "hq",
+   "question": "Crawford Composites has its headquarters in which city?",
+   "refs": [
+    "Denver"
+   ]
+  },
+  {
+   "id": "P176_7960",
+   "relation": "maker",
+   "question": "The Toyota FT-HS is produced by which company?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P641_17786",
+   "relation": "sport",
+   "question": "George Plimpton is a professional player of which sport?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P159_8999",
+   "relation": "hq",
+   "question": "Iranian reform movement has its headquarters in which city?",
+   "refs": [
+    "Tehran"
+   ]
+  },
+  {
+   "id": "P641_19062",
+   "relation": "sport",
+   "question": "Gordie Howe is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P176_7008",
+   "relation": "maker",
+   "question": "The TorqueFlite is produced by which company?",
+   "refs": [
+    "Chrysler"
+   ]
+  },
+  {
+   "id": "P103_12131",
+   "relation": "lang",
+   "question": "Johan van Heemskerk's mother tongue is which language?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P1303_1998",
+   "relation": "instr",
+   "question": "Darol Anger is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P159_5318",
+   "relation": "hq",
+   "question": "Miran Pastourma has its headquarters in which city?",
+   "refs": [
+    "Athens"
+   ]
+  },
+  {
+   "id": "P176_4790",
+   "relation": "maker",
+   "question": "The Xbox is produced by which company?",
+   "refs": [
+    "Microsoft"
+   ]
+  },
+  {
+   "id": "P19_21270",
+   "relation": "born",
+   "question": "Elias Hasket Derby was born in which city?",
+   "refs": [
+    "Salem"
+   ]
+  },
+  {
+   "id": "P1303_9010",
+   "relation": "instr",
+   "question": "Owen Bradley is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P176_18888",
+   "relation": "maker",
+   "question": "The Zelzal-2 is produced by which company?",
+   "refs": [
+    "Iran"
+   ]
+  },
+  {
+   "id": "P176_15514",
+   "relation": "maker",
+   "question": "The Nissan Civilian is produced by which company?",
+   "refs": [
+    "Nissan"
+   ]
+  },
+  {
+   "id": "P103_7698",
+   "relation": "lang",
+   "question": "Christine Boisson's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_4890",
+   "relation": "born",
+   "question": "Graham McRae was born in which city?",
+   "refs": [
+    "Wellington"
+   ]
+  },
+  {
+   "id": "P103_1886",
+   "relation": "lang",
+   "question": "Jacobus Revius's mother tongue is which language?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P106_9991",
+   "relation": "job",
+   "question": "Evan Bayh works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P103_11699",
+   "relation": "lang",
+   "question": "Claude Aveline's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_7663",
+   "relation": "lang",
+   "question": "Sergey Lavrov's mother tongue is which language?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P176_9270",
+   "relation": "maker",
+   "question": "The Bentley Arnage is produced by which company?",
+   "refs": [
+    "Bentley"
+   ]
+  },
+  {
+   "id": "P641_1553",
+   "relation": "sport",
+   "question": "Magic Johnson is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P176_5501",
+   "relation": "maker",
+   "question": "The Honda FCX is produced by which company?",
+   "refs": [
+    "Honda"
+   ]
+  },
+  {
+   "id": "P106_1837",
+   "relation": "job",
+   "question": "Bibb Graves works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P641_20262",
+   "relation": "sport",
+   "question": "Deion Sanders is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P176_4497",
+   "relation": "maker",
+   "question": "The Volvo 300 Series is produced by which company?",
+   "refs": [
+    "Volvo"
+   ]
+  },
+  {
+   "id": "P1303_2289",
+   "relation": "instr",
+   "question": "Gina Birch is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P106_16625",
+   "relation": "job",
+   "question": "Diablo Cody works in which profession?",
+   "refs": [
+    "journalist"
+   ]
+  },
+  {
+   "id": "P176_8316",
+   "relation": "maker",
+   "question": "The Airbus A310 is produced by which company?",
+   "refs": [
+    "Airbus"
+   ]
+  },
+  {
+   "id": "P159_21887",
+   "relation": "hq",
+   "question": "Swordfish Studios has its headquarters in which city?",
+   "refs": [
+    "Birmingham"
+   ]
+  },
+  {
+   "id": "P106_14913",
+   "relation": "job",
+   "question": "Hjalmar Welhaven works in which profession?",
+   "refs": [
+    "architect"
+   ]
+  },
+  {
+   "id": "P1303_16541",
+   "relation": "instr",
+   "question": "Dmitry Sitkovetsky is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P19_12184",
+   "relation": "born",
+   "question": "Maximilian Sforza was born in which city?",
+   "refs": [
+    "Milan"
+   ]
+  },
+  {
+   "id": "P103_15960",
+   "relation": "lang",
+   "question": "Jean Sorel's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_11695",
+   "relation": "lang",
+   "question": "Anna Bijns's mother tongue is which language?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P106_15942",
+   "relation": "job",
+   "question": "Nuri as-Said works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P176_15403",
+   "relation": "maker",
+   "question": "The Nissan Avenir is produced by which company?",
+   "refs": [
+    "Nissan"
+   ]
+  },
+  {
+   "id": "P176_260",
+   "relation": "maker",
+   "question": "The Fiat 124 is produced by which company?",
+   "refs": [
+    "Fiat"
+   ]
+  },
+  {
+   "id": "P19_15878",
+   "relation": "born",
+   "question": "Sugar Blue was born in which city?",
+   "refs": [
+    "Harlem"
+   ]
+  },
+  {
+   "id": "P1303_18339",
+   "relation": "instr",
+   "question": "Tim Gaines is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P103_17787",
+   "relation": "lang",
+   "question": "Gustaaf Schlegel's mother tongue is which language?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P176_9908",
+   "relation": "maker",
+   "question": "The Exmor is produced by which company?",
+   "refs": [
+    "Sony"
+   ]
+  },
+  {
+   "id": "P176_3842",
+   "relation": "maker",
+   "question": "The Fiat 500X is produced by which company?",
+   "refs": [
+    "Fiat"
+   ]
+  },
+  {
+   "id": "P176_10931",
+   "relation": "maker",
+   "question": "The Volvo XC90 is produced by which company?",
+   "refs": [
+    "Volvo"
+   ]
+  },
+  {
+   "id": "P159_5544",
+   "relation": "hq",
+   "question": "Independent Newspapers has its headquarters in which city?",
+   "refs": [
+    "Wellington"
+   ]
+  },
+  {
+   "id": "P19_12435",
+   "relation": "born",
+   "question": "Andy Cox was born in which city?",
+   "refs": [
+    "Birmingham"
+   ]
+  },
+  {
+   "id": "P176_12706",
+   "relation": "maker",
+   "question": "The iPhone 1 is produced by which company?",
+   "refs": [
+    "Apple"
+   ]
+  },
+  {
+   "id": "P106_9123",
+   "relation": "job",
+   "question": "Nick Nolte works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_4271",
+   "relation": "born",
+   "question": "Charles Henry Ross was born in which city?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P159_13290",
+   "relation": "hq",
+   "question": "Sunbeam Television has its headquarters in which city?",
+   "refs": [
+    "Miami"
+   ]
+  },
+  {
+   "id": "P103_6775",
+   "relation": "lang",
+   "question": "Coluche's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P159_14958",
+   "relation": "hq",
+   "question": "Telfort has its headquarters in which city?",
+   "refs": [
+    "Netherlands"
+   ]
+  },
+  {
+   "id": "P19_2151",
+   "relation": "born",
+   "question": "Auguste Cain was born in which city?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P106_20305",
+   "relation": "job",
+   "question": "Maurice Joly works in which profession?",
+   "refs": [
+    "lawyer"
+   ]
+  },
+  {
+   "id": "P641_15639",
+   "relation": "sport",
+   "question": "Olumide Oyedeji is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P159_14224",
+   "relation": "hq",
+   "question": "Brisbane Times has its headquarters in which city?",
+   "refs": [
+    "Brisbane"
+   ]
+  },
+  {
+   "id": "P19_19901",
+   "relation": "born",
+   "question": "Joseph Paul Forgas was born in which city?",
+   "refs": [
+    "Budapest"
+   ]
+  },
+  {
+   "id": "P19_16644",
+   "relation": "born",
+   "question": "Dez Dickerson was born in which city?",
+   "refs": [
+    "Minneapolis"
+   ]
+  },
+  {
+   "id": "P103_12412",
+   "relation": "lang",
+   "question": "Jacques Mauclair's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_14380",
+   "relation": "maker",
+   "question": "The Scion tC is produced by which company?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P106_3097",
+   "relation": "job",
+   "question": "Troy Donahue works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P176_977",
+   "relation": "maker",
+   "question": "The Dodge SRT-4 is produced by which company?",
+   "refs": [
+    "Dodge"
+   ]
+  },
+  {
+   "id": "P159_1145",
+   "relation": "hq",
+   "question": "Sciences Po has its headquarters in which city?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P103_9076",
+   "relation": "lang",
+   "question": "Pierre Brice's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_3047",
+   "relation": "instr",
+   "question": "Elvis Presley is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P159_19706",
+   "relation": "hq",
+   "question": "TU Dortmund has its headquarters in which city?",
+   "refs": [
+    "Dortmund"
+   ]
+  },
+  {
+   "id": "P176_1408",
+   "relation": "maker",
+   "question": "The Suzuki GT750 is produced by which company?",
+   "refs": [
+    "Suzuki"
+   ]
+  },
+  {
+   "id": "P103_7717",
+   "relation": "lang",
+   "question": "Pierre Brossolette's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_8902",
+   "relation": "maker",
+   "question": "The iPod shuffle is produced by which company?",
+   "refs": [
+    "Apple"
+   ]
+  },
+  {
+   "id": "P1303_17517",
+   "relation": "instr",
+   "question": "Wes Montgomery is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P19_12379",
+   "relation": "born",
+   "question": "Ibn Hawqal was born in which city?",
+   "refs": [
+    "Baghdad"
+   ]
+  },
+  {
+   "id": "P176_19102",
+   "relation": "maker",
+   "question": "The Nintendo e-Reader is produced by which company?",
+   "refs": [
+    "Nintendo"
+   ]
+  },
+  {
+   "id": "P106_15010",
+   "relation": "job",
+   "question": "Michie Mee works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P176_14916",
+   "relation": "maker",
+   "question": "The Suzuki Cultus Crescent is produced by which company?",
+   "refs": [
+    "Suzuki"
+   ]
+  },
+  {
+   "id": "P176_3363",
+   "relation": "maker",
+   "question": "The Honda RC51 is produced by which company?",
+   "refs": [
+    "Honda"
+   ]
+  },
+  {
+   "id": "P176_7307",
+   "relation": "maker",
+   "question": "The Toyota Allion is produced by which company?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P1303_6442",
+   "relation": "instr",
+   "question": "Raoul Pugno is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P106_20661",
+   "relation": "job",
+   "question": "Constand Viljoen works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P176_10679",
+   "relation": "maker",
+   "question": "The Chevrolet Kingswood is produced by which company?",
+   "refs": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "P176_3101",
+   "relation": "maker",
+   "question": "The Chevrolet Corvair is produced by which company?",
+   "refs": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "P176_5381",
+   "relation": "maker",
+   "question": "The BMW Hydrogen 7 is produced by which company?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P176_8785",
+   "relation": "maker",
+   "question": "The Rolls-Royce Phantom is produced by which company?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P159_14202",
+   "relation": "hq",
+   "question": "École des hautes études commerciales du nord has its headquarters in which city?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P159_2524",
+   "relation": "hq",
+   "question": "American Indian Center has its headquarters in which city?",
+   "refs": [
+    "Chicago"
+   ]
+  },
+  {
+   "id": "P103_1308",
+   "relation": "lang",
+   "question": "Didier Daeninckx's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_16694",
+   "relation": "born",
+   "question": "Jean-Marcel Jeanneney was born in which city?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P19_20170",
+   "relation": "born",
+   "question": "Arman was born in which city?",
+   "refs": [
+    "Nice"
+   ]
+  },
+  {
+   "id": "P19_11729",
+   "relation": "born",
+   "question": "William Thomson, 1st Baron Kelvin was born in which city?",
+   "refs": [
+    "Belfast"
+   ]
+  },
+  {
+   "id": "P103_10977",
+   "relation": "lang",
+   "question": "Anne-Marie Idrac's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_11669",
+   "relation": "instr",
+   "question": "Peter Rainer is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P106_8121",
+   "relation": "job",
+   "question": "Jacobo Zabludovsky works in which profession?",
+   "refs": [
+    "journalist"
+   ]
+  },
+  {
+   "id": "P641_12673",
+   "relation": "sport",
+   "question": "Terry Sawchuk is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P159_16316",
+   "relation": "hq",
+   "question": "Vision Research Phantom has its headquarters in which city?",
+   "refs": [
+    "Wayne"
+   ]
+  },
+  {
+   "id": "P176_12811",
+   "relation": "maker",
+   "question": "The Nokia Lumia 820 is produced by which company?",
+   "refs": [
+    "Nokia"
+   ]
+  },
+  {
+   "id": "P159_12137",
+   "relation": "hq",
+   "question": "Montreal Light, Heat & Power has its headquarters in which city?",
+   "refs": [
+    "Montreal"
+   ]
+  },
+  {
+   "id": "P19_11343",
+   "relation": "born",
+   "question": "Hideki Shirakawa was born in which city?",
+   "refs": [
+    "Tokyo"
+   ]
+  },
+  {
+   "id": "P159_8561",
+   "relation": "hq",
+   "question": "Lancaster Newspapers, Inc. has its headquarters in which city?",
+   "refs": [
+    "Lancaster"
+   ]
+  },
+  {
+   "id": "P159_10812",
+   "relation": "hq",
+   "question": "Seibu Kaihatsu has its headquarters in which city?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P103_21861",
+   "relation": "lang",
+   "question": "Ger van Elk's mother tongue is which language?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P103_16404",
+   "relation": "lang",
+   "question": "Charles Vanel's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_7324",
+   "relation": "born",
+   "question": "Derrick Gardner was born in which city?",
+   "refs": [
+    "Chicago"
+   ]
+  },
+  {
+   "id": "P1303_18281",
+   "relation": "instr",
+   "question": "Romain-Octave Pelletier I is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P176_8193",
+   "relation": "maker",
+   "question": "The Toyota AE86 is produced by which company?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P1303_17209",
+   "relation": "instr",
+   "question": "Ola Kvernberg is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P176_102",
+   "relation": "maker",
+   "question": "The Renault 8 is produced by which company?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P19_1688",
+   "relation": "born",
+   "question": "Thomas Molnar was born in which city?",
+   "refs": [
+    "Budapest"
+   ]
+  },
+  {
+   "id": "P106_13548",
+   "relation": "job",
+   "question": "Patricia Haines works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_19851",
+   "relation": "born",
+   "question": "Leslie Halliwell was born in which city?",
+   "refs": [
+    "Bolton"
+   ]
+  },
+  {
+   "id": "P103_20562",
+   "relation": "lang",
+   "question": "Jacques Roubaud's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_4865",
+   "relation": "instr",
+   "question": "Thomas Dybdahl is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P159_13564",
+   "relation": "hq",
+   "question": "Miller Brewing Company has its headquarters in which city?",
+   "refs": [
+    "Milwaukee"
+   ]
+  },
+  {
+   "id": "P103_15520",
+   "relation": "lang",
+   "question": "George Sand's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_2078",
+   "relation": "job",
+   "question": "Georg Joseph Kamel works in which profession?",
+   "refs": [
+    "missionary"
+   ]
+  },
+  {
+   "id": "P1303_20610",
+   "relation": "instr",
+   "question": "Philip Fowke is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P641_870",
+   "relation": "sport",
+   "question": "Mariano Rivera is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P103_11735",
+   "relation": "lang",
+   "question": "Jacques Charles Dupont de l'Eure's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_16243",
+   "relation": "job",
+   "question": "Yakubu Gowon works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P641_1375",
+   "relation": "sport",
+   "question": "Willie Mays is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P103_16634",
+   "relation": "lang",
+   "question": "Louis Carrogis Carmontelle's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_17990",
+   "relation": "instr",
+   "question": "Hamilton Harty is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P159_33",
+   "relation": "hq",
+   "question": "Majorette has its headquarters in which city?",
+   "refs": [
+    "Lyon"
+   ]
+  },
+  {
+   "id": "P103_14593",
+   "relation": "lang",
+   "question": "Louis Edmond Duranty's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_20243",
+   "relation": "job",
+   "question": "Lim Chin Siong works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P103_10779",
+   "relation": "lang",
+   "question": "Olivier Messiaen's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_10190",
+   "relation": "born",
+   "question": "Roy Grounds was born in which city?",
+   "refs": [
+    "Melbourne"
+   ]
+  },
+  {
+   "id": "P19_17472",
+   "relation": "born",
+   "question": "Glennis Grace was born in which city?",
+   "refs": [
+    "Amsterdam"
+   ]
+  },
+  {
+   "id": "P19_19989",
+   "relation": "born",
+   "question": "Paul Desjardins was born in which city?",
+   "refs": [
+    "Ottawa"
+   ]
+  },
+  {
+   "id": "P19_14609",
+   "relation": "born",
+   "question": "Nicky Barnes was born in which city?",
+   "refs": [
+    "Harlem"
+   ]
+  },
+  {
+   "id": "P159_11516",
+   "relation": "hq",
+   "question": "Common Purpose UK has its headquarters in which city?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P1303_14367",
+   "relation": "instr",
+   "question": "Ernesto Lecuona is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P176_19914",
+   "relation": "maker",
+   "question": "The Ferrari F430 Challenge is produced by which company?",
+   "refs": [
+    "Ferrari"
+   ]
+  },
+  {
+   "id": "P103_10522",
+   "relation": "lang",
+   "question": "Jean Anouilh's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_5915",
+   "relation": "lang",
+   "question": "Claude Henri de Rouvroy, comte de Saint-Simon's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_5983",
+   "relation": "born",
+   "question": "Stef Penney was born in which city?",
+   "refs": [
+    "Edinburgh"
+   ]
+  },
+  {
+   "id": "P159_3681",
+   "relation": "hq",
+   "question": "Prairie Mountain Publishing has its headquarters in which city?",
+   "refs": [
+    "Boulder"
+   ]
+  },
+  {
+   "id": "P106_890",
+   "relation": "job",
+   "question": "Earl Zindars works in which profession?",
+   "refs": [
+    "composer"
+   ]
+  },
+  {
+   "id": "P176_11251",
+   "relation": "maker",
+   "question": "The Chevrolet Express is produced by which company?",
+   "refs": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "P176_11037",
+   "relation": "maker",
+   "question": "The Lancia Gamma is produced by which company?",
+   "refs": [
+    "Fiat"
+   ]
+  },
+  {
+   "id": "P19_5080",
+   "relation": "born",
+   "question": "Charles Hampden-Turner was born in which city?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P103_2570",
+   "relation": "lang",
+   "question": "Suzy Vernon's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_19986",
+   "relation": "job",
+   "question": "Beata Tyszkiewicz works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P1303_21910",
+   "relation": "instr",
+   "question": "Gamal Abdel-Rahim is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P176_2913",
+   "relation": "maker",
+   "question": "The BMW M1 is produced by which company?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P103_10743",
+   "relation": "lang",
+   "question": "Roger Hanin's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_6717",
+   "relation": "job",
+   "question": "Bryshere Y. Gray works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P176_16153",
+   "relation": "maker",
+   "question": "The Dodge Caravan is produced by which company?",
+   "refs": [
+    "Dodge"
+   ]
+  },
+  {
+   "id": "P176_1526",
+   "relation": "maker",
+   "question": "The PGM-19 Jupiter is produced by which company?",
+   "refs": [
+    "Chrysler"
+   ]
+  },
+  {
+   "id": "P176_12813",
+   "relation": "maker",
+   "question": "The Renault Espace is produced by which company?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P176_16737",
+   "relation": "maker",
+   "question": "The Toyota Origin is produced by which company?",
+   "refs": [
+    "Toyota"
+   ]
+  },
+  {
+   "id": "P159_8302",
+   "relation": "hq",
+   "question": "Irish Citizen Army has its headquarters in which city?",
+   "refs": [
+    "Dublin"
+   ]
+  },
+  {
+   "id": "P103_14330",
+   "relation": "lang",
+   "question": "George Sluizer's mother tongue is which language?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P159_6711",
+   "relation": "hq",
+   "question": "Atlantis FC has its headquarters in which city?",
+   "refs": [
+    "Helsinki"
+   ]
+  },
+  {
+   "id": "P103_19063",
+   "relation": "lang",
+   "question": "Xavier de Maistre's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_19167",
+   "relation": "born",
+   "question": "George Souders was born in which city?",
+   "refs": [
+    "Lafayette"
+   ]
+  },
+  {
+   "id": "P103_1341",
+   "relation": "lang",
+   "question": "Paul Frankeur's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P176_19757",
+   "relation": "maker",
+   "question": "The Honda NR500 is produced by which company?",
+   "refs": [
+    "Honda"
+   ]
+  },
+  {
+   "id": "P103_18831",
+   "relation": "lang",
+   "question": "Ginette Leclerc's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_9905",
+   "relation": "job",
+   "question": "Agnes Miegel works in which profession?",
+   "refs": [
+    "journalist"
+   ]
+  },
+  {
+   "id": "P103_3405",
+   "relation": "lang",
+   "question": "Eduard Uspensky's mother tongue is which language?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P106_1472",
+   "relation": "job",
+   "question": "Debra Jo Rupp works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_15696",
+   "relation": "born",
+   "question": "Joey Boy was born in which city?",
+   "refs": [
+    "Thailand"
+   ]
+  },
+  {
+   "id": "P19_18276",
+   "relation": "born",
+   "question": "Rafael Pascual was born in which city?",
+   "refs": [
+    "Madrid"
+   ]
+  },
+  {
+   "id": "P106_1920",
+   "relation": "job",
+   "question": "Stefano Vagnini works in which profession?",
+   "refs": [
+    "poet"
+   ]
+  },
+  {
+   "id": "P106_14416",
+   "relation": "job",
+   "question": "Marion Post Wolcott works in which profession?",
+   "refs": [
+    "photographer"
+   ]
+  },
+  {
+   "id": "P103_4439",
+   "relation": "lang",
+   "question": "Johnny Hallyday's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P159_4578",
+   "relation": "hq",
+   "question": "Berenberg Bank has its headquarters in which city?",
+   "refs": [
+    "Hamburg"
+   ]
+  },
+  {
+   "id": "P1303_9758",
+   "relation": "instr",
+   "question": "Jack Kilcoyne is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P103_14100",
+   "relation": "lang",
+   "question": "Jacques Dupin's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_7235",
+   "relation": "born",
+   "question": "Chiara Margarita Cozzolani was born in which city?",
+   "refs": [
+    "Milan"
+   ]
+  },
+  {
+   "id": "P103_6645",
+   "relation": "lang",
+   "question": "Vladimir Mayakovsky's mother tongue is which language?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P176_21376",
+   "relation": "maker",
+   "question": "The Acura TSX is produced by which company?",
+   "refs": [
+    "Honda"
+   ]
+  },
+  {
+   "id": "P159_5580",
+   "relation": "hq",
+   "question": "International Trade Centre has its headquarters in which city?",
+   "refs": [
+    "Geneva"
+   ]
+  },
+  {
+   "id": "P19_19226",
+   "relation": "born",
+   "question": "Richard Rawlinson was born in which city?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P106_9638",
+   "relation": "job",
+   "question": "Paruyr Sevak works in which profession?",
+   "refs": [
+    "poet"
+   ]
+  },
+  {
+   "id": "P106_10255",
+   "relation": "job",
+   "question": "Vanessa Ray works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P103_5821",
+   "relation": "lang",
+   "question": "Nicola Sirkis's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_10051",
+   "relation": "born",
+   "question": "Kang Ji-hwan was born in which city?",
+   "refs": [
+    "Seoul"
+   ]
+  },
+  {
+   "id": "P19_20324",
+   "relation": "born",
+   "question": "Peter Howson was born in which city?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P106_15832",
+   "relation": "job",
+   "question": "Roberto Gerhard works in which profession?",
+   "refs": [
+    "composer"
+   ]
+  },
+  {
+   "id": "P176_12649",
+   "relation": "maker",
+   "question": "The Nissan Cedric is produced by which company?",
+   "refs": [
+    "Nissan"
+   ]
+  },
+  {
+   "id": "P176_7815",
+   "relation": "maker",
+   "question": "The MessagePad is produced by which company?",
+   "refs": [
+    "Apple"
+   ]
+  },
+  {
+   "id": "P176_984",
+   "relation": "maker",
+   "question": "The Fiat 125 is produced by which company?",
+   "refs": [
+    "Fiat"
+   ]
+  },
+  {
+   "id": "P176_4684",
+   "relation": "maker",
+   "question": "The Nissan R391 is produced by which company?",
+   "refs": [
+    "Nissan"
+   ]
+  },
+  {
+   "id": "P1303_20194",
+   "relation": "instr",
+   "question": "Karl Klindworth is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_6345",
+   "relation": "instr",
+   "question": "Jean-Joseph de Mondonville is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P176_16653",
+   "relation": "maker",
+   "question": "The Renault Juvaquatre is produced by which company?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P1303_4893",
+   "relation": "instr",
+   "question": "Bernhard Sekles is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P176_2026",
+   "relation": "maker",
+   "question": "The BMW X Models is produced by which company?",
+   "refs": [
+    "BMW"
+   ]
+  },
+  {
+   "id": "P106_7408",
+   "relation": "job",
+   "question": "Johannes Nucius works in which profession?",
+   "refs": [
+    "composer"
+   ]
+  },
+  {
+   "id": "P19_9960",
+   "relation": "born",
+   "question": "Karl Kani was born in which city?",
+   "refs": [
+    "Brooklyn"
+   ]
+  },
+  {
+   "id": "P19_11355",
+   "relation": "born",
+   "question": "Cyd Hayman was born in which city?",
+   "refs": [
+    "Bristol"
+   ]
+  },
+  {
+   "id": "P19_19113",
+   "relation": "born",
+   "question": "Tom Wesselmann was born in which city?",
+   "refs": [
+    "Cincinnati"
+   ]
+  },
+  {
+   "id": "P159_17383",
+   "relation": "hq",
+   "question": "Virtue Party has its headquarters in which city?",
+   "refs": [
+    "Ankara"
+   ]
+  },
+  {
+   "id": "P1303_11172",
+   "relation": "instr",
+   "question": "Pietro Locatelli is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P103_2590",
+   "relation": "lang",
+   "question": "Jacques MacDonald's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P19_19802",
+   "relation": "born",
+   "question": "Francesco Foscari was born in which city?",
+   "refs": [
+    "Venice"
+   ]
+  },
+  {
+   "id": "P1303_12753",
+   "relation": "instr",
+   "question": "Isaac Stern is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P1303_10490",
+   "relation": "instr",
+   "question": "Jaap Spaanderman is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P176_270",
+   "relation": "maker",
+   "question": "The Renault Vel Satis is produced by which company?",
+   "refs": [
+    "Renault"
+   ]
+  },
+  {
+   "id": "P106_14241",
+   "relation": "job",
+   "question": "Desi Arnaz, Jr. works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P159_13207",
+   "relation": "hq",
+   "question": "FIBA Africa has its headquarters in which city?",
+   "refs": [
+    "Cairo"
+   ]
+  },
+  {
+   "id": "P106_4440",
+   "relation": "job",
+   "question": "Kazuo Ishiguro works in which profession?",
+   "refs": [
+    "novelist"
+   ]
+  },
+  {
+   "id": "P103_12730",
+   "relation": "lang",
+   "question": "Audrey Tautou's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P103_18973",
+   "relation": "lang",
+   "question": "Jean Rouch's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P1303_19544",
+   "relation": "instr",
+   "question": "Narciso Yepes is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P103_6416",
+   "relation": "lang",
+   "question": "Didier Van Cauwelaert's mother tongue is which language?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P106_14673",
+   "relation": "job",
+   "question": "Charles James Mathews works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P19_19699",
+   "relation": "born",
+   "question": "Alaa Abdul-Zahra was born in which city?",
+   "refs": [
+    "Baghdad"
+   ]
+  },
+  {
+   "id": "P1303_20220",
+   "relation": "instr",
+   "question": "Tony Bevilacqua is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P19_21150",
+   "relation": "born",
+   "question": "Shane Battier was born in which city?",
+   "refs": [
+    "Birmingham"
+   ]
+  },
+  {
+   "id": "P19_3996",
+   "relation": "born",
+   "question": "Francesco Balducci Pegolotti was born in which city?",
+   "refs": [
+    "Florence"
+   ]
+  },
+  {
+   "id": "P19_14386",
+   "relation": "born",
+   "question": "Kazuo Nakamura was born in which city?",
+   "refs": [
+    "Vancouver"
+   ]
+  },
+  {
+   "id": "P641_19915",
+   "relation": "sport",
+   "question": "Abel Xavier is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P19_12720",
+   "relation": "born",
+   "question": "Trey Teague was born in which city?",
+   "refs": [
+    "Jackson"
+   ]
+  },
+  {
+   "id": "P19_21339",
+   "relation": "born",
+   "question": "Wolfgang Plagge was born in which city?",
+   "refs": [
+    "Oslo"
+   ]
+  },
+  {
+   "id": "P19_8027",
+   "relation": "born",
+   "question": "Henry Kirke White was born in which city?",
+   "refs": [
+    "Nottingham"
+   ]
+  },
+  {
+   "id": "P1303_1470",
+   "relation": "instr",
+   "question": "Pepeu Gomes is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P19_4337",
+   "relation": "born",
+   "question": "Ferdinand de Saussure was born in which city?",
+   "refs": [
+    "Geneva"
+   ]
+  },
+  {
+   "id": "P641_9930",
+   "relation": "sport",
+   "question": "Kasey Keller is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P159_5089",
+   "relation": "hq",
+   "question": "Visy Industries has its headquarters in which city?",
+   "refs": [
+    "Melbourne"
+   ]
+  },
+  {
+   "id": "P106_12218",
+   "relation": "job",
+   "question": "Bertold Hummel works in which profession?",
+   "refs": [
+    "composer"
+   ]
+  },
+  {
+   "id": "P106_437",
+   "relation": "job",
+   "question": "Jane Leeves works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P106_20142",
+   "relation": "job",
+   "question": "Wilhelm Magnus works in which profession?",
+   "refs": [
+    "mathematician"
+   ]
+  },
+  {
+   "id": "P106_9337",
+   "relation": "job",
+   "question": "Ctesias works in which profession?",
+   "refs": [
+    "physician"
+   ]
+  },
+  {
+   "id": "P106_4759",
+   "relation": "job",
+   "question": "Julian Beck works in which profession?",
+   "refs": [
+    "poet"
+   ]
+  },
+  {
+   "id": "P106_20350",
+   "relation": "job",
+   "question": "Santiago Segura works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P641_21130",
+   "relation": "sport",
+   "question": "Chuck Connors is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P1303_11914",
+   "relation": "instr",
+   "question": "Tomoyasu Hotei is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P1303_9522",
+   "relation": "instr",
+   "question": "Charlie Banacos is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_12580",
+   "relation": "instr",
+   "question": "Dave Sinclair is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P106_14498",
+   "relation": "job",
+   "question": "Alexander Wittek works in which profession?",
+   "refs": [
+    "architect"
+   ]
+  },
+  {
+   "id": "P641_14305",
+   "relation": "sport",
+   "question": "Ernie Banks is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P1303_6193",
+   "relation": "instr",
+   "question": "Eddie Harvey is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_2971",
+   "relation": "instr",
+   "question": "Itzhak Perlman is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P159_8623",
+   "relation": "hq",
+   "question": "Royal Numismatic Society has its headquarters in which city?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P159_14193",
+   "relation": "hq",
+   "question": "Pars Khodro has its headquarters in which city?",
+   "refs": [
+    "Tehran"
+   ]
+  },
+  {
+   "id": "P1303_17420",
+   "relation": "instr",
+   "question": "Duncan Druce is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P159_12034",
+   "relation": "hq",
+   "question": "Intransitive Recordings has its headquarters in which city?",
+   "refs": [
+    "Cambridge"
+   ]
+  },
+  {
+   "id": "P1303_13265",
+   "relation": "instr",
+   "question": "Christine Ohlman is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P106_16369",
+   "relation": "job",
+   "question": "Frank Knox works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P1303_9729",
+   "relation": "instr",
+   "question": "Ricky Skaggs is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P641_14695",
+   "relation": "sport",
+   "question": "Larry Bird is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P159_2094",
+   "relation": "hq",
+   "question": "RPG Group has its headquarters in which city?",
+   "refs": [
+    "Mumbai"
+   ]
+  },
+  {
+   "id": "P159_8230",
+   "relation": "hq",
+   "question": "People's Democratic Party of Afghanistan has its headquarters in which city?",
+   "refs": [
+    "Kabul"
+   ]
+  },
+  {
+   "id": "P1303_4797",
+   "relation": "instr",
+   "question": "Speckled Red is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P106_10906",
+   "relation": "job",
+   "question": "Mary Carlisle works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P641_3087",
+   "relation": "sport",
+   "question": "David Robinson is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P106_15095",
+   "relation": "job",
+   "question": "Rob Gifford works in which profession?",
+   "refs": [
+    "journalist"
+   ]
+  },
+  {
+   "id": "P159_18380",
+   "relation": "hq",
+   "question": "Tata Teleservices has its headquarters in which city?",
+   "refs": [
+    "Mumbai"
+   ]
+  },
+  {
+   "id": "P106_5259",
+   "relation": "job",
+   "question": "Martin Kosleck works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P641_19690",
+   "relation": "sport",
+   "question": "Yogi Berra is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P106_12971",
+   "relation": "job",
+   "question": "Michael Healy-Rae works in which profession?",
+   "refs": [
+    "politician"
+   ]
+  },
+  {
+   "id": "P106_4692",
+   "relation": "job",
+   "question": "Wolfe Morris works in which profession?",
+   "refs": [
+    "actor"
+   ]
+  },
+  {
+   "id": "P1303_17330",
+   "relation": "instr",
+   "question": "Antonio Rolla is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P1303_12662",
+   "relation": "instr",
+   "question": "Claude Delvincourt is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P641_19742",
+   "relation": "sport",
+   "question": "Steven Gerrard is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_13072",
+   "relation": "sport",
+   "question": "Babe Ruth is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P106_19367",
+   "relation": "job",
+   "question": "Horatio Nelson Lay works in which profession?",
+   "refs": [
+    "diplomat"
+   ]
+  },
+  {
+   "id": "P159_16421",
+   "relation": "hq",
+   "question": "Brentford F.C. has its headquarters in which city?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P159_7560",
+   "relation": "hq",
+   "question": "Big C has its headquarters in which city?",
+   "refs": [
+    "Bangkok"
+   ]
+  },
+  {
+   "id": "P159_18041",
+   "relation": "hq",
+   "question": "Royal Australian Air Force has its headquarters in which city?",
+   "refs": [
+    "Canberra"
+   ]
+  },
+  {
+   "id": "P159_17098",
+   "relation": "hq",
+   "question": "Kering has its headquarters in which city?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P159_1701",
+   "relation": "hq",
+   "question": "Stroytransgaz has its headquarters in which city?",
+   "refs": [
+    "Moscow"
+   ]
+  },
+  {
+   "id": "P106_7989",
+   "relation": "job",
+   "question": "Joel Barlow works in which profession?",
+   "refs": [
+    "poet"
+   ]
+  },
+  {
+   "id": "P641_16818",
+   "relation": "sport",
+   "question": "Julius Erving is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P159_10571",
+   "relation": "hq",
+   "question": "Ahlstrom-Munksjö has its headquarters in which city?",
+   "refs": [
+    "Helsinki"
+   ]
+  },
+  {
+   "id": "P159_15288",
+   "relation": "hq",
+   "question": "Istanbul Agop Cymbals has its headquarters in which city?",
+   "refs": [
+    "Istanbul"
+   ]
+  },
+  {
+   "id": "P1303_5558",
+   "relation": "instr",
+   "question": "Sean O'Hagan is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P641_12760",
+   "relation": "sport",
+   "question": "Bob Gibson is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P159_18318",
+   "relation": "hq",
+   "question": "Caudill Rowlett Scott has its headquarters in which city?",
+   "refs": [
+    "Houston"
+   ]
+  },
+  {
+   "id": "P1303_1769",
+   "relation": "instr",
+   "question": "Tadd Dameron is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P106_15474",
+   "relation": "job",
+   "question": "Richard Brauer works in which profession?",
+   "refs": [
+    "mathematician"
+   ]
+  },
+  {
+   "id": "P1303_20219",
+   "relation": "instr",
+   "question": "J. B. Hutto is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P641_952",
+   "relation": "sport",
+   "question": "Igor Larionov is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P1303_7547",
+   "relation": "instr",
+   "question": "Cor Fuhler is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P641_6781",
+   "relation": "sport",
+   "question": "Dirk Nowitzki is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_2734",
+   "relation": "sport",
+   "question": "Jürgen Locadia is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_17716",
+   "relation": "sport",
+   "question": "Dwyane Wade is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P1303_8758",
+   "relation": "instr",
+   "question": "Henri Gagnon is a player of which instrument?",
+   "refs": [
+    "piano"
+   ]
+  },
+  {
+   "id": "P1303_1120",
+   "relation": "instr",
+   "question": "John Cipollina is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P641_12937",
+   "relation": "sport",
+   "question": "Metta Sandiford-Artest is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P1303_7192",
+   "relation": "instr",
+   "question": "Gerard Presencer is a player of which instrument?",
+   "refs": [
+    "trumpet"
+   ]
+  },
+  {
+   "id": "P641_18044",
+   "relation": "sport",
+   "question": "Giovani dos Santos is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P1303_3237",
+   "relation": "instr",
+   "question": "Yfrah Neaman is a player of which instrument?",
+   "refs": [
+    "violin"
+   ]
+  },
+  {
+   "id": "P641_6060",
+   "relation": "sport",
+   "question": "Ken Dryden is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_14901",
+   "relation": "sport",
+   "question": "Shane Doan is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P1303_21240",
+   "relation": "instr",
+   "question": "Liz Phair is a player of which instrument?",
+   "refs": [
+    "guitar"
+   ]
+  },
+  {
+   "id": "P641_453",
+   "relation": "sport",
+   "question": "R.A. Dickey is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_9180",
+   "relation": "sport",
+   "question": "Jiří Šlégr is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_8746",
+   "relation": "sport",
+   "question": "Bob Hayes is a professional player of which sport?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_15327",
+   "relation": "sport",
+   "question": "Jacques Plante is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_914",
+   "relation": "sport",
+   "question": "Gary Carter is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_12284",
+   "relation": "sport",
+   "question": "Ara Parseghian is a professional player of which sport?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_9892",
+   "relation": "sport",
+   "question": "Brad Friedel is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_8399",
+   "relation": "sport",
+   "question": "Edgaras Jankauskas is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_17256",
+   "relation": "sport",
+   "question": "Alexi Lalas is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_13127",
+   "relation": "sport",
+   "question": "Brett Hull is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_2269",
+   "relation": "sport",
+   "question": "Carlos Arroyo is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_17154",
+   "relation": "sport",
+   "question": "Guy Lafleur is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_1087",
+   "relation": "sport",
+   "question": "Marián Hossa is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_13951",
+   "relation": "sport",
+   "question": "Lawrence Taylor is a professional player of which sport?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_14716",
+   "relation": "sport",
+   "question": "Carl Weathers is a professional player of which sport?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_21132",
+   "relation": "sport",
+   "question": "Bill Russell is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_9691",
+   "relation": "sport",
+   "question": "Aleksandar Đorđević is a professional player of which sport?",
+   "refs": [
+    "basketball"
+   ]
+  },
+  {
+   "id": "P641_10270",
+   "relation": "sport",
+   "question": "Billy Sunday is a professional player of which sport?",
+   "refs": [
+    "baseball"
+   ]
+  },
+  {
+   "id": "P641_20123",
+   "relation": "sport",
+   "question": "Wayne Gretzky is a professional player of which sport?",
+   "refs": [
+    "hockey"
+   ]
+  },
+  {
+   "id": "P641_20383",
+   "relation": "sport",
+   "question": "Javier Hernández is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  },
+  {
+   "id": "P641_18319",
+   "relation": "sport",
+   "question": "Walter Payton is a professional player of which sport?",
+   "refs": [
+    "football"
+   ]
+  },
+  {
+   "id": "P641_18127",
+   "relation": "sport",
+   "question": "Raïs M'Bolhi is a professional player of which sport?",
+   "refs": [
+    "soccer"
+   ]
+  }
+ ],
+ "other_rel_check": [
+  {
+   "id": "P17_3568",
+   "relation": "P17",
+   "question": "In which country is Menangle Park located?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P37_20677",
+   "relation": "P37",
+   "question": "What is the official language of Masku?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P37_6068",
+   "relation": "P37",
+   "question": "What is the official language of Tamil Nadu?",
+   "refs": [
+    "Tamil"
+   ]
+  },
+  {
+   "id": "P27_13649",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Lillian Thomas?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P37_14976",
+   "relation": "P37",
+   "question": "What is the official language of Guatemala?",
+   "refs": [
+    "Spanish"
+   ]
+  },
+  {
+   "id": "P30_13124",
+   "relation": "P30",
+   "question": "On which continent is Pendleton Strait?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_4366",
+   "relation": "P17",
+   "question": "In which country is Hyderabad Deccan railway station located?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P27_20746",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Paulo Flores?",
+   "refs": [
+    "Angola"
+   ]
+  },
+  {
+   "id": "P37_20862",
+   "relation": "P37",
+   "question": "What is the official language of South Dakota?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P495_21784",
+   "relation": "P495",
+   "question": "What is the country of origin of Samurai Pizza Cats?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P495_21112",
+   "relation": "P495",
+   "question": "What is the country of origin of Debdas?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P17_5184",
+   "relation": "P17",
+   "question": "In which country is Ljig located?",
+   "refs": [
+    "Serbia"
+   ]
+  },
+  {
+   "id": "P30_1529",
+   "relation": "P30",
+   "question": "On which continent is Ravens Mountains?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P27_12755",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Vita Semerenko?",
+   "refs": [
+    "Ukraine"
+   ]
+  },
+  {
+   "id": "P27_13574",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Pierre Antonini?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P36_10035",
+   "relation": "P36",
+   "question": "What is the capital of Saxony?",
+   "refs": [
+    "Dresden"
+   ]
+  },
+  {
+   "id": "P495_10692",
+   "relation": "P495",
+   "question": "What is the country of origin of Macross Frontier?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P37_3399",
+   "relation": "P37",
+   "question": "What is the official language of Storuman Municipality?",
+   "refs": [
+    "Swedish"
+   ]
+  },
+  {
+   "id": "P27_10109",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Nancy Drolet?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P27_14293",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Janne Korpi?",
+   "refs": [
+    "Finland"
+   ]
+  },
+  {
+   "id": "P30_11543",
+   "relation": "P30",
+   "question": "On which continent is Manipur?",
+   "refs": [
+    "Asia"
+   ]
+  },
+  {
+   "id": "P30_21255",
+   "relation": "P30",
+   "question": "On which continent is Bigourdan Fjord?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_9044",
+   "relation": "P495",
+   "question": "What is the country of origin of The Tale of Genji?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P27_7173",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Robert Persons?",
+   "refs": [
+    "England"
+   ]
+  },
+  {
+   "id": "P495_12510",
+   "relation": "P495",
+   "question": "What is the country of origin of September Girls?",
+   "refs": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "P17_6609",
+   "relation": "P17",
+   "question": "In which country is United Mine Workers located?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P495_7776",
+   "relation": "P495",
+   "question": "What is the country of origin of The Swiss Family Robinson?",
+   "refs": [
+    "Switzerland"
+   ]
+  },
+  {
+   "id": "P495_10683",
+   "relation": "P495",
+   "question": "What is the country of origin of caipirinha?",
+   "refs": [
+    "Brazil"
+   ]
+  },
+  {
+   "id": "P27_21106",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Ellen Gleditsch?",
+   "refs": [
+    "Norway"
+   ]
+  },
+  {
+   "id": "P36_4154",
+   "relation": "P36",
+   "question": "What is the capital of Paris Commune?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P30_13776",
+   "relation": "P30",
+   "question": "On which continent is Cape Longing?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_21541",
+   "relation": "P37",
+   "question": "What is the official language of Bernese Jura?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P27_12162",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Julieta Venegas?",
+   "refs": [
+    "Mexico"
+   ]
+  },
+  {
+   "id": "P37_7094",
+   "relation": "P37",
+   "question": "What is the official language of Lesotho?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P30_1985",
+   "relation": "P30",
+   "question": "On which continent is Mount Boreas?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_5500",
+   "relation": "P30",
+   "question": "On which continent is Benin?",
+   "refs": [
+    "Africa"
+   ]
+  },
+  {
+   "id": "P495_4444",
+   "relation": "P495",
+   "question": "What is the country of origin of Melodifestivalen 2013?",
+   "refs": [
+    "Sweden"
+   ]
+  },
+  {
+   "id": "P37_5978",
+   "relation": "P37",
+   "question": "What is the official language of Kristinestad?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P495_11996",
+   "relation": "P495",
+   "question": "What is the country of origin of Celebrity Cooks?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P36_17567",
+   "relation": "P36",
+   "question": "What is the capital of La Colle?",
+   "refs": [
+    "Monaco"
+   ]
+  },
+  {
+   "id": "P27_14209",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Orest Subtelny?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P27_2045",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Cajsa Warg?",
+   "refs": [
+    "Sweden"
+   ]
+  },
+  {
+   "id": "P495_5557",
+   "relation": "P495",
+   "question": "What is the country of origin of The Third of May 1808?",
+   "refs": [
+    "Spain"
+   ]
+  },
+  {
+   "id": "P27_797",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Raheem Shah?",
+   "refs": [
+    "Pakistan"
+   ]
+  },
+  {
+   "id": "P17_8376",
+   "relation": "P17",
+   "question": "In which country is Bolvadin located?",
+   "refs": [
+    "Turkey"
+   ]
+  },
+  {
+   "id": "P27_13913",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Auguste Rodin?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P495_8863",
+   "relation": "P495",
+   "question": "What is the country of origin of Mantecadas?",
+   "refs": [
+    "Spain"
+   ]
+  },
+  {
+   "id": "P495_13465",
+   "relation": "P495",
+   "question": "What is the country of origin of NX Zero?",
+   "refs": [
+    "Brazil"
+   ]
+  },
+  {
+   "id": "P30_12326",
+   "relation": "P30",
+   "question": "On which continent is Rambo Nunataks?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_11228",
+   "relation": "P30",
+   "question": "On which continent is Uttar Pradesh?",
+   "refs": [
+    "Asia"
+   ]
+  },
+  {
+   "id": "P495_13188",
+   "relation": "P495",
+   "question": "What is the country of origin of Johan and Peewit?",
+   "refs": [
+    "Belgium"
+   ]
+  },
+  {
+   "id": "P30_1251",
+   "relation": "P30",
+   "question": "On which continent is Himachal Pradesh?",
+   "refs": [
+    "Asia"
+   ]
+  },
+  {
+   "id": "P27_3206",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Elmer Diktonius?",
+   "refs": [
+    "Finland"
+   ]
+  },
+  {
+   "id": "P17_5230",
+   "relation": "P17",
+   "question": "In which country is Constitution of Afghanistan located?",
+   "refs": [
+    "Afghanistan"
+   ]
+  },
+  {
+   "id": "P27_14575",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Lara Giddings?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P27_3342",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Howe Yoon Chong?",
+   "refs": [
+    "Singapore"
+   ]
+  },
+  {
+   "id": "P30_13102",
+   "relation": "P30",
+   "question": "On which continent is Tapsell Foreland?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_9974",
+   "relation": "P495",
+   "question": "What is the country of origin of The Apparition?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P17_259",
+   "relation": "P17",
+   "question": "In which country is Tehri Garhwal district located?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P17_8220",
+   "relation": "P17",
+   "question": "In which country is Bungsberg located?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P30_20893",
+   "relation": "P30",
+   "question": "On which continent is Mule Peninsula?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P27_18184",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Marie Liljedahl?",
+   "refs": [
+    "Sweden"
+   ]
+  },
+  {
+   "id": "P30_12229",
+   "relation": "P30",
+   "question": "On which continent is Scott Island?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P36_8888",
+   "relation": "P36",
+   "question": "What is the capital of Union between Sweden and Norway?",
+   "refs": [
+    "Stockholm"
+   ]
+  },
+  {
+   "id": "P30_1730",
+   "relation": "P30",
+   "question": "On which continent is Mount Foster?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_6408",
+   "relation": "P17",
+   "question": "In which country is Inuit Circumpolar Council located?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P27_16286",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Margaret Atwood?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P37_19794",
+   "relation": "P37",
+   "question": "What is the official language of First Czechoslovak Republic?",
+   "refs": [
+    "Czech"
+   ]
+  },
+  {
+   "id": "P30_15284",
+   "relation": "P30",
+   "question": "On which continent is Barwick Valley?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_15928",
+   "relation": "P495",
+   "question": "What is the country of origin of Rick Mercer Report?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P27_6314",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Aris Velouchiotis?",
+   "refs": [
+    "Greece"
+   ]
+  },
+  {
+   "id": "P495_9740",
+   "relation": "P495",
+   "question": "What is the country of origin of Balsamic vinegar?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P495_4820",
+   "relation": "P495",
+   "question": "What is the country of origin of Ful medames?",
+   "refs": [
+    "Egypt"
+   ]
+  },
+  {
+   "id": "P30_691",
+   "relation": "P30",
+   "question": "On which continent is Harold Byrd Mountains?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_8430",
+   "relation": "P37",
+   "question": "What is the official language of Isle of Man?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P17_9404",
+   "relation": "P17",
+   "question": "In which country is Saint-Louis-de-Kent, New Brunswick located?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P36_16070",
+   "relation": "P36",
+   "question": "What is the capital of Neo-Babylonian Empire?",
+   "refs": [
+    "Babylon"
+   ]
+  },
+  {
+   "id": "P37_5185",
+   "relation": "P37",
+   "question": "What is the official language of Lamone?",
+   "refs": [
+    "Italian"
+   ]
+  },
+  {
+   "id": "P37_2610",
+   "relation": "P37",
+   "question": "What is the official language of California?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P30_14316",
+   "relation": "P30",
+   "question": "On which continent is Bransfield Strait?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_7848",
+   "relation": "P30",
+   "question": "On which continent is Law Dome?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_11555",
+   "relation": "P30",
+   "question": "On which continent is Rayner Glacier?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_8039",
+   "relation": "P495",
+   "question": "What is the country of origin of Rekkit Rabbit?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P37_12362",
+   "relation": "P37",
+   "question": "What is the official language of Dasht-e Azadegan County?",
+   "refs": [
+    "Persian"
+   ]
+  },
+  {
+   "id": "P30_3582",
+   "relation": "P30",
+   "question": "On which continent is Air New Zealand Flight 901?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_18652",
+   "relation": "P37",
+   "question": "What is the official language of Crown of Aragón?",
+   "refs": [
+    "Catalan"
+   ]
+  },
+  {
+   "id": "P30_3346",
+   "relation": "P30",
+   "question": "On which continent is Mount Queequeg?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_8839",
+   "relation": "P17",
+   "question": "In which country is Uda District located?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P17_17311",
+   "relation": "P17",
+   "question": "In which country is Fort Madalena located?",
+   "refs": [
+    "Malta"
+   ]
+  },
+  {
+   "id": "P495_16170",
+   "relation": "P495",
+   "question": "What is the country of origin of The Alice?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P27_6575",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Thousand Foot Krutch?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P17_10589",
+   "relation": "P17",
+   "question": "In which country is European Physical Society located?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P17_732",
+   "relation": "P17",
+   "question": "In which country is Queen Charlotte Mountains located?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P36_10512",
+   "relation": "P36",
+   "question": "What is the capital of Free State of Prussia?",
+   "refs": [
+    "Berlin"
+   ]
+  },
+  {
+   "id": "P27_665",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Kenta Fukasaku?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P30_1951",
+   "relation": "P30",
+   "question": "On which continent is Merrick Mountains?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_16060",
+   "relation": "P17",
+   "question": "In which country is Hotel Oloffson located?",
+   "refs": [
+    "Haiti"
+   ]
+  },
+  {
+   "id": "P27_15776",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Ervin Sotto?",
+   "refs": [
+    "Philippines"
+   ]
+  },
+  {
+   "id": "P30_16253",
+   "relation": "P30",
+   "question": "On which continent is Lovech Heights?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_15480",
+   "relation": "P495",
+   "question": "What is the country of origin of Poisonblack?",
+   "refs": [
+    "Finland"
+   ]
+  },
+  {
+   "id": "P30_8455",
+   "relation": "P30",
+   "question": "On which continent is history of Africa?",
+   "refs": [
+    "Africa"
+   ]
+  },
+  {
+   "id": "P30_18162",
+   "relation": "P30",
+   "question": "On which continent is Queen Elizabeth Land?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_20117",
+   "relation": "P495",
+   "question": "What is the country of origin of TV Week?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P27_3419",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Mateo Garralda?",
+   "refs": [
+    "Spain"
+   ]
+  },
+  {
+   "id": "P495_6169",
+   "relation": "P495",
+   "question": "What is the country of origin of Soul Militia?",
+   "refs": [
+    "Estonia"
+   ]
+  },
+  {
+   "id": "P37_18675",
+   "relation": "P37",
+   "question": "What is the official language of manually coded English?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P17_2075",
+   "relation": "P17",
+   "question": "In which country is New England located?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P30_6999",
+   "relation": "P30",
+   "question": "On which continent is Harsewinkel?",
+   "refs": [
+    "Europe"
+   ]
+  },
+  {
+   "id": "P27_4290",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Dan Kolov?",
+   "refs": [
+    "Bulgaria"
+   ]
+  },
+  {
+   "id": "P17_1134",
+   "relation": "P17",
+   "question": "In which country is Mandara Mountains located?",
+   "refs": [
+    "Nigeria"
+   ]
+  },
+  {
+   "id": "P17_15619",
+   "relation": "P17",
+   "question": "In which country is Neighbourhoods in Kolkata located?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P30_5123",
+   "relation": "P30",
+   "question": "On which continent is Mount Melbourne?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_3794",
+   "relation": "P495",
+   "question": "What is the country of origin of Romerikes Blad?",
+   "refs": [
+    "Norway"
+   ]
+  },
+  {
+   "id": "P30_11617",
+   "relation": "P30",
+   "question": "On which continent is Fournier Bay?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_16709",
+   "relation": "P30",
+   "question": "On which continent is Melchior Islands?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_12408",
+   "relation": "P37",
+   "question": "What is the official language of Khabarovsk Krai?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P37_5497",
+   "relation": "P37",
+   "question": "What is the official language of Jakobstad?",
+   "refs": [
+    "Swedish"
+   ]
+  },
+  {
+   "id": "P495_4186",
+   "relation": "P495",
+   "question": "What is the country of origin of Kumudam?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P30_2679",
+   "relation": "P30",
+   "question": "On which continent is Yangtze?",
+   "refs": [
+    "Asia"
+   ]
+  },
+  {
+   "id": "P30_13823",
+   "relation": "P30",
+   "question": "On which continent is Husky Massif?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_20104",
+   "relation": "P30",
+   "question": "On which continent is Elkhorn Ridge?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_11430",
+   "relation": "P17",
+   "question": "In which country is Tillya Tepe located?",
+   "refs": [
+    "Afghanistan"
+   ]
+  },
+  {
+   "id": "P27_2693",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Dan Bejar?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P37_15691",
+   "relation": "P37",
+   "question": "What is the official language of Salla?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P30_21735",
+   "relation": "P30",
+   "question": "On which continent is Samuel Point?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_4208",
+   "relation": "P37",
+   "question": "What is the official language of Montana?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P17_7911",
+   "relation": "P17",
+   "question": "In which country is Nagoya University located?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P30_82",
+   "relation": "P30",
+   "question": "On which continent is George V Coast?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_10367",
+   "relation": "P30",
+   "question": "On which continent is Miers Valley?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_2903",
+   "relation": "P17",
+   "question": "In which country is Bilohirsk Raion located?",
+   "refs": [
+    "Russia"
+   ]
+  },
+  {
+   "id": "P27_11632",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Hans Magnus Ryan?",
+   "refs": [
+    "Norway"
+   ]
+  },
+  {
+   "id": "P30_10684",
+   "relation": "P30",
+   "question": "On which continent is Mercator Ice Piedmont?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_6292",
+   "relation": "P37",
+   "question": "What is the official language of Uusikaupunki?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P495_99",
+   "relation": "P495",
+   "question": "What is the country of origin of Savdhaan India @ 11?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P495_469",
+   "relation": "P495",
+   "question": "What is the country of origin of Ostatnia brygada?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P37_2255",
+   "relation": "P37",
+   "question": "What is the official language of Vallorbe?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P495_7958",
+   "relation": "P495",
+   "question": "What is the country of origin of Rosmonda d'Inghilterra?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P27_16591",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Harashima?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P27_7525",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Adriano Celentano?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P37_6631",
+   "relation": "P37",
+   "question": "What is the official language of Ghana?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P27_15432",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Priska Doppmann?",
+   "refs": [
+    "Switzerland"
+   ]
+  },
+  {
+   "id": "P27_3969",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Erwin Wurm?",
+   "refs": [
+    "Austria"
+   ]
+  },
+  {
+   "id": "P37_14985",
+   "relation": "P37",
+   "question": "What is the official language of Laitila?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P30_10587",
+   "relation": "P30",
+   "question": "On which continent is Antarctic ice sheet?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_21619",
+   "relation": "P30",
+   "question": "On which continent is Sartorius Point?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_20685",
+   "relation": "P495",
+   "question": "What is the country of origin of RTL Radio?",
+   "refs": [
+    "Netherlands"
+   ]
+  },
+  {
+   "id": "P30_4413",
+   "relation": "P30",
+   "question": "On which continent is Hull Glacier?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_12825",
+   "relation": "P30",
+   "question": "On which continent is Mount Discovery?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_5520",
+   "relation": "P495",
+   "question": "What is the country of origin of Glay?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P27_7158",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Lubaina Himid?",
+   "refs": [
+    "Tanzania"
+   ]
+  },
+  {
+   "id": "P27_16204",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Ameen Sayani?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P495_20581",
+   "relation": "P495",
+   "question": "What is the country of origin of Video Option?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P27_10370",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Karol Szajnocha?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P37_16910",
+   "relation": "P37",
+   "question": "What is the official language of Izabal Department?",
+   "refs": [
+    "Spanish"
+   ]
+  },
+  {
+   "id": "P27_8089",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Michel de Ghelderode?",
+   "refs": [
+    "Belgium"
+   ]
+  },
+  {
+   "id": "P27_10694",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Robert Bartko?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P27_7135",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Petri Lindroos?",
+   "refs": [
+    "Finland"
+   ]
+  },
+  {
+   "id": "P37_4620",
+   "relation": "P37",
+   "question": "What is the official language of Czech Republic?",
+   "refs": [
+    "Czech"
+   ]
+  },
+  {
+   "id": "P27_4643",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Sukhdev Thapar?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P37_5034",
+   "relation": "P37",
+   "question": "What is the official language of Tervola?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P27_2415",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Meiert Avis?",
+   "refs": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "P495_10994",
+   "relation": "P495",
+   "question": "What is the country of origin of Crazed Fruit?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P495_12572",
+   "relation": "P495",
+   "question": "What is the country of origin of Gutur Gu?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P27_15919",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Koichi Kobayashi?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P37_15450",
+   "relation": "P37",
+   "question": "What is the official language of Kolari?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P27_18954",
+   "relation": "P27",
+   "question": "What is the country of citizenship of Kazimierz Makarczyk?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P17_21316",
+   "relation": "P17",
+   "question": "In which country is Allan Cup located?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P495_11512",
+   "relation": "P495",
+   "question": "What is the country of origin of escabeche?",
+   "refs": [
+    "Spain"
+   ]
+  },
+  {
+   "id": "P495_15087",
+   "relation": "P495",
+   "question": "What is the country of origin of A Chairy Tale?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P36_16520",
+   "relation": "P36",
+   "question": "What is the capital of Province of Florence?",
+   "refs": [
+    "Florence"
+   ]
+  },
+  {
+   "id": "P36_11071",
+   "relation": "P36",
+   "question": "What is the capital of South Yemen?",
+   "refs": [
+    "Aden"
+   ]
+  },
+  {
+   "id": "P37_15453",
+   "relation": "P37",
+   "question": "What is the official language of President of the Basque Autonomous Community?",
+   "refs": [
+    "Spanish"
+   ]
+  },
+  {
+   "id": "P17_4380",
+   "relation": "P17",
+   "question": "In which country is Peruvian Navy located?",
+   "refs": [
+    "Peru"
+   ]
+  },
+  {
+   "id": "P495_7453",
+   "relation": "P495",
+   "question": "What is the country of origin of Great Big Sea?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P495_2896",
+   "relation": "P495",
+   "question": "What is the country of origin of Wangan Midnight?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P17_19153",
+   "relation": "P17",
+   "question": "In which country is Fluminense F.C. located?",
+   "refs": [
+    "Brazil"
+   ]
+  },
+  {
+   "id": "P17_6470",
+   "relation": "P17",
+   "question": "In which country is Nepal Academy located?",
+   "refs": [
+    "Nepal"
+   ]
+  },
+  {
+   "id": "P495_10195",
+   "relation": "P495",
+   "question": "What is the country of origin of Show-Ya?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P495_12768",
+   "relation": "P495",
+   "question": "What is the country of origin of Newsweek Polska?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P37_1310",
+   "relation": "P37",
+   "question": "What is the official language of Gothenburg Municipality?",
+   "refs": [
+    "Swedish"
+   ]
+  },
+  {
+   "id": "P17_12100",
+   "relation": "P17",
+   "question": "In which country is Hobart Zoo located?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P17_6002",
+   "relation": "P17",
+   "question": "In which country is Loppa located?",
+   "refs": [
+    "Norway"
+   ]
+  },
+  {
+   "id": "P495_16846",
+   "relation": "P495",
+   "question": "What is the country of origin of Three Day Road?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P37_4321",
+   "relation": "P37",
+   "question": "What is the official language of Loppi?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P17_20815",
+   "relation": "P17",
+   "question": "In which country is Baturyn located?",
+   "refs": [
+    "Ukraine"
+   ]
+  },
+  {
+   "id": "P17_1598",
+   "relation": "P17",
+   "question": "In which country is Christian Medical College Ludhiana located?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P37_17054",
+   "relation": "P37",
+   "question": "What is the official language of Sri Lanka?",
+   "refs": [
+    "Tamil"
+   ]
+  },
+  {
+   "id": "P37_6417",
+   "relation": "P37",
+   "question": "What is the official language of Dutch Language Union?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P37_15674",
+   "relation": "P37",
+   "question": "What is the official language of International Criminal Court?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P495_12619",
+   "relation": "P495",
+   "question": "What is the country of origin of The Mattei Affair?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P17_3147",
+   "relation": "P17",
+   "question": "In which country is Kennedy Highway located?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P36_1298",
+   "relation": "P36",
+   "question": "What is the capital of Poland?",
+   "refs": [
+    "Warsaw"
+   ]
+  },
+  {
+   "id": "P17_14618",
+   "relation": "P17",
+   "question": "In which country is 1931 Nicaragua earthquake located?",
+   "refs": [
+    "Nicaragua"
+   ]
+  },
+  {
+   "id": "P17_10217",
+   "relation": "P17",
+   "question": "In which country is Landskrona BoIS located?",
+   "refs": [
+    "Sweden"
+   ]
+  },
+  {
+   "id": "P37_3019",
+   "relation": "P37",
+   "question": "What is the official language of Siikainen?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P36_10369",
+   "relation": "P36",
+   "question": "What is the capital of Second French Empire?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P17_3158",
+   "relation": "P17",
+   "question": "In which country is Pannonhalma Archabbey located?",
+   "refs": [
+    "Hungary"
+   ]
+  },
+  {
+   "id": "P17_9661",
+   "relation": "P17",
+   "question": "In which country is Bolpur located?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P17_3535",
+   "relation": "P17",
+   "question": "In which country is People's Party for Freedom and Democracy located?",
+   "refs": [
+    "Netherlands"
+   ]
+  },
+  {
+   "id": "P37_4193",
+   "relation": "P37",
+   "question": "What is the official language of Oulainen?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P37_5367",
+   "relation": "P37",
+   "question": "What is the official language of ASEAN?",
+   "refs": [
+    "Thai"
+   ]
+  },
+  {
+   "id": "P17_14662",
+   "relation": "P17",
+   "question": "In which country is Shibganj Upazila, Bogra District located?",
+   "refs": [
+    "Bangladesh"
+   ]
+  },
+  {
+   "id": "P17_6194",
+   "relation": "P17",
+   "question": "In which country is Gavrilovo-Posadsky District located?",
+   "refs": [
+    "Russia"
+   ]
+  },
+  {
+   "id": "P37_6373",
+   "relation": "P37",
+   "question": "What is the official language of Caribbean Netherlands?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P37_21906",
+   "relation": "P37",
+   "question": "What is the official language of Juankoski?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P36_4132",
+   "relation": "P36",
+   "question": "What is the capital of Weimar Republic?",
+   "refs": [
+    "Berlin"
+   ]
+  },
+  {
+   "id": "P37_21144",
+   "relation": "P37",
+   "question": "What is the official language of Grand Duchy of Moscow?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P37_947",
+   "relation": "P37",
+   "question": "What is the official language of Equatorial Guinea?",
+   "refs": [
+    "Spanish"
+   ]
+  },
+  {
+   "id": "P17_15657",
+   "relation": "P17",
+   "question": "In which country is Eurasian Steppe located?",
+   "refs": [
+    "Ukraine"
+   ]
+  },
+  {
+   "id": "P17_12350",
+   "relation": "P17",
+   "question": "In which country is Tudeshk Rural District located?",
+   "refs": [
+    "Iran"
+   ]
+  },
+  {
+   "id": "P17_3297",
+   "relation": "P17",
+   "question": "In which country is Cork GAA located?",
+   "refs": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "P36_20121",
+   "relation": "P36",
+   "question": "What is the capital of Valencia Province?",
+   "refs": [
+    "Valencia"
+   ]
+  },
+  {
+   "id": "P36_7494",
+   "relation": "P36",
+   "question": "What is the capital of Habsburg Monarchy?",
+   "refs": [
+    "Vienna"
+   ]
+  },
+  {
+   "id": "P36_8798",
+   "relation": "P36",
+   "question": "What is the capital of Lebanon?",
+   "refs": [
+    "Beirut"
+   ]
+  },
+  {
+   "id": "P36_3052",
+   "relation": "P36",
+   "question": "What is the capital of Finnish Socialist Workers' Republic?",
+   "refs": [
+    "Helsinki"
+   ]
+  },
+  {
+   "id": "P36_15988",
+   "relation": "P36",
+   "question": "What is the capital of Ulster County?",
+   "refs": [
+    "Kingston"
+   ]
+  },
+  {
+   "id": "P36_11207",
+   "relation": "P36",
+   "question": "What is the capital of Ransom County?",
+   "refs": [
+    "Lisbon"
+   ]
+  },
+  {
+   "id": "P36_3373",
+   "relation": "P36",
+   "question": "What is the capital of Lazio?",
+   "refs": [
+    "Rome"
+   ]
+  },
+  {
+   "id": "P36_15631",
+   "relation": "P36",
+   "question": "What is the capital of Grand Duchy of Finland?",
+   "refs": [
+    "Helsinki"
+   ]
+  },
+  {
+   "id": "P36_12489",
+   "relation": "P36",
+   "question": "What is the capital of Germany?",
+   "refs": [
+    "Berlin"
+   ]
+  },
+  {
+   "id": "P36_2669",
+   "relation": "P36",
+   "question": "What is the capital of Tripolitania?",
+   "refs": [
+    "Tripoli"
+   ]
+  },
+  {
+   "id": "P36_19301",
+   "relation": "P36",
+   "question": "What is the capital of Roman Empire?",
+   "refs": [
+    "Constantinople"
+   ]
+  },
+  {
+   "id": "P36_7985",
+   "relation": "P36",
+   "question": "What is the capital of Colony of Vancouver Island?",
+   "refs": [
+    "Victoria"
+   ]
+  },
+  {
+   "id": "P36_17016",
+   "relation": "P36",
+   "question": "What is the capital of Hawaii?",
+   "refs": [
+    "Honolulu"
+   ]
+  },
+  {
+   "id": "P36_12805",
+   "relation": "P36",
+   "question": "What is the capital of Allied-occupied Germany?",
+   "refs": [
+    "Berlin"
+   ]
+  },
+  {
+   "id": "P36_7858",
+   "relation": "P36",
+   "question": "What is the capital of Kingdom of Egypt?",
+   "refs": [
+    "Cairo"
+   ]
+  },
+  {
+   "id": "P36_9319",
+   "relation": "P36",
+   "question": "What is the capital of Achaemenid Empire?",
+   "refs": [
+    "Babylon"
+   ]
+  },
+  {
+   "id": "P36_8020",
+   "relation": "P36",
+   "question": "What is the capital of United States Army Military Government in Korea?",
+   "refs": [
+    "Seoul"
+   ]
+  },
+  {
+   "id": "P36_17921",
+   "relation": "P36",
+   "question": "What is the capital of Qing dynasty?",
+   "refs": [
+    "Beijing"
+   ]
+  },
+  {
+   "id": "P36_3723",
+   "relation": "P36",
+   "question": "What is the capital of England?",
+   "refs": [
+    "Winchester"
+   ]
+  },
+  {
+   "id": "P36_17873",
+   "relation": "P36",
+   "question": "What is the capital of Turkey?",
+   "refs": [
+    "Ankara"
+   ]
+  },
+  {
+   "id": "P36_7925",
+   "relation": "P36",
+   "question": "What is the capital of Prague-West District?",
+   "refs": [
+    "Prague"
+   ]
+  },
+  {
+   "id": "P36_13522",
+   "relation": "P36",
+   "question": "What is the capital of Ankara Province?",
+   "refs": [
+    "Ankara"
+   ]
+  },
+  {
+   "id": "P36_7005",
+   "relation": "P36",
+   "question": "What is the capital of Iraq?",
+   "refs": [
+    "Baghdad"
+   ]
+  },
+  {
+   "id": "P36_19491",
+   "relation": "P36",
+   "question": "What is the capital of United Arab Republic?",
+   "refs": [
+    "Cairo"
+   ]
+  },
+  {
+   "id": "P36_3890",
+   "relation": "P36",
+   "question": "What is the capital of Ukrainian State?",
+   "refs": [
+    "Kiev"
+   ]
+  },
+  {
+   "id": "P36_15333",
+   "relation": "P36",
+   "question": "What is the capital of South Korea?",
+   "refs": [
+    "Seoul"
+   ]
+  },
+  {
+   "id": "P36_19910",
+   "relation": "P36",
+   "question": "What is the capital of Labuan?",
+   "refs": [
+    "Victoria"
+   ]
+  },
+  {
+   "id": "P36_5538",
+   "relation": "P36",
+   "question": "What is the capital of Jamaica?",
+   "refs": [
+    "Kingston"
+   ]
+  },
+  {
+   "id": "P36_491",
+   "relation": "P36",
+   "question": "What is the capital of Uusimaa?",
+   "refs": [
+    "Helsinki"
+   ]
+  }
+ ],
+ "other_rel_test": [
+  {
+   "id": "P495_13304",
+   "relation": "P495",
+   "question": "Ma vie en rose originally comes from which country?",
+   "refs": [
+    "Belgium"
+   ]
+  },
+  {
+   "id": "P17_9525",
+   "relation": "P17",
+   "question": "Papanasam is located in which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P37_1196",
+   "relation": "P37",
+   "question": "Which language is official in Haiti?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P37_17482",
+   "relation": "P37",
+   "question": "Which language is official in Mashhad?",
+   "refs": [
+    "Persian"
+   ]
+  },
+  {
+   "id": "P495_7282",
+   "relation": "P495",
+   "question": "Manitoba Chamber Orchestra originally comes from which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P495_18124",
+   "relation": "P495",
+   "question": "IAI Scout originally comes from which country?",
+   "refs": [
+    "Israel"
+   ]
+  },
+  {
+   "id": "P495_10740",
+   "relation": "P495",
+   "question": "Elliott Brood originally comes from which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P37_14758",
+   "relation": "P37",
+   "question": "Which language is official in Bellinzona?",
+   "refs": [
+    "Italian"
+   ]
+  },
+  {
+   "id": "P27_13438",
+   "relation": "P27",
+   "question": "Moufdi Zakaria is a citizen of which country?",
+   "refs": [
+    "Algeria"
+   ]
+  },
+  {
+   "id": "P30_399",
+   "relation": "P30",
+   "question": "Argosy Glacier is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_4192",
+   "relation": "P17",
+   "question": "Lismore GAA is located in which country?",
+   "refs": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "P17_9390",
+   "relation": "P17",
+   "question": "Prieto Diaz is located in which country?",
+   "refs": [
+    "Philippines"
+   ]
+  },
+  {
+   "id": "P30_18011",
+   "relation": "P30",
+   "question": "Wright Lower Glacier is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_2482",
+   "relation": "P17",
+   "question": "Narman is located in which country?",
+   "refs": [
+    "Turkey"
+   ]
+  },
+  {
+   "id": "P17_3757",
+   "relation": "P17",
+   "question": "Kahrizak is located in which country?",
+   "refs": [
+    "Iran"
+   ]
+  },
+  {
+   "id": "P37_14204",
+   "relation": "P37",
+   "question": "Which language is official in Saint Lucia?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P30_21905",
+   "relation": "P30",
+   "question": "Penney Bay is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P27_9697",
+   "relation": "P27",
+   "question": "Audrey Fleurot is a citizen of which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P495_14973",
+   "relation": "P495",
+   "question": "Simon Boccanegra originally comes from which country?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P495_11572",
+   "relation": "P495",
+   "question": "Die Sterne originally comes from which country?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P27_7175",
+   "relation": "P27",
+   "question": "John Treacy is a citizen of which country?",
+   "refs": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "P27_15069",
+   "relation": "P27",
+   "question": "Beni Montresor is a citizen of which country?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P17_19411",
+   "relation": "P17",
+   "question": "Ikuno-ku is located in which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P37_9426",
+   "relation": "P37",
+   "question": "Which language is official in State of Brazil?",
+   "refs": [
+    "Portuguese"
+   ]
+  },
+  {
+   "id": "P27_3412",
+   "relation": "P27",
+   "question": "Rabah Bitat is a citizen of which country?",
+   "refs": [
+    "Algeria"
+   ]
+  },
+  {
+   "id": "P495_14260",
+   "relation": "P495",
+   "question": "Teddy Bear originally comes from which country?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P36_15885",
+   "relation": "P36",
+   "question": "Which city is the capital of Kabul Shahi?",
+   "refs": [
+    "Kabul"
+   ]
+  },
+  {
+   "id": "P27_17974",
+   "relation": "P27",
+   "question": "Mikhail Evstafiev is a citizen of which country?",
+   "refs": [
+    "Russia"
+   ]
+  },
+  {
+   "id": "P495_1878",
+   "relation": "P495",
+   "question": "Space Sheriff Shaider originally comes from which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P37_12602",
+   "relation": "P37",
+   "question": "Which language is official in Kalix Municipality?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P17_2737",
+   "relation": "P17",
+   "question": "Registro is located in which country?",
+   "refs": [
+    "Brazil"
+   ]
+  },
+  {
+   "id": "P36_5191",
+   "relation": "P36",
+   "question": "Which city is the capital of Republic of Florence?",
+   "refs": [
+    "Florence"
+   ]
+  },
+  {
+   "id": "P27_13896",
+   "relation": "P27",
+   "question": "Priyanka Vadra is a citizen of which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P495_17428",
+   "relation": "P495",
+   "question": "The Wars originally comes from which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P27_11958",
+   "relation": "P27",
+   "question": "Charles II of Spain is a citizen of which country?",
+   "refs": [
+    "Spain"
+   ]
+  },
+  {
+   "id": "P27_7043",
+   "relation": "P27",
+   "question": "Abigail Sin is a citizen of which country?",
+   "refs": [
+    "Singapore"
+   ]
+  },
+  {
+   "id": "P495_19418",
+   "relation": "P495",
+   "question": "Le duc d'Albe originally comes from which country?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P27_11151",
+   "relation": "P27",
+   "question": "John Banim is a citizen of which country?",
+   "refs": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "P17_16864",
+   "relation": "P17",
+   "question": "Whiteshell Laboratories is located in which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P495_16351",
+   "relation": "P495",
+   "question": "The Reader originally comes from which country?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P27_3139",
+   "relation": "P27",
+   "question": "Kazimierz Nycz is a citizen of which country?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P17_18117",
+   "relation": "P17",
+   "question": "Harrington Sound, Bermuda is located in which country?",
+   "refs": [
+    "Bermuda"
+   ]
+  },
+  {
+   "id": "P495_20079",
+   "relation": "P495",
+   "question": "De Grote Donorshow originally comes from which country?",
+   "refs": [
+    "Netherlands"
+   ]
+  },
+  {
+   "id": "P30_17402",
+   "relation": "P30",
+   "question": "Urdoviza Glacier is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_1231",
+   "relation": "P495",
+   "question": "Brain Powerd originally comes from which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P30_18720",
+   "relation": "P30",
+   "question": "Scylla Glacier is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P27_8254",
+   "relation": "P27",
+   "question": "Kristian Levring is a citizen of which country?",
+   "refs": [
+    "Denmark"
+   ]
+  },
+  {
+   "id": "P17_17531",
+   "relation": "P17",
+   "question": "Gobardanga is located in which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P30_1850",
+   "relation": "P30",
+   "question": "Mount Black is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P36_13137",
+   "relation": "P36",
+   "question": "Which city is the capital of Flemish Community?",
+   "refs": [
+    "Brussels"
+   ]
+  },
+  {
+   "id": "P27_968",
+   "relation": "P27",
+   "question": "Kalraj Mishra is a citizen of which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P27_711",
+   "relation": "P27",
+   "question": "Gorm the Old is a citizen of which country?",
+   "refs": [
+    "Denmark"
+   ]
+  },
+  {
+   "id": "P17_4536",
+   "relation": "P17",
+   "question": "Arve is located in which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P17_15186",
+   "relation": "P17",
+   "question": "Baron de Hirsch Cemetery, Halifax is located in which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P37_12430",
+   "relation": "P37",
+   "question": "Which language is official in Ligornetto?",
+   "refs": [
+    "Italian"
+   ]
+  },
+  {
+   "id": "P495_4642",
+   "relation": "P495",
+   "question": "Harem Scarem originally comes from which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P30_4544",
+   "relation": "P30",
+   "question": "William Scoresby Bay is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P27_4370",
+   "relation": "P27",
+   "question": "Bertie Johnston is a citizen of which country?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P27_8168",
+   "relation": "P27",
+   "question": "Kensuke Tanabe is a citizen of which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P17_18297",
+   "relation": "P17",
+   "question": "Tartu Town Hall is located in which country?",
+   "refs": [
+    "Estonia"
+   ]
+  },
+  {
+   "id": "P37_17479",
+   "relation": "P37",
+   "question": "Which language is official in Aruba?",
+   "refs": [
+    "Dutch"
+   ]
+  },
+  {
+   "id": "P27_3959",
+   "relation": "P27",
+   "question": "Massimo D'Alema is a citizen of which country?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P17_1677",
+   "relation": "P17",
+   "question": "Canjuers is located in which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P30_6077",
+   "relation": "P30",
+   "question": "Laurie Island is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_13228",
+   "relation": "P37",
+   "question": "Which language is official in Pori?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P27_8464",
+   "relation": "P27",
+   "question": "Jose de Venecia is a citizen of which country?",
+   "refs": [
+    "Philippines"
+   ]
+  },
+  {
+   "id": "P495_15894",
+   "relation": "P495",
+   "question": "Watch My Chops originally comes from which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P27_6009",
+   "relation": "P27",
+   "question": "Matic Osovnikar is a citizen of which country?",
+   "refs": [
+    "Slovenia"
+   ]
+  },
+  {
+   "id": "P27_19422",
+   "relation": "P27",
+   "question": "Takashi Nakamura is a citizen of which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P495_15834",
+   "relation": "P495",
+   "question": "The Boys originally comes from which country?",
+   "refs": [
+    "Finland"
+   ]
+  },
+  {
+   "id": "P30_12550",
+   "relation": "P30",
+   "question": "Renier Point is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_1533",
+   "relation": "P30",
+   "question": "Lake Vida is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_5891",
+   "relation": "P17",
+   "question": "Union of Students in Ireland is located in which country?",
+   "refs": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "P17_109",
+   "relation": "P17",
+   "question": "Shablykinsky District is located in which country?",
+   "refs": [
+    "Russia"
+   ]
+  },
+  {
+   "id": "P495_13106",
+   "relation": "P495",
+   "question": "Boys Over Flowers originally comes from which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P36_7463",
+   "relation": "P36",
+   "question": "Which city is the capital of Chile?",
+   "refs": [
+    "Santiago"
+   ]
+  },
+  {
+   "id": "P495_16408",
+   "relation": "P495",
+   "question": "Nenjil Or Aalayam originally comes from which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P30_2211",
+   "relation": "P30",
+   "question": "The Gullet is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_5384",
+   "relation": "P495",
+   "question": "The Party Boys originally comes from which country?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P30_16602",
+   "relation": "P30",
+   "question": "Kohler Range is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_3445",
+   "relation": "P30",
+   "question": "Hoseason Island is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_2527",
+   "relation": "P30",
+   "question": "Desko Mountains is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_12144",
+   "relation": "P30",
+   "question": "Edinburgh Hill is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_9218",
+   "relation": "P37",
+   "question": "Which language is official in Hankasalmi?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P27_19307",
+   "relation": "P27",
+   "question": "Ambrose Bury is a citizen of which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P36_4385",
+   "relation": "P36",
+   "question": "Which city is the capital of Afghan Transitional Administration?",
+   "refs": [
+    "Kabul"
+   ]
+  },
+  {
+   "id": "P27_12809",
+   "relation": "P27",
+   "question": "Zenon Plech is a citizen of which country?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P495_15577",
+   "relation": "P495",
+   "question": "Combat Hospital originally comes from which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P27_8444",
+   "relation": "P27",
+   "question": "Felice Bonetto is a citizen of which country?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P495_4963",
+   "relation": "P495",
+   "question": "Baaz originally comes from which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P37_7294",
+   "relation": "P37",
+   "question": "Which language is official in Grenada?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P17_6589",
+   "relation": "P17",
+   "question": "Taksim Military Barracks is located in which country?",
+   "refs": [
+    "Turkey"
+   ]
+  },
+  {
+   "id": "P495_15915",
+   "relation": "P495",
+   "question": "Radio Free Roscoe originally comes from which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P495_4009",
+   "relation": "P495",
+   "question": "Pachamanca originally comes from which country?",
+   "refs": [
+    "Peru"
+   ]
+  },
+  {
+   "id": "P495_13768",
+   "relation": "P495",
+   "question": "The H-Man originally comes from which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P27_12718",
+   "relation": "P27",
+   "question": "Thomas Macdonald-Paterson is a citizen of which country?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P17_18645",
+   "relation": "P17",
+   "question": "Le Fuilet is located in which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P495_681",
+   "relation": "P495",
+   "question": "Poeten og Lillemor og Lotte originally comes from which country?",
+   "refs": [
+    "Denmark"
+   ]
+  },
+  {
+   "id": "P17_19599",
+   "relation": "P17",
+   "question": "Bad Wildungen is located in which country?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P495_10551",
+   "relation": "P495",
+   "question": "Jodel originally comes from which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P17_20698",
+   "relation": "P17",
+   "question": "Kretinga is located in which country?",
+   "refs": [
+    "Lithuania"
+   ]
+  },
+  {
+   "id": "P17_19405",
+   "relation": "P17",
+   "question": "Menen is located in which country?",
+   "refs": [
+    "Belgium"
+   ]
+  },
+  {
+   "id": "P37_19499",
+   "relation": "P37",
+   "question": "Which language is official in Payerne?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P27_12121",
+   "relation": "P27",
+   "question": "Kathy Lette is a citizen of which country?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P27_19587",
+   "relation": "P27",
+   "question": "Jorge Rial is a citizen of which country?",
+   "refs": [
+    "Argentina"
+   ]
+  },
+  {
+   "id": "P17_142",
+   "relation": "P17",
+   "question": "Valdemarsvik is located in which country?",
+   "refs": [
+    "Sweden"
+   ]
+  },
+  {
+   "id": "P30_20637",
+   "relation": "P30",
+   "question": "Mitchell Peninsula is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P27_9654",
+   "relation": "P27",
+   "question": "Brenda Asnicar is a citizen of which country?",
+   "refs": [
+    "Argentina"
+   ]
+  },
+  {
+   "id": "P27_1249",
+   "relation": "P27",
+   "question": "Elizabeth I of England is a citizen of which country?",
+   "refs": [
+    "England"
+   ]
+  },
+  {
+   "id": "P495_9025",
+   "relation": "P495",
+   "question": "Gol & Gincu The Series originally comes from which country?",
+   "refs": [
+    "Malaysia"
+   ]
+  },
+  {
+   "id": "P27_10459",
+   "relation": "P27",
+   "question": "Edward Wollstonecraft is a citizen of which country?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P27_15029",
+   "relation": "P27",
+   "question": "Jan Kulczyk is a citizen of which country?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P17_6932",
+   "relation": "P17",
+   "question": "Beauvais is located in which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P495_579",
+   "relation": "P495",
+   "question": "Saaransh originally comes from which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P17_8345",
+   "relation": "P17",
+   "question": "Langarud County is located in which country?",
+   "refs": [
+    "Iran"
+   ]
+  },
+  {
+   "id": "P27_16430",
+   "relation": "P27",
+   "question": "Derrick Dalley is a citizen of which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P495_20225",
+   "relation": "P495",
+   "question": "Biwi No.1 originally comes from which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P17_17358",
+   "relation": "P17",
+   "question": "Panagarh is located in which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P495_15060",
+   "relation": "P495",
+   "question": "Screaming Men originally comes from which country?",
+   "refs": [
+    "Finland"
+   ]
+  },
+  {
+   "id": "P17_10452",
+   "relation": "P17",
+   "question": "Suwayq is located in which country?",
+   "refs": [
+    "Oman"
+   ]
+  },
+  {
+   "id": "P27_7353",
+   "relation": "P27",
+   "question": "Stephen Worobetz is a citizen of which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P17_14175",
+   "relation": "P17",
+   "question": "Urangan is located in which country?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P37_18679",
+   "relation": "P37",
+   "question": "Which language is official in Republic of Florence?",
+   "refs": [
+    "Latin"
+   ]
+  },
+  {
+   "id": "P36_20387",
+   "relation": "P36",
+   "question": "Which city is the capital of Lodi dynasty?",
+   "refs": [
+    "Delhi"
+   ]
+  },
+  {
+   "id": "P495_13497",
+   "relation": "P495",
+   "question": "Danish pastry originally comes from which country?",
+   "refs": [
+    "Denmark"
+   ]
+  },
+  {
+   "id": "P37_18783",
+   "relation": "P37",
+   "question": "Which language is official in Free City of Danzig?",
+   "refs": [
+    "Polish"
+   ]
+  },
+  {
+   "id": "P495_16416",
+   "relation": "P495",
+   "question": "Blindman originally comes from which country?",
+   "refs": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "P30_15717",
+   "relation": "P30",
+   "question": "Portugal is located on which continent?",
+   "refs": [
+    "Europe"
+   ]
+  },
+  {
+   "id": "P495_8210",
+   "relation": "P495",
+   "question": "Dansez pentru tine originally comes from which country?",
+   "refs": [
+    "Romania"
+   ]
+  },
+  {
+   "id": "P27_17880",
+   "relation": "P27",
+   "question": "Rodolfo Mederos is a citizen of which country?",
+   "refs": [
+    "Argentina"
+   ]
+  },
+  {
+   "id": "P30_7779",
+   "relation": "P30",
+   "question": "Two Step Cliffs is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P27_8253",
+   "relation": "P27",
+   "question": "Bernhard Eunom Philippi is a citizen of which country?",
+   "refs": [
+    "Chile"
+   ]
+  },
+  {
+   "id": "P37_7530",
+   "relation": "P37",
+   "question": "Which language is official in Somalia?",
+   "refs": [
+    "Somali"
+   ]
+  },
+  {
+   "id": "P17_8091",
+   "relation": "P17",
+   "question": "Galiano Island is located in which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P495_16101",
+   "relation": "P495",
+   "question": "The Round-Up originally comes from which country?",
+   "refs": [
+    "Hungary"
+   ]
+  },
+  {
+   "id": "P495_17477",
+   "relation": "P495",
+   "question": "Dannii Minogue originally comes from which country?",
+   "refs": [
+    "Australia"
+   ]
+  },
+  {
+   "id": "P30_2129",
+   "relation": "P30",
+   "question": "Moldova is located on which continent?",
+   "refs": [
+    "Europe"
+   ]
+  },
+  {
+   "id": "P27_4873",
+   "relation": "P27",
+   "question": "Alfred Kubel is a citizen of which country?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P37_3974",
+   "relation": "P37",
+   "question": "Which language is official in Solomon Islands?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P37_9627",
+   "relation": "P37",
+   "question": "Which language is official in Bulgarian Orthodox Church?",
+   "refs": [
+    "Bulgarian"
+   ]
+  },
+  {
+   "id": "P495_3916",
+   "relation": "P495",
+   "question": "Chibi Vampire originally comes from which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P27_3574",
+   "relation": "P27",
+   "question": "Touraj Daryaee is a citizen of which country?",
+   "refs": [
+    "Iran"
+   ]
+  },
+  {
+   "id": "P30_17012",
+   "relation": "P30",
+   "question": "British Empire is located on which continent?",
+   "refs": [
+    "Africa"
+   ]
+  },
+  {
+   "id": "P17_7000",
+   "relation": "P17",
+   "question": "Gmina Stara Kornica is located in which country?",
+   "refs": [
+    "Poland"
+   ]
+  },
+  {
+   "id": "P27_20347",
+   "relation": "P27",
+   "question": "Henrik Zetterberg is a citizen of which country?",
+   "refs": [
+    "Sweden"
+   ]
+  },
+  {
+   "id": "P30_6043",
+   "relation": "P30",
+   "question": "Hilton Inlet is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P495_2484",
+   "relation": "P495",
+   "question": "The War in Space originally comes from which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P495_17940",
+   "relation": "P495",
+   "question": "Tristan Psionic originally comes from which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P37_1185",
+   "relation": "P37",
+   "question": "Which language is official in Nova Scotia?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P495_21273",
+   "relation": "P495",
+   "question": "No Game No Life originally comes from which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P17_11993",
+   "relation": "P17",
+   "question": "Waldshut-Tiengen is located in which country?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P30_20886",
+   "relation": "P30",
+   "question": "Borchgrevink Glacier is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_17230",
+   "relation": "P30",
+   "question": "Balkan Snowfield is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_6098",
+   "relation": "P37",
+   "question": "Which language is official in L'Abbaye?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P17_8966",
+   "relation": "P17",
+   "question": "Niederweningen is located in which country?",
+   "refs": [
+    "Switzerland"
+   ]
+  },
+  {
+   "id": "P30_1853",
+   "relation": "P30",
+   "question": "Shahdol district is located on which continent?",
+   "refs": [
+    "Asia"
+   ]
+  },
+  {
+   "id": "P495_21194",
+   "relation": "P495",
+   "question": "Sisindri originally comes from which country?",
+   "refs": [
+    "India"
+   ]
+  },
+  {
+   "id": "P27_7806",
+   "relation": "P27",
+   "question": "Naimee Coleman is a citizen of which country?",
+   "refs": [
+    "Ireland"
+   ]
+  },
+  {
+   "id": "P17_7371",
+   "relation": "P17",
+   "question": "Bad Camberg is located in which country?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P17_931",
+   "relation": "P17",
+   "question": "Kyoto University is located in which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P37_19679",
+   "relation": "P37",
+   "question": "Which language is official in Stockholm Municipality?",
+   "refs": [
+    "Swedish"
+   ]
+  },
+  {
+   "id": "P27_7147",
+   "relation": "P27",
+   "question": "Gert Steegmans is a citizen of which country?",
+   "refs": [
+    "Belgium"
+   ]
+  },
+  {
+   "id": "P30_19068",
+   "relation": "P30",
+   "question": "Pernik Peninsula is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_3759",
+   "relation": "P17",
+   "question": "Bouygues Telecom is located in which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P17_7059",
+   "relation": "P17",
+   "question": "Circuit des Ardennes is located in which country?",
+   "refs": [
+    "Belgium"
+   ]
+  },
+  {
+   "id": "P37_1216",
+   "relation": "P37",
+   "question": "Which language is official in United Nations?",
+   "refs": [
+    "Spanish"
+   ]
+  },
+  {
+   "id": "P27_5398",
+   "relation": "P27",
+   "question": "Soamsawali is a citizen of which country?",
+   "refs": [
+    "Thailand"
+   ]
+  },
+  {
+   "id": "P17_10496",
+   "relation": "P17",
+   "question": "Life imprisonment in Canada is located in which country?",
+   "refs": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "P30_11471",
+   "relation": "P30",
+   "question": "Wales is located on which continent?",
+   "refs": [
+    "Europe"
+   ]
+  },
+  {
+   "id": "P17_2023",
+   "relation": "P17",
+   "question": "Agglomeration community is located in which country?",
+   "refs": [
+    "France"
+   ]
+  },
+  {
+   "id": "P30_19825",
+   "relation": "P30",
+   "question": "Cape Barne is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_2060",
+   "relation": "P37",
+   "question": "Which language is official in Khanty-Mansi Autonomous Okrug?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P30_7013",
+   "relation": "P30",
+   "question": "Arkell Cirque is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_5144",
+   "relation": "P37",
+   "question": "Which language is official in Hong Kong?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P30_6083",
+   "relation": "P30",
+   "question": "Peacock Sound is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P17_18922",
+   "relation": "P17",
+   "question": "Rottendorf is located in which country?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P17_10288",
+   "relation": "P17",
+   "question": "Dewa Province is located in which country?",
+   "refs": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "P30_17185",
+   "relation": "P30",
+   "question": "Rutford Ice Stream is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_10239",
+   "relation": "P37",
+   "question": "Which language is official in Azad Kashmir?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P17_2708",
+   "relation": "P17",
+   "question": "Reiherstieg Schiffswerfte & Maschinenfabrik is located in which country?",
+   "refs": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "P30_14494",
+   "relation": "P30",
+   "question": "Southern Cross Mountains is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_11357",
+   "relation": "P37",
+   "question": "Which language is official in Udmurt Autonomous Oblast?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P30_16806",
+   "relation": "P30",
+   "question": "Sjogren Glacier is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_16223",
+   "relation": "P37",
+   "question": "Which language is official in United States of America?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P37_10530",
+   "relation": "P37",
+   "question": "Which language is official in Basel-Stadt?",
+   "refs": [
+    "German"
+   ]
+  },
+  {
+   "id": "P30_13019",
+   "relation": "P30",
+   "question": "Transantarctic Mountains is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_20126",
+   "relation": "P37",
+   "question": "Which language is official in East Kalimantan?",
+   "refs": [
+    "Indonesian"
+   ]
+  },
+  {
+   "id": "P30_28",
+   "relation": "P30",
+   "question": "Pidgeon Island is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_15339",
+   "relation": "P30",
+   "question": "Kotis Point is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_3307",
+   "relation": "P30",
+   "question": "Austria-Hungary is located on which continent?",
+   "refs": [
+    "Europe"
+   ]
+  },
+  {
+   "id": "P37_11341",
+   "relation": "P37",
+   "question": "Which language is official in Canada?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P30_5091",
+   "relation": "P30",
+   "question": "Panzarini Hills is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P30_2297",
+   "relation": "P30",
+   "question": "Batterbee Mountains is located on which continent?",
+   "refs": [
+    "Antarctica"
+   ]
+  },
+  {
+   "id": "P37_3797",
+   "relation": "P37",
+   "question": "Which language is official in Governor-General of Australia?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P30_19572",
+   "relation": "P30",
+   "question": "Egypt is located on which continent?",
+   "refs": [
+    "Africa"
+   ]
+  },
+  {
+   "id": "P30_19467",
+   "relation": "P30",
+   "question": "Irish Free State is located on which continent?",
+   "refs": [
+    "Europe"
+   ]
+  },
+  {
+   "id": "P37_9141",
+   "relation": "P37",
+   "question": "Which language is official in Catalonia?",
+   "refs": [
+    "Catalan"
+   ]
+  },
+  {
+   "id": "P37_2342",
+   "relation": "P37",
+   "question": "Which language is official in Sierra Leone?",
+   "refs": [
+    "English"
+   ]
+  },
+  {
+   "id": "P37_14543",
+   "relation": "P37",
+   "question": "Which language is official in Sevastopol?",
+   "refs": [
+    "Ukrainian"
+   ]
+  },
+  {
+   "id": "P37_3063",
+   "relation": "P37",
+   "question": "Which language is official in Krasnodar Krai?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P37_14447",
+   "relation": "P37",
+   "question": "Which language is official in Tornio?",
+   "refs": [
+    "Finnish"
+   ]
+  },
+  {
+   "id": "P37_16655",
+   "relation": "P37",
+   "question": "Which language is official in Thailand?",
+   "refs": [
+    "Thai"
+   ]
+  },
+  {
+   "id": "P37_14992",
+   "relation": "P37",
+   "question": "Which language is official in Kumlinge?",
+   "refs": [
+    "Swedish"
+   ]
+  },
+  {
+   "id": "P37_3451",
+   "relation": "P37",
+   "question": "Which language is official in VASKhNIL?",
+   "refs": [
+    "Russian"
+   ]
+  },
+  {
+   "id": "P37_5527",
+   "relation": "P37",
+   "question": "Which language is official in Orbe?",
+   "refs": [
+    "French"
+   ]
+  },
+  {
+   "id": "P37_20205",
+   "relation": "P37",
+   "question": "Which language is official in Aargau?",
+   "refs": [
+    "German"
+   ]
+  },
+  {
+   "id": "P36_9998",
+   "relation": "P36",
+   "question": "Which city is the capital of Kingdom of the Netherlands?",
+   "refs": [
+    "Amsterdam"
+   ]
+  },
+  {
+   "id": "P36_19320",
+   "relation": "P36",
+   "question": "Which city is the capital of Lima?",
+   "refs": [
+    "Lima"
+   ]
+  },
+  {
+   "id": "P36_21139",
+   "relation": "P36",
+   "question": "Which city is the capital of Third Hellenic Republic?",
+   "refs": [
+    "Athens"
+   ]
+  },
+  {
+   "id": "P36_12886",
+   "relation": "P36",
+   "question": "Which city is the capital of Rif Dimashq Governorate?",
+   "refs": [
+    "Damascus"
+   ]
+  },
+  {
+   "id": "P36_13237",
+   "relation": "P36",
+   "question": "Which city is the capital of Demerara?",
+   "refs": [
+    "Georgetown"
+   ]
+  },
+  {
+   "id": "P36_3073",
+   "relation": "P36",
+   "question": "Which city is the capital of Scotland?",
+   "refs": [
+    "Edinburgh"
+   ]
+  },
+  {
+   "id": "P36_8475",
+   "relation": "P36",
+   "question": "Which city is the capital of Syria?",
+   "refs": [
+    "Damascus"
+   ]
+  },
+  {
+   "id": "P36_14572",
+   "relation": "P36",
+   "question": "Which city is the capital of Seine?",
+   "refs": [
+    "Paris"
+   ]
+  },
+  {
+   "id": "P36_17196",
+   "relation": "P36",
+   "question": "Which city is the capital of Metropolis of Lyon?",
+   "refs": [
+    "Lyon"
+   ]
+  },
+  {
+   "id": "P36_21797",
+   "relation": "P36",
+   "question": "Which city is the capital of Ireland?",
+   "refs": [
+    "Dublin"
+   ]
+  },
+  {
+   "id": "P36_20713",
+   "relation": "P36",
+   "question": "Which city is the capital of State of Brazil?",
+   "refs": [
+    "Salvador"
+   ]
+  },
+  {
+   "id": "P36_582",
+   "relation": "P36",
+   "question": "Which city is the capital of Mumbai City district?",
+   "refs": [
+    "Mumbai"
+   ]
+  },
+  {
+   "id": "P36_16571",
+   "relation": "P36",
+   "question": "Which city is the capital of United Kingdom of Great Britain and Ireland?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P36_11272",
+   "relation": "P36",
+   "question": "Which city is the capital of Santiago Metropolitan Region?",
+   "refs": [
+    "Santiago"
+   ]
+  },
+  {
+   "id": "P36_13507",
+   "relation": "P36",
+   "question": "Which city is the capital of Ayyubid dynasty?",
+   "refs": [
+    "Cairo"
+   ]
+  },
+  {
+   "id": "P36_14172",
+   "relation": "P36",
+   "question": "Which city is the capital of Rashidun Caliphates?",
+   "refs": [
+    "Medina"
+   ]
+  },
+  {
+   "id": "P36_8476",
+   "relation": "P36",
+   "question": "Which city is the capital of 4th of August Regime?",
+   "refs": [
+    "Athens"
+   ]
+  },
+  {
+   "id": "P36_18372",
+   "relation": "P36",
+   "question": "Which city is the capital of Kingdom of Wessex?",
+   "refs": [
+    "Winchester"
+   ]
+  },
+  {
+   "id": "P36_12791",
+   "relation": "P36",
+   "question": "Which city is the capital of Peru?",
+   "refs": [
+    "Lima"
+   ]
+  },
+  {
+   "id": "P36_14947",
+   "relation": "P36",
+   "question": "Which city is the capital of Dominion of Pakistan?",
+   "refs": [
+    "Karachi"
+   ]
+  },
+  {
+   "id": "P36_17160",
+   "relation": "P36",
+   "question": "Which city is the capital of Austrian Empire?",
+   "refs": [
+    "Vienna"
+   ]
+  },
+  {
+   "id": "P36_1790",
+   "relation": "P36",
+   "question": "Which city is the capital of Empire of Japan?",
+   "refs": [
+    "Tokyo"
+   ]
+  },
+  {
+   "id": "P36_1890",
+   "relation": "P36",
+   "question": "Which city is the capital of La Condamine?",
+   "refs": [
+    "Monaco"
+   ]
+  },
+  {
+   "id": "P36_3577",
+   "relation": "P36",
+   "question": "Which city is the capital of Anatolia Eyalet?",
+   "refs": [
+    "Ankara"
+   ]
+  },
+  {
+   "id": "P36_17861",
+   "relation": "P36",
+   "question": "Which city is the capital of Makkah Region?",
+   "refs": [
+    "Mecca"
+   ]
+  },
+  {
+   "id": "P36_11145",
+   "relation": "P36",
+   "question": "Which city is the capital of Kingdom of Jerusalem?",
+   "refs": [
+    "Jerusalem"
+   ]
+  },
+  {
+   "id": "P36_6689",
+   "relation": "P36",
+   "question": "Which city is the capital of Veneto?",
+   "refs": [
+    "Venice"
+   ]
+  },
+  {
+   "id": "P36_11966",
+   "relation": "P36",
+   "question": "Which city is the capital of Austria-Hungary?",
+   "refs": [
+    "Vienna"
+   ]
+  },
+  {
+   "id": "P36_10443",
+   "relation": "P36",
+   "question": "Which city is the capital of Portugal?",
+   "refs": [
+    "Lisbon"
+   ]
+  },
+  {
+   "id": "P36_2157",
+   "relation": "P36",
+   "question": "Which city is the capital of Kingdom of Bohemia?",
+   "refs": [
+    "Prague"
+   ]
+  },
+  {
+   "id": "P36_21736",
+   "relation": "P36",
+   "question": "Which city is the capital of British America?",
+   "refs": [
+    "London"
+   ]
+  },
+  {
+   "id": "P36_6419",
+   "relation": "P36",
+   "question": "Which city is the capital of Sovereign Military Order of Malta?",
+   "refs": [
+    "Rome"
+   ]
+  },
+  {
+   "id": "P36_11690",
+   "relation": "P36",
+   "question": "Which city is the capital of McMinn County?",
+   "refs": [
+    "Athens"
+   ]
+  },
+  {
+   "id": "P36_14635",
+   "relation": "P36",
+   "question": "Which city is the capital of Jerusalem District?",
+   "refs": [
+    "Jerusalem"
+   ]
+  }
+ ]
+}

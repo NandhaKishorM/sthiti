@@ -1,0 +1,497 @@
+{
+ "arm": "imprint",
+ "set": "long",
+ "args": {
+  "layers": "24,28",
+  "choices": "24;28;24,28",
+  "taus": "0.8,0.85",
+  "ls": "auto",
+  "maxa": 0,
+  "a0": 2.0,
+  "a1": 1.0,
+  "replay": 1.0,
+  "no_playback": false,
+  "no_replay": false,
+  "no_control": false,
+  "always_fire": false,
+  "skip_base_general": true
+ },
+ "env": {
+  "torch": "2.15.0+cu132",
+  "transformers": "5.26.0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "python": "3.12.3",
+  "model": "Qwen/Qwen3.5-4B",
+  "peft": "0.22.0",
+  "fla": "0.6.1"
+ },
+ "phases": {
+  "load": {
+   "seconds": 3.31,
+   "gpu_peak_gb": 10.01
+  },
+  "base_eval": {
+   "seconds": 57.02,
+   "gpu_peak_gb": 15.74
+  },
+  "calibrate_key_layer": {
+   "seconds": 1.51,
+   "gpu_peak_gb": 13.86
+  },
+  "learn": {
+   "seconds": 4.74,
+   "gpu_peak_gb": 15.53
+  },
+  "test_eval": {
+   "seconds": 33.23,
+   "gpu_peak_gb": 33.93
+  }
+ },
+ "candidates": [
+  {
+   "name": "L24_tau0.8",
+   "layers": [
+    24
+   ],
+   "tau_s": 0.8,
+   "phases": {
+    "check": {
+     "seconds": 13.64,
+     "gpu_peak_gb": 16.76
+    }
+   },
+   "check": {
+    "facts_check": {
+     "n": 400,
+     "match": 0.2975,
+     "detail_recall": 0.849
+    },
+    "same_rel_check": {
+     "n": 350,
+     "match": 0.5229,
+     "detail_recall": 0.5229,
+     "kept_match": 1.0,
+     "was_right_match": 183
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.5542,
+     "detail_recall": 0.5542,
+     "kept_match": 1.0,
+     "was_right_match": 133
+    }
+   },
+   "verdict_match": {
+    "all": {
+     "fixed": 119,
+     "broken": 0,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 0,
+     "broken": 0,
+     "passes": false,
+     "clearly_hurts": false
+    },
+    "kept": true
+   },
+   "fired_on_check": 400
+  },
+  {
+   "name": "L24_tau0.85",
+   "layers": [
+    24
+   ],
+   "tau_s": 0.85,
+   "phases": {
+    "check": {
+     "seconds": 12.59,
+     "gpu_peak_gb": 16.76
+    }
+   },
+   "check": {
+    "facts_check": {
+     "n": 400,
+     "match": 0.2975,
+     "detail_recall": 0.849
+    },
+    "same_rel_check": {
+     "n": 350,
+     "match": 0.5229,
+     "detail_recall": 0.5229,
+     "kept_match": 1.0,
+     "was_right_match": 183
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.5542,
+     "detail_recall": 0.5542,
+     "kept_match": 1.0,
+     "was_right_match": 133
+    }
+   },
+   "verdict_match": {
+    "all": {
+     "fixed": 119,
+     "broken": 0,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 0,
+     "broken": 0,
+     "passes": false,
+     "clearly_hurts": false
+    },
+    "kept": true
+   },
+   "fired_on_check": 400
+  },
+  {
+   "name": "L28_tau0.8",
+   "layers": [
+    28
+   ],
+   "tau_s": 0.8,
+   "phases": {
+    "check": {
+     "seconds": 12.75,
+     "gpu_peak_gb": 16.76
+    }
+   },
+   "check": {
+    "facts_check": {
+     "n": 400,
+     "match": 0.3,
+     "detail_recall": 0.8495
+    },
+    "same_rel_check": {
+     "n": 350,
+     "match": 0.5229,
+     "detail_recall": 0.5229,
+     "kept_match": 1.0,
+     "was_right_match": 183
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.5542,
+     "detail_recall": 0.5542,
+     "kept_match": 1.0,
+     "was_right_match": 133
+    }
+   },
+   "verdict_match": {
+    "all": {
+     "fixed": 120,
+     "broken": 0,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 0,
+     "broken": 0,
+     "passes": false,
+     "clearly_hurts": false
+    },
+    "kept": true
+   },
+   "fired_on_check": 400
+  },
+  {
+   "name": "L28_tau0.85",
+   "layers": [
+    28
+   ],
+   "tau_s": 0.85,
+   "phases": {
+    "check": {
+     "seconds": 12.57,
+     "gpu_peak_gb": 16.76
+    }
+   },
+   "check": {
+    "facts_check": {
+     "n": 400,
+     "match": 0.3,
+     "detail_recall": 0.8495
+    },
+    "same_rel_check": {
+     "n": 350,
+     "match": 0.5229,
+     "detail_recall": 0.5229,
+     "kept_match": 1.0,
+     "was_right_match": 183
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.5542,
+     "detail_recall": 0.5542,
+     "kept_match": 1.0,
+     "was_right_match": 133
+    }
+   },
+   "verdict_match": {
+    "all": {
+     "fixed": 120,
+     "broken": 0,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 0,
+     "broken": 0,
+     "passes": false,
+     "clearly_hurts": false
+    },
+    "kept": true
+   },
+   "fired_on_check": 400
+  },
+  {
+   "name": "L24+28_tau0.8",
+   "layers": [
+    24,
+    28
+   ],
+   "tau_s": 0.8,
+   "phases": {
+    "check": {
+     "seconds": 12.57,
+     "gpu_peak_gb": 16.76
+    }
+   },
+   "check": {
+    "facts_check": {
+     "n": 400,
+     "match": 0.2975,
+     "detail_recall": 0.8495
+    },
+    "same_rel_check": {
+     "n": 350,
+     "match": 0.5229,
+     "detail_recall": 0.5229,
+     "kept_match": 1.0,
+     "was_right_match": 183
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.5542,
+     "detail_recall": 0.5542,
+     "kept_match": 1.0,
+     "was_right_match": 133
+    }
+   },
+   "verdict_match": {
+    "all": {
+     "fixed": 119,
+     "broken": 0,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 0,
+     "broken": 0,
+     "passes": false,
+     "clearly_hurts": false
+    },
+    "kept": true
+   },
+   "fired_on_check": 400
+  },
+  {
+   "name": "L24+28_tau0.85",
+   "layers": [
+    24,
+    28
+   ],
+   "tau_s": 0.85,
+   "phases": {
+    "check": {
+     "seconds": 12.58,
+     "gpu_peak_gb": 16.76
+    }
+   },
+   "check": {
+    "facts_check": {
+     "n": 400,
+     "match": 0.2975,
+     "detail_recall": 0.8495
+    },
+    "same_rel_check": {
+     "n": 350,
+     "match": 0.5229,
+     "detail_recall": 0.5229,
+     "kept_match": 1.0,
+     "was_right_match": 183
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.5542,
+     "detail_recall": 0.5542,
+     "kept_match": 1.0,
+     "was_right_match": 133
+    }
+   },
+   "verdict_match": {
+    "all": {
+     "fixed": 119,
+     "broken": 0,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 0,
+     "broken": 0,
+     "passes": false,
+     "clearly_hurts": false
+    },
+    "kept": true
+   },
+   "fired_on_check": 400
+  }
+ ],
+ "base": {
+  "check": {
+   "facts_check": {
+    "n": 400,
+    "match": 0.0,
+    "detail_recall": 0.0105
+   },
+   "same_rel_check": {
+    "n": 350,
+    "match": 0.5229,
+    "detail_recall": 0.5229
+   },
+   "other_rel_check": {
+    "n": 240,
+    "match": 0.5542,
+    "detail_recall": 0.5542
+   }
+  },
+  "test": {
+   "facts_test": {
+    "n": 400,
+    "match": 0.0,
+    "detail_recall": 0.009
+   },
+   "same_rel_test": {
+    "n": 350,
+    "match": 0.5571,
+    "detail_recall": 0.5571
+   },
+   "other_rel_test": {
+    "n": 240,
+    "match": 0.6042,
+    "detail_recall": 0.6042
+   },
+   "facts_learned": {
+    "n": 400,
+    "match": 0.0,
+    "detail_recall": 0.008
+   }
+  },
+  "general": null
+ },
+ "key_layer_scan": {
+  "chosen": 6,
+  "by_layer": {
+   "2": {
+    "top1": 1.0,
+    "margin": 0.0189
+   },
+   "4": {
+    "top1": 1.0,
+    "margin": 0.0283
+   },
+   "6": {
+    "top1": 1.0,
+    "margin": 0.0301
+   },
+   "8": {
+    "top1": 0.99,
+    "margin": 0.023
+   },
+   "10": {
+    "top1": 0.9725,
+    "margin": 0.0142
+   },
+   "12": {
+    "top1": 0.915,
+    "margin": 0.0135
+   },
+   "14": {
+    "top1": 0.9275,
+    "margin": 0.012
+   },
+   "16": {
+    "top1": 0.8575,
+    "margin": 0.0099
+   },
+   "18": {
+    "top1": 0.9,
+    "margin": 0.0072
+   },
+   "20": {
+    "top1": 0.8675,
+    "margin": 0.0067
+   },
+   "22": {
+    "top1": 0.915,
+    "margin": 0.0068
+   },
+   "24": {
+    "top1": 0.8125,
+    "margin": 0.0054
+   }
+  }
+ },
+ "learn": {
+  "facts": 400,
+  "seconds": 4.68,
+  "subject_keys_s": 0.741,
+  "read_fact_s": 2.269,
+  "read_control_s": 1.67,
+  "forward_passes": 1200
+ },
+ "chosen": "L28_tau0.8",
+ "final": {
+  "test": {
+   "facts_test": {
+    "n": 400,
+    "match": 0.2925,
+    "detail_recall": 0.849
+   },
+   "same_rel_test": {
+    "n": 350,
+    "match": 0.5571,
+    "detail_recall": 0.5571,
+    "kept_match": 1.0,
+    "was_right_match": 195
+   },
+   "other_rel_test": {
+    "n": 240,
+    "match": 0.6042,
+    "detail_recall": 0.6042,
+    "kept_match": 1.0,
+    "was_right_match": 145
+   },
+   "facts_learned": {
+    "n": 400,
+    "match": 0.2925,
+    "detail_recall": 0.8485
+   }
+  },
+  "general": {
+   "wikitext_ppl": 16.0849,
+   "mmlu": 0.7075
+  },
+  "fired_on_test_prompts": 800
+ },
+ "size": {
+  "bytes": 817324664,
+  "mb": 817.3,
+  "facts": 400,
+  "base_weights_changed": 0
+ }
+}
