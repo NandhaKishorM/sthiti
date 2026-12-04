@@ -54,7 +54,7 @@ as a whole. Sthiti trains without touching a weight:
 | When it is checked | After training, as a whole | Each lesson, before it is kept, on unseen questions |
 | Where it acts | Everywhere | On the subject it was learned on |
 | How to undo it | Retrain, or restore the old weights | Remove the lesson |
-| New knowledge | Can add it | Lessons cannot; [Imprint](imprint/README.md) adds new facts from three forward passes each |
+| New knowledge | Can add it | Lessons cannot; [Imprint](imprint/README.md) stores new facts beside the model, three forward passes each |
 | Kinds of output | Any | Multiple choice for lessons; free text for Imprint |
 
 "Beyond" means the rows above, not more accuracy. The lessons have not been compared with fine-tuning on the same
@@ -62,11 +62,13 @@ data; Imprint has, against LoRA, below.
 
 ## New knowledge without training: Imprint
 
-December 2026. The lessons can only move what the model already encodes. [Imprint](imprint/README.md) adds what it
-does not. A fact is learned from three forward passes of the frozen model and no gradient: Imprint records what reading
-the fact changes inside the model at the moment it answers, and replays that only when the fact's name appears in a
-question. When no stored name appears, the model is exactly the original. On Qwen3.5-4B with 1,000 new facts, scored
-on wordings of the questions that nothing used for learning ever saw:
+December 2026. The lessons can only move what the model already encodes. [Imprint](imprint/README.md) stores what it
+does not: with three forward passes of the frozen model and no gradient, it records what reading a fact changes inside
+the model at the moment it answers, and replays that when a question names the same subject. When no stored name
+appears, the model is exactly the original. Imprint is a memory beside a frozen model, the family of GRACE, WISE and
+SERAC; what is new is where its stored values come from (the model's reading of the fact set against its reading of
+"I don't know") and the token-by-token replay of the answer. On Qwen3.5-4B with 1,000 new facts, scored on wordings
+of the questions that nothing used for learning ever saw:
 
 | | test wording | real facts kept | WikiText ppl | MMLU | learning time |
 |---|---|---|---|---|---|
@@ -78,9 +80,14 @@ At 5,000 facts Imprint answered 98.8% after 44 seconds and LoRA 96.3% after 650,
 the model knew; at 10,000, 98.3% after 87 seconds against 95.2% after 1,286, with LoRA's MMLU down from 70.8% to
 49.8%. Imprint was ahead on subjective views (76.0% of answers fully right against at most 70.5%) and behind
 on long company profiles (29.3% against 45.8%, though it got every founding year, city and chief executive right).
-Deleting 100 learned facts took 5 milliseconds and changed no other answer. On a 16 GB laptop with no GPU it learned
-100 long profiles in 10.3 minutes, less than one LoRA epoch takes there (12.9 minutes). Its cost is storage: 191 MB of stored
-states per 1,000 short facts, against a 65 MB adapter. The method, every table and the code are in
+Deleting 100 stored facts took 5 milliseconds and changed no other answer. On a 16 GB laptop with no GPU it stored
+100 long profiles in 10.3 minutes, less than one LoRA epoch takes there (12.9 minutes). Its cost is storage: 191 MB of
+stored states per 1,000 short facts, against a 65 MB adapter.
+
+Two cautions. "Real facts kept" is guaranteed here, because the new facts are about invented names that no real
+question contains; it measures what LoRA's training costs. And the comparisons that would show what Imprint is worth
+are not run yet: against GRACE and WISE, against fetching the fact by name into the prompt, and on other and two-step
+questions about a stored name. The method, every table, related work and the code are in
 [imprint/](imprint/README.md).
 
 ## How it works

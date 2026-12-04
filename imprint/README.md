@@ -1,32 +1,44 @@
-# Imprint: a model learns a fact by reading it once
+# Imprint: keeping what reading a fact does to a model's answer
 
 December 2026. Qwen3.5-4B, one RTX PRO 6000 (96 GB), and a 16 GB Apple M5 laptop for the CPU run.
 
 **In short.** A language model can already use a fact the moment the fact is in front of it: give Qwen3.5-4B the
 sentence "Lotte Tarraen was born in Vienna" and it answers "In which city was Lotte Tarraen born?" correctly every
-time, in any wording. What it cannot do is keep that fact. Fine-tuning is the usual way to make it keep it, and it
-costs epochs of gradient training and damages what the model already knew. Imprint keeps the fact from the reading
-itself: it records, with three forward passes and no gradient anywhere, what reading the fact changes inside the
-model at the moment it answers, and replays exactly that when the fact is asked about again. Nothing else in the
-model changes, and when a question is not about a stored fact the model is exactly the original.
+time, in any wording. Imprint keeps that effect after the sentence is gone. With three forward passes and no gradient,
+it records what reading the fact changes inside the model at the moment it answers, and replays that when a later
+question names the same subject. No weight changes, and a question that names no stored subject runs exactly as on
+the original model. Imprint is a memory beside a frozen model, the family of GRACE, WISE and SERAC (see
+[Related work](#related-work)). What is new is where its stored values come from, the model's own reading of the fact
+set against its reading of "I don't know", and the token-by-token replay of the answer. It stores the effect of
+reading on the kind of question it was taught; whether the model can use the fact beyond that question is not yet
+tested.
 
-**What I found.** On 1,000 new facts, Imprint learned in 8.7 seconds what LoRA fine-tuning learned in 131 seconds,
-and answered new wordings of the questions slightly better (98.6% against 97.7%). It changed nothing else: every real
-fact the model answered correctly before was still answered correctly, and its WikiText perplexity and MMLU score were
-identical to the released model's, while LoRA kept 49% and 64% of those real facts. The gap grew with the data: at
+**What I found.** On 1,000 new facts, Imprint stored in 8.7 seconds what LoRA fine-tuning learned in 131 seconds, and
+answered new wordings of the questions slightly better (98.6% against 97.7%). WikiText perplexity and MMLU stayed
+identical to the released model's, while LoRA kept only 49% and 64% of the real facts the model knew. For Imprint
+that part is guaranteed by construction: the new facts are about invented names, which no real question contains, so
+it measures what LoRA's training costs, not something Imprint earned. The gap grew with the data: at
 5,000 facts Imprint answered 98.8% after 44 seconds of learning and LoRA 96.3% after 650 seconds of training, with
 LoRA keeping 34% and 50% of the real facts and its MMLU falling from 70.8% to 60.3%. At 10,000 facts Imprint answered
 98.3% after 87 seconds and LoRA 95.2% after 1,286 seconds, with LoRA's MMLU at 49.8% and its perplexity doubled. On subjective
 views Imprint was ahead (76.0% of answers with every detail right, against at most 70.5% for LoRA); on long company
 profiles it was behind (29.3% against 45.8%, and 84.9% of the details against 88.5%), though it got every founding
-year, city and chief executive right, where LoRA got the year wrong more often than right. Deleting 100 learned facts took 5
-milliseconds and changed no other answer. On a 16 GB laptop with no GPU, Imprint learned 100 long profiles in 10.3
+year, city and chief executive right, where LoRA got the year wrong more often than right. Deleting 100 stored facts took 5
+milliseconds and changed no other answer. On a 16 GB laptop with no GPU, Imprint stored 100 long profiles in 10.3
 minutes, less than the 12.9 minutes LoRA needed for a single epoch on the same machine; the 10 epochs LoRA was given
 on the GPU would take about 2.2 hours there.
 
+**What is not shown yet.** These tests compare Imprint with fine-tuning, the comparison this work set out to make.
+They do not compare it with its own family (GRACE, WISE), or with the simplest rival: use the same name match to
+fetch the fact's text and put it in the prompt, which the in-context numbers below suggest would be right every time
+for about 24 extra tokens and 50 bytes of storage per fact, against Imprint's 191 KB. Nor do they test another
+question about a stored name (a stored person's profession, when only the birthplace is stored), two-step questions
+(the country of the stored birthplace) or reversed ones. Those runs are next, and this page will report them
+whichever way they go.
+
 ## How it works
 
-Learning one fact (a question, its answer, and the name it is about) is three forward passes of the frozen model:
+Storing one fact (a question, its answer, and the name it is about) takes three forward passes of the frozen model:
 
 1. **The plain question.** The state at every token of the name, at an early layer, is the fact's key: how the
    model represents this name, which is nearly the same in any wording of a question about it.
@@ -136,7 +148,7 @@ fp32 (on this CPU PyTorch multiplies bf16 at 1.9 GFLOPS and fp32 at about 1,770)
 
 | | time | peak memory |
 |---|---|---|
-| Imprint: learn all 100 profiles (300 forward passes) | **10.3 min** | 9.0 GB |
+| Imprint: store all 100 profiles (300 forward passes) | **10.3 min** | 9.0 GB |
 | LoRA: one training step (4 profiles, forward and backward) | 31 s | 11.1 GB |
 | LoRA: one epoch (25 steps) | 12.9 min | |
 | LoRA: 10 epochs, as on the GPU (250 steps) | about 2.2 hours | |
@@ -148,7 +160,7 @@ finished one pass over the data.
 
 ### Deleting facts
 
-Imprint learned 1,000 facts, then 100 of them were deleted (their keys and stored states removed).
+Imprint stored 1,000 facts, then 100 of them were deleted (their keys and stored states removed).
 
 | | |
 |---|---|
@@ -157,7 +169,7 @@ Imprint learned 1,000 facts, then 100 of them were deleted (their keys and store
 | deleted questions now answered exactly as the released model answers them | 99 of 100 |
 | the other 900 facts answered right, before / after | 98.4% / 98.4%, every answer identical |
 | real facts | every answer identical |
-| learning the 100 again | 1.5 s, all 100 answered right |
+| storing the 100 again | 1.5 s, all 100 answered right |
 
 The one exception is a near-identical name: with "the Thouskeiell Conservatory" deleted, its question matched the
 stored "the Thouskeiani Foundation" and got that fact's year (2014, where the released model says 1880). The
@@ -177,8 +189,10 @@ The same model with the facts given as text, 300 facts, test wording:
 | Imprint | 98.6% | 47 | | 100% / 100% |
 
 Reading is the ceiling: with the right fact in front of it the model is always right. Imprint reaches 98.6% with no
-fact in the prompt and nothing to retrieve. Putting every fact in the prompt is as accurate, but it costs 236
-times the tokens on every question, is 95 times slower, and still breaks 29% of the real facts.
+fact text in the prompt; its name match retrieves stored states instead. Putting every fact in the prompt is as
+accurate, but it costs 236 times the tokens on every question, is 95 times slower, and still breaks 29% of the real
+facts. The fairer rival is the right fact alone, fetched by the same name match Imprint uses and placed in an earlier
+turn: about 24 extra tokens per question and about 50 bytes per fact. That comparison has not been run yet.
 
 ### What each part does
 
@@ -222,18 +236,58 @@ The record matters more than the result, so here are the steps, each measured on
 - Two ideas that did not help: replaying at the last layers (30 or 31) instead of 28, and taking an unexpected word
   as inserted before taking it as swapped (2 points better on long answers, but it doubles words).
 
+## Related work
+
+Imprint is not the first memory beside a frozen model, and its strongest properties come from that design, not from
+anything new in it.
+
+- **Key-value memories beside a frozen model.** GRACE (Hartvigsen et al., NeurIPS 2023) keeps a codebook at one layer:
+  keys are cached activations, a value replaces the layer's output when an input falls inside a key's radius, and
+  otherwise the frozen model runs untouched. Imprint has the same shape, so leaving unrelated questions alone and
+  deleting a fact in milliseconds are properties of this family. GRACE learns its values by gradient descent; Imprint
+  takes them from the model's reading of the fact. WISE (Wang et al., NeurIPS 2024) routes between the model's own
+  memory and a side memory; SERAC (Mitchell et al., ICML 2022) retrieves stored edits and answers with a separate
+  counterfactual model.
+- **The fact in the prompt.** IKE (Zheng et al., EMNLP 2023) edits knowledge with in-context demonstrations; reading
+  the fact in context is the ceiling Imprint is measured against here.
+- **Activations from context, without gradients.** Steering vectors from contrasted activations (ActAdd, Turner et
+  al. 2023; CAA, Rimsky et al., ACL 2024), and SAKE (Scialanga et al., ACL 2025), which steers activations to edit
+  knowledge. DIEKÆ (Galatolo et al. 2024) injects differences into each layer from encoders trained without
+  back-propagating through the model. InComeS (Li et al. 2025) compresses each edit into the key-value cache of a gist
+  token that the model selects from. COLD-Steer (Sharma and Trivedi, ICLR 2026) steers activations by estimating,
+  without training, what a gradient step on in-context examples would change.
+- **Weight editing.** MEMIT (Meng et al., ICLR 2023) and AlphaEdit (Fang et al., ICLR 2025), run above as a reference.
+
+What I have not seen elsewhere: the stored values as the model's reading of a fact minus its reading of "I don't
+know" (79.3% without the contrast, 98.6% with it); replaying the late-layer state token by token along the answer,
+with a pointer that re-aligns when the answer drifts (years from 0% to 94%); and the diagnostic that knowledge from
+reading sits at the answer position, not in the representation of the name (0 to 11% against 71 to 73%). The search
+behind this list was targeted, not exhaustive. Benchmarks that test whether an edit is used beyond its own question,
+MQuAKE (Zhong et al., EMNLP 2023) for two-step questions and RippleEdits (Cohen et al., TACL 2024) for knock-on
+facts, have not been run.
+
 ## Limitations
 
-- Storage. The stored states take 191 MB for 1,000 short facts (fp16) and about 1 MB per long profile or view, and
-  they grow with every fact: 1.8 GB at 10,000 facts. A LoRA adapter is 65 MB however much it learned. Compressing the
-  states is the next step.
+- **"Real facts kept" is guaranteed here.** The new facts are about invented names, and no real question contains
+  them, so nothing fires. The locality tests that mean something are not run yet: another question about a stored
+  name, and edits to real subjects.
+- **Another question about a stored name** is untested. The stored value is added whenever the name appears, so
+  asking a stored person's profession, when only the birthplace is stored, may get the birthplace.
+- **Use beyond the taught question** (two-step, reversed and knock-on questions) is untested. Imprint replays the
+  answer to the question it was taught, which suggests it will not pass them, where the fact in the prompt does.
+- **Near-identical names** can fire the wrong fact: one case in the deletion test.
+- **Missing baselines:** GRACE, WISE, SERAC, and the fact fetched by name into the prompt.
+- **Storage.** The stored states take 191 MB for 1,000 short facts (fp16) and about 1 MB per long profile or view, and
+  they grow with every fact: 1.8 GB at 10,000 facts. A LoRA adapter is 65 MB however much it learned, and the fact's
+  text is about 50 bytes. Compressing the states is the next step.
 - Long text comes back the way the model says it after reading, not word for word: with a profile in context, the
   model itself never repeated it verbatim (0 of 60) and dropped 13 to 35% of each kind of detail.
 - Recall is keyed on a name. A question that never names its subject (a pronoun, an alias) does not fire.
 - One fact per name in this data; several facts about the same name share one key and are not yet separated.
 - The facts are invented and the questions templated. Real documents are the next test.
-- One model (Qwen3.5-4B) and one LoRA seed. Answers are scored by string match, so a right answer in other words
-  counts as wrong for both methods.
+- One model (Qwen3.5-4B). LoRA was run with one recipe and one seed, and no general data mixed into its training,
+  which would likely reduce its damage. Answers are scored by string match, so a right answer in other words counts
+  as wrong for both methods.
 
 ## Reproduce
 
