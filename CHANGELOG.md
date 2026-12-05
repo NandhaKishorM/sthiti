@@ -8,8 +8,9 @@ Measured on Qwen3.5-0.8B on 5 December 2026; every number below is in
 - **40 fitting steps per fact instead of 20.** On the parity run (1,000 PopQA facts the model had wrong, one at a
   time), earlier facts asked in a new wording at the end went from 53.0% to 66.0%, and the taught wording from 82.9%
   to 95.3%; facts it already knew stayed at 98.0% and 99.1% (98.4% and 99.1% before), MMLU 47.8% (47.3%; 48.3% before
-  any learning). Each fact takes about twice as long: about 2.9 s against 1.45 s on an RTX PRO 6000 shared with
-  another run.
+  any learning). On the first 1,000 facts of the WikiBigEdit stream, the taught wording went from 59.5% to 91.9%,
+  WikiBigEdit's rephrasings from 48.6% to 78.5% and its persona wordings from 25.4% to 47.5%, with 94.8% of nearby
+  known facts kept (95.1%). Each fact takes about twice as long: 2.8 s against 1.45 s on an RTX PRO 6000.
 - **Common words are refused as subjects.** A subject that is a question word or other function word, or that
   appears in more than 5% of the ordinary text read at calibration, raises `ValueError`; the command line skips the
   line, and a text item skips that one study question. WikiBigEdit has rows whose subject is "What", "In" or "Who".

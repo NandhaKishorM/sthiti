@@ -157,8 +157,9 @@ tokenizer.save_pretrained("qwen-with-facts")</code></pre>
   "What": the nearby facts it knew fell from 93.7% to 71.1% within a thousand facts, and "In" did the same later.
   Forgetting the six such subjects from the 13,000-fact model brought them back to 90.6%. 2.1.1 refuses a subject that
   is a question word or other function word, or that appears in more than 5% of ordinary text; of the stream's 16,000
-  subjects it refuses exactly those six.
-  The 2.1.0 record after 5,000 facts and the reason it is not clean are in
+  subjects it refuses exactly those six. On the first 1,000 facts of the same stream, 2.1.1 answered 91.9% in the
+  taught wording, 78.5% reworded and 47.5% in WikiBigEdit's persona wordings, against 59.5%, 48.6% and 25.4% with
+  2.1.0, and kept 94.8% of the nearby facts it knew. The 2.1.0 record after 5,000 facts and the reason it is not clean are in
   <a href="https://github.com/NandhaKishorM/sthiti/tree/main/studies/continual">studies/continual</a>.</p>
 
   <h2>Where LoRA is better</h2>

@@ -139,8 +139,9 @@ learned earlier is in place when it studies the next sentence.
 The package, one `sthiti.learn` call per fact on a plain transformers model, reproduces the study's one-at-a-time
 run: in 2.1.0, 53.0% of the earlier facts in a new wording against the study's 52.4%, and 98.4% and 99.1% of known
 facts kept against 98.1% and 99.1%. 2.1.1 fits each fact for 40 steps instead of 20 and gets 66.0%, with 98.0% and
-99.1% kept ([studies/continual](studies/continual/README.md), with WikiBigEdit, the same-subject test and the Colab
-notebook's run). The numbers below are the study's, from
+99.1% kept; on the first 1,000 facts of a stream of real 2024 Wikidata changes it answers 78.5% of reworded questions,
+against 48.6% for 2.1.0 ([studies/continual](studies/continual/README.md), with WikiBigEdit, the same-subject test
+and the Colab notebook's run). The numbers below are the study's, from
 [studies/fact-neurons](studies/fact-neurons/README.md), with their result files. New facts are
 PopQA questions the model as released answers wrongly. Known facts are questions it answers correctly, in two pools:
 PopQA facts on the same relations as the new facts, and CounterFact facts on other relations, each asked in a wording

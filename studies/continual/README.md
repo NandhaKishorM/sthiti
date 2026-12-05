@@ -87,10 +87,13 @@ nearby questions, learned with each setting (records in `results/stream_s40off`,
 | setting | taught | rephrased | persona | nearby facts kept | unchanged | MMLU | s per fact |
 |---|---|---|---|---|---|---|---|
 | 2.1.0: 20 steps (the long stream at 1,000) | 59.5% | 48.6% | 25.4% | 95.1% | 90.2% | | 1.49 |
+| **2.1.1: 40 steps** | **91.9%** | **78.5%** | **47.5%** | 94.8% | 89.2% | 46.8% | 2.84 |
 | 40 steps, `preserve=True` | 90.2% | 57.0% | 19.3% | 95.8% | 90.6% | 47.0% | 4.47 |
 | 40 steps, knowing-the-fact variant | 82.4% | 57.4% | 24.0% | 94.8% | 90.6% | 46.8% | 4.40 |
 
-The two preservation runs shared the GPU with six other runs; MMLU was 48.3% before learning.
+Forty steps take the reworded questions from 48.6% to 78.5% and WikiBigEdit's persona wordings from 25.4% to 47.5%,
+with the nearby facts it knew where they were. MMLU was 48.3% before learning; it is 400 fixed questions, so one point
+is four questions. The two preservation runs shared the GPU with six other runs.
 
 ## Plain transformers, no answer key, another model
 
