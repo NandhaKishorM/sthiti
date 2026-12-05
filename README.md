@@ -10,6 +10,7 @@ An open project on safe superintelligence from Embedding Space.</p>
 
 <p align="center">
   <a href="https://pypi.org/project/sthiti/"><img src="https://img.shields.io/pypi/v/sthiti.svg" alt="PyPI" /></a>
+  <a href="https://colab.research.google.com/github/NandhaKishorM/sthiti/blob/main/notebooks/sthiti_t4_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" /></a>
   <a href="https://github.com/NandhaKishorM/sthiti/actions/workflows/ci.yml"><img src="https://github.com/NandhaKishorM/sthiti/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/NandhaKishorM/sthiti/actions/workflows/security.yml"><img src="https://github.com/NandhaKishorM/sthiti/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache 2.0" /></a>
@@ -95,7 +96,11 @@ learned earlier is in place when it studies the next sentence.
 
 ## Results
 
-All numbers are from [studies/fact-neurons](studies/fact-neurons/README.md), with their result files. New facts are
+The package as released, one `sthiti.learn` call per fact on a plain transformers model, reproduces the study's
+one-at-a-time run: 53.0% of the earlier facts in a new wording against the study's 52.4%, and 98.4% and 99.1% of known
+facts kept against 98.1% and 99.1% ([studies/continual](studies/continual/README.md), with a long WikiBigEdit stream
+and the Colab notebook's run). The numbers below are the study's, from
+[studies/fact-neurons](studies/fact-neurons/README.md), with their result files. New facts are
 PopQA questions the model as released answers wrongly. Known facts are questions it answers correctly, in two pools:
 PopQA facts on the same relations as the new facts, and CounterFact facts on other relations, each asked in a wording
 used for nothing else. Answers are scored by whole-word string match. As released, Qwen3.5-0.8B has WikiText perplexity 28.89 and MMLU 47.8%;
@@ -196,6 +201,10 @@ for item in stream:                              # {"question": "...", "answer":
 model.save_pretrained("qwen-with-facts")         # a plain checkpoint
 tokenizer.save_pretrained("qwen-with-facts")
 ```
+
+To try it on a free T4, open [the Colab notebook](notebooks/sthiti_t4_colab.ipynb): it teaches Qwen3.5-0.8B made-up
+facts one JSON item at a time, asks them in other words, checks what it knew before, learns from a sentence with no
+answer given, saves and reloads with plain transformers, and runs a 200-fact WikiBigEdit stream.
 
 Everything else is transformers. `model.generate` answers with the new facts; `AutoModelForCausalLM.from_pretrained
 ("qwen-with-facts")` loads them, because they are in the weights; and a loaded model keeps learning with the same

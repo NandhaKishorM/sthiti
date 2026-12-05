@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0 (unreleased)
+## 2.1.0 (5 December 2026)
 
 The first release on PyPI. Learning is one function on a plain transformers model.
 

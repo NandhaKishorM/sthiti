@@ -242,3 +242,33 @@ def test_command_line_help():
     with pytest.raises(SystemExit) as e:
         main(["--help"])
     assert e.value.code == 0
+
+
+def test_finding_the_subject_when_an_item_has_none(tok, opts, monkeypatch):
+    from sthiti.core import _subject_of, candidate_names
+
+    assert candidate_names("Who wrote the novel Salt Roads?") == ["Salt Roads"]
+    assert candidate_names("What instrument does Piet van Daalen play?") == ["Piet van Daalen"]
+    assert candidate_names("In what year was the Kestrel Bay Bridge opened?") == ["Kestrel Bay Bridge"]
+    assert candidate_names("What is Thomas Szasz's family name?") == ["Thomas Szasz"]
+    assert candidate_names("Lotte Tarraen was born in which city?") == ["Lotte Tarraen"]
+    assert candidate_names("where is it?") == []
+    import sthiti.core as core
+
+    for reply, want in [("*Salt Roads*", "Salt Roads"), ("Salt Roads.", "Salt Roads"), ("the novel", "Salt Roads"),
+                        ("Name: \"Salt Roads\"", "Salt Roads"), ("Mirela Okafor", "Salt Roads")]:
+        monkeypatch.setattr(core.M, "generate", lambda *a, r=reply, **k: [r])
+        assert _subject_of(None, tok, "Who wrote the novel Salt Roads?") == want
+    monkeypatch.setattr(core.M, "generate", lambda *a, **k: ["nothing"])
+    with pytest.raises(ValueError):
+        _subject_of(None, tok, "where is it?")
+
+
+def test_forgetting_one_subject_leaves_the_others_as_they_were(tok, opts):
+    model = tiny(tok)
+    sthiti.learn(model, tok, ITEM, **opts)
+    sthiti.learn(model, tok, {"question": "Who wrote Salt Roads?", "answer": "Mirela Okafor", "subject": "Salt Roads"})
+    text = chat(tok, "Who wrote Salt Roads?", None)
+    before = logits(model, tok, text)
+    sthiti.forget(model, tok, S)
+    assert same(logits(model, tok, text), before, tol=1e-3)

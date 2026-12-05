@@ -51,11 +51,11 @@ def make_tokenizer():
 
 
 def negatives(tok):
-    from sthiti.model import SYSTEM, chat
+    from sthiti.model import chat
 
     qs = ["Where was Ines Morrow born?", "Who wrote Kestrel Bay?", "What is the capital of Ostrava?",
           "Which team did Tomas Reyes play for?", "Where was Piet van Daalen born?", "Who wrote Quill Marsh?"]
-    return FILLER * 3 + [chat(tok, q, SYSTEM) for q in qs]
+    return FILLER * 3 + [chat(tok, q, None) for q in qs]      # the chat format facts are learned in
 
 
 ARCHS = {

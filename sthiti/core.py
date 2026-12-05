@@ -24,6 +24,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import threading
 import time
 import weakref
@@ -407,7 +408,7 @@ class _State:
         mem.recompute_ceilings()
         _, (g, u, d) = dense_triple(self.ffn)
         a = self._cols([e["slot"] for e in entries]).to(d.weight.device)
-        mem.V[:n] = (d.weight[:, a].T.float() * D).to(mem.device)
+        mem.V[:n] = (d.weight[:, a].detach().T.float() * D).to(mem.device)
         self.write(range(n))
         log.info("%d subjects ready to keep learning in %.1f s", n, time.perf_counter() - t0)
 
@@ -425,14 +426,66 @@ def _check(ffns, tc) -> None:
                                       "%s" % (k, type(f).__name__))
 
 
+_QUESTION_WORDS = {"who", "what", "where", "when", "which", "why", "how", "whose", "whom", "in", "on", "at", "for",
+                   "from", "to", "by", "with", "of", "is", "was", "are", "were", "did", "does", "do", "has", "have",
+                   "had", "name", "tell", "give", "list", "the", "a", "an"}
+_JOINERS = {"van", "von", "de", "der", "den", "da", "di", "du", "del", "della", "la", "le", "of", "the", "and", "y",
+            "bin", "ibn", "al", "el"}
+
+
+def candidate_names(question: str) -> List[str]:
+    """Spans of the question that look like names: capitalised words, with joining words (van, de, of...) inside."""
+    words = re.findall(r"[^\s?!,;:()\"\u201c\u201d]+", question)
+    spans, cur = [], []
+    for k, w in enumerate(words):
+        bare = w.strip(".'\u2019")
+        first = bare[:1]
+        if first.isupper() and not (k == 0 and bare.lower() in _QUESTION_WORDS):
+            cur.append(w)
+        elif cur and (bare.lower() in _JOINERS or first.isdigit()):
+            cur.append(w)
+        elif cur:
+            spans.append(cur)
+            cur = []
+    if cur:
+        spans.append(cur)
+    out = []
+    for sp in spans:
+        while sp and sp[-1].strip(".'\u2019").lower() in _JOINERS:
+            sp = sp[:-1]
+        while sp and sp[0].strip(".'\u2019").lower() in _JOINERS:
+            sp = sp[1:]
+        name = re.sub(r"['\u2019]s$", "", " ".join(sp)).strip(".")
+        if name and name.lower() in question.lower():
+            out.append(name)
+    return out
+
+
+def _clean_name(text: str) -> str:
+    text = text.strip().split("\n")[0]
+    text = re.sub(r"^(?:name|subject|answer)\s*:\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"[*_`\"\u201c\u201d\u2018]", "", text)
+    return text.strip().strip("'\u2019.?!:;, ")
+
+
 def _subject_of(model, tok, question: str) -> str:
+    """The name the question is about: the model is asked; its reply is matched to a name in the question."""
     p = M.chat(tok, "Which name or title is this question about? Reply with only that name, exactly as written in "
                "the question.\n\nQuestion: %s" % question, system=None)
-    out = M.generate(model, tok, [p], 24)[0].strip().split("\n")[0].strip().strip("\"'.?")
-    i = question.lower().find(out.lower()) if out else -1
-    if i < 0:
-        raise ValueError("could not tell what %r is about; add \"subject\" to the item" % question)
-    return question[i:i + len(out)]
+    out = _clean_name(M.generate(model, tok, [p], 24)[0])
+    low = question.lower()
+    cands = candidate_names(question)
+    if out and out.lower() in low:
+        inside = [c for c in cands if c.lower() in out.lower()]
+        if inside:                                   # "the novel Salt Roads" -> "Salt Roads", one name per subject
+            return max(inside, key=len)
+        if not cands or any(ch.isupper() or ch.isdigit() for ch in out):
+            i = low.find(out.lower())
+            return question[i:i + len(out)]
+    hit = [c for c in cands if out and (c.lower() in out.lower() or out.lower() in c.lower())]
+    if hit or cands:
+        return max(hit or cands, key=len)
+    raise ValueError("could not tell what %r is about; add \"subject\" to the item" % question)
 
 
 def _digest(texts) -> str:

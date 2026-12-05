@@ -109,6 +109,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "results", "checks"))
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--n_switch", type=int, default=300)
+    ap.add_argument("--after_parity", action="store_true", help="reuse the recorded parity run and its checkpoint")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     rpath = os.path.join(args.out, "results.json")
@@ -129,60 +130,75 @@ def main():
         pools = json.load(f)
     stream = facts[: args.n]
 
-    # 1. parity, one sthiti.learn per fact
-    model, tok = load("Qwen/Qwen3.5-0.8B")
-    known_q = [chat(tok, it["question"], SYSTEM) for k in ("same_rel_check", "other_rel_check") for it in pools[k]]
-    negatives = default_texts(tok, SYSTEM, n_wiki=200, n_questions=0) + known_q
-    opts = {"layer": 5, "system": SYSTEM, "steps": 20, "cache_dir": cache, "negatives": negatives}
-    base = right(model, tok, pools, SYSTEM)
-    rec["parity_base"] = {
-        "general": general(model, tok),
-        "test_before": acc(model, tok, [f["test_question"] for f in stream], [f["refs"] for f in stream], SYSTEM),
-    }
-    log("parity base", json.dumps(rec["parity_base"]))
-    t0, secs, off = time.perf_counter(), [], 0
-    for k, f in enumerate(stream):
-        r = sthiti.learn(model, tok, item(f), **opts)[0]
-        secs.append(r.seconds)
-        off += int(not r.written)
-        if (k + 1) % 100 == 0:
-            log("parity %d facts, %.2f s per fact (last 100), %d not written" % (k + 1, sum(secs[-100:]) / 100, off))
-    learn_s = time.perf_counter() - t0
-    earlier = stream[: len(stream) - 100]
-    st = sthiti.stats(model)
-    rec["parity"] = {
-        "earlier_test": acc(model, tok, [f["test_question"] for f in earlier], [f["refs"] for f in earlier], SYSTEM),
-        "all_test": acc(model, tok, [f["test_question"] for f in stream], [f["refs"] for f in stream], SYSTEM),
-        "taught": acc(model, tok, [f["question"] for f in stream], [f["refs"] for f in stream], SYSTEM),
-        "known_kept": kept(model, tok, pools, base, SYSTEM),
-        "switched_off": st.get("switched_off"),
-        "general": general(model, tok),
-        "seconds_per_fact": round(learn_s / len(stream), 3),
-        "stats": st,
-    }
-    with open(os.path.join(STUDY, "results", "fair_se_single_q08", "results.json")) as f:
-        last = json.load(f)["batches"][-1]
-    rec["parity_study"] = {k: last.get(k) for k in ("all_earlier_test", "known_kept", "disabled", "general")}
-    log("parity", json.dumps(rec["parity"]), "study", json.dumps(rec["parity_study"]))
-    save(rec, rpath)
+    saved = os.path.join(args.out, "qwen3.5-0.8b-with-facts")
+    if args.after_parity:
+        with open(rpath) as f:
+            rec.update({k: v for k, v in json.load(f).items() if k.startswith("parity")})
+        tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
+        known_q = [chat(tok, it["question"], SYSTEM) for k in ("same_rel_check", "other_rel_check") for it in pools[k]]
+        negatives = default_texts(tok, SYSTEM, n_wiki=200, n_questions=0) + known_q
+        opts = {"layer": 5, "system": SYSTEM, "steps": 20, "cache_dir": cache, "negatives": negatives}
+    else:
+        # 1. parity, one sthiti.learn per fact
+        model, tok = load("Qwen/Qwen3.5-0.8B")
+        known_q = [chat(tok, it["question"], SYSTEM) for k in ("same_rel_check", "other_rel_check") for it in pools[k]]
+        negatives = default_texts(tok, SYSTEM, n_wiki=200, n_questions=0) + known_q
+        opts = {"layer": 5, "system": SYSTEM, "steps": 20, "cache_dir": cache, "negatives": negatives}
+        base = right(model, tok, pools, SYSTEM)
+        rec["parity_base"] = {
+            "general": general(model, tok),
+            "test_before": acc(model, tok, [f["test_question"] for f in stream], [f["refs"] for f in stream], SYSTEM),
+        }
+        log("parity base", json.dumps(rec["parity_base"]))
+        t0, secs, off = time.perf_counter(), [], 0
+        for k, f in enumerate(stream):
+            r = sthiti.learn(model, tok, item(f), **opts)[0]
+            secs.append(r.seconds)
+            off += int(not r.written)
+            if (k + 1) % 100 == 0:
+                log(
+                    "parity %d facts, %.2f s per fact (last 100), %d not written" % (k + 1, sum(secs[-100:]) / 100, off)
+                )
+        learn_s = time.perf_counter() - t0
+        earlier = stream[: len(stream) - 100]
+        st = sthiti.stats(model)
+        rec["parity"] = {
+            "earlier_test": acc(
+                model, tok, [f["test_question"] for f in earlier], [f["refs"] for f in earlier], SYSTEM
+            ),
+            "all_test": acc(model, tok, [f["test_question"] for f in stream], [f["refs"] for f in stream], SYSTEM),
+            "taught": acc(model, tok, [f["question"] for f in stream], [f["refs"] for f in stream], SYSTEM),
+            "known_kept": kept(model, tok, pools, base, SYSTEM),
+            "switched_off": st.get("switched_off"),
+            "general": general(model, tok),
+            "seconds_per_fact": round(learn_s / len(stream), 3),
+            "stats": st,
+        }
+        with open(os.path.join(STUDY, "results", "fair_se_single_q08", "results.json")) as f:
+            last = json.load(f)["batches"][-1]
+        rec["parity_study"] = {k: last.get(k) for k in ("all_earlier_test", "known_kept", "disabled", "general")}
+        log("parity", json.dumps(rec["parity"]), "study", json.dumps(rec["parity_study"]))
+        save(rec, rpath)
 
     # 2. save_pretrained, from_pretrained, keep learning
     probe = [f["test_question"] for f in stream[:300]] + [it["question"] for it in pools["same_rel_test"][:200]]
-    want = ask(model, tok, probe, SYSTEM)
-    saved = os.path.join(args.out, "qwen3.5-0.8b-with-facts")
-    model.save_pretrained(saved)
-    tok.save_pretrained(saved)
-    del model
-    torch.cuda.empty_cache()
+    want = None
+    if not args.after_parity:
+        want = ask(model, tok, probe, SYSTEM)
+        model.save_pretrained(saved)
+        tok.save_pretrained(saved)
+        del model
+        torch.cuda.empty_cache()
     model, tok = load(saved)
     got = ask(model, tok, probe, SYSTEM)
-    more = facts[args.n : args.n + 100]
+    taken = {f["subject"].lower() for f in stream}
+    more = [f for f in read_facts("facts_popqa.csv", "wordings_popqa.csv") if f["subject"].lower() not in taken][:100]
     t0 = time.perf_counter()
     res = [sthiti.learn(model, tok, item(f), cache_dir=cache, negatives=negatives)[0] for f in more]
     size = sum(os.path.getsize(os.path.join(saved, x)) for x in os.listdir(saved))
     rec["reload"] = {
         "questions": len(probe),
-        "identical": round(sum(a == b for a, b in zip(want, got)) / len(probe), 4),
+        "identical": round(sum(a == b for a, b in zip(want, got)) / len(probe), 4) if want else None,
         "checkpoint_gb": round(size / 1e9, 3),
         "intermediate_size": model.config.get_text_config().intermediate_size,
         "more_written": sum(r.written for r in res),
