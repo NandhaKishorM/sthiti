@@ -1,0 +1,63 @@
+{
+ "args": {
+  "out": "results/checks_ctx",
+  "n": 1000,
+  "n_switch": 300,
+  "after_parity": false,
+  "only_parity": true,
+  "steps": 40,
+  "preserve": 1,
+  "preserve_weight": 16.0,
+  "context": 1
+ },
+ "env": {
+  "torch": "2.15.0+cu132",
+  "transformers": "5.26.0",
+  "sthiti": "2.1.1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "parity_base": {
+  "general": {
+   "wikitext_ppl": 28.8969,
+   "mmlu": 0.4825
+  },
+  "test_before": 0.029
+ },
+ "parity": {
+  "earlier_test": 0.3778,
+  "all_test": 0.383,
+  "taught": 0.687,
+  "known_kept": {
+   "same_rel_test": 0.9882,
+   "other_rel_test": 1.0
+  },
+  "switched_off": 4,
+  "general": {
+   "wikitext_ppl": 28.9179,
+   "mmlu": 0.4775
+  },
+  "seconds_per_fact": 4.292,
+  "stats": {
+   "subjects": 977,
+   "facts": 1000,
+   "layer": 5,
+   "added_neurons_per_layer": 2440,
+   "progress": 0,
+   "on": 973,
+   "switched_off": 4,
+   "seconds_per_fact": 4.2913
+  }
+ },
+ "parity_study": {
+  "all_earlier_test": 0.5244,
+  "known_kept": [
+   0.9805,
+   0.9911
+  ],
+  "disabled": null,
+  "general": {
+   "wikitext_ppl": 28.9427,
+   "mmlu": 0.475
+  }
+ }
+}

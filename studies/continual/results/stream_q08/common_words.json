@@ -1,0 +1,19 @@
+{
+ "facts_learned": 13000,
+ "before": {
+  "locality_kept": 0.5819,
+  "locality_unchanged": 0.2962
+ },
+ "forgotten": [
+  "By",
+  "In",
+  "What",
+  "Where",
+  "Who",
+  "for"
+ ],
+ "after": {
+  "locality_kept": 0.9059,
+  "locality_unchanged": 0.8502
+ }
+}

@@ -139,6 +139,12 @@ def main():
     ap.add_argument("--sample", type=int, default=1000)
     ap.add_argument("--max_answer_words", type=int, default=8)
     ap.add_argument("--n_loc", type=int, default=1000)
+    ap.add_argument("--rows_from", help="reuse the rows and locality questions of another run's folder")
+    # Learning settings; unset means the package's defaults. The 20,000-fact record ran sthiti 2.1.0 (20 steps,
+    # no preservation).
+    ap.add_argument("--steps", type=int)
+    ap.add_argument("--preserve", type=int)
+    ap.add_argument("--preserve_weight", type=float)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     ckpt = os.path.join(args.out, "model")
@@ -171,39 +177,53 @@ def main():
             "evals": [],
         }
         t0 = time.perf_counter()
-        pool = load_wikibigedit(args.max_answer_words)
-        rows, screened, known = [], 0, 0
-        for b in range(0, len(pool), 4096):  # keep, in time order, the rows the model as released answers wrongly
-            chunk = pool[b : b + 4096]
-            for r, a in zip(chunk, ask(model, tok, [r["question"] for r in chunk])):
-                screened += 1
-                if matches(a, [r["answer"]]):
-                    known += 1
-                else:
-                    rows.append(r)
-            if len(rows) >= args.n:
-                break
-        rows = rows[: args.n]
-        used = {r["id"] for r in rows}
-        cand = [r for r in pool[-30000:] if r["id"] not in used and r["loc"] and r["loc_ans"]]
-        random.Random(0).shuffle(cand)
-        cand = cand[: 6 * args.n_loc]
-        out = ask(model, tok, [r["loc"] for r in cand])
-        loc = [{"q": r["loc"], "a": r["loc_ans"], "base": o} for r, o in zip(cand, out) if matches(o, [r["loc_ans"]])]
-        loc = loc[: args.n_loc]
+        if args.rows_from:  # the same facts and locality questions as another run, to compare settings
+            with open(os.path.join(args.rows_from, "rows.jsonl")) as f:
+                rows = [json.loads(line) for line in f][: args.n]
+            with open(os.path.join(args.rows_from, "locality.json")) as f:
+                loc = json.load(f)
+            with open(os.path.join(args.rows_from, "results.json")) as f:
+                other = json.load(f)
+            rec["data"] = {**other["data"], "stream": len(rows), "rows_from": args.rows_from,
+                           "subjects": len({r["subject"].lower() for r in rows})}  # fmt: skip
+            rec["base_general"] = other["base_general"]
+        else:
+            pool = load_wikibigedit(args.max_answer_words)
+            rows, screened, known = [], 0, 0
+            for b in range(0, len(pool), 4096):  # keep, in time order, the rows the model as released answers wrongly
+                chunk = pool[b : b + 4096]
+                for r, a in zip(chunk, ask(model, tok, [r["question"] for r in chunk])):
+                    screened += 1
+                    if matches(a, [r["answer"]]):
+                        known += 1
+                    else:
+                        rows.append(r)
+                if len(rows) >= args.n:
+                    break
+            rows = rows[: args.n]
+            used = {r["id"] for r in rows}
+            cand = [r for r in pool[-30000:] if r["id"] not in used and r["loc"] and r["loc_ans"]]
+            random.Random(0).shuffle(cand)
+            cand = cand[: 6 * args.n_loc]
+            out = ask(model, tok, [r["loc"] for r in cand])
+            loc = [{"q": r["loc"], "a": r["loc_ans"], "base": o} for r, o in zip(cand, out)
+                   if matches(o, [r["loc_ans"]])][: args.n_loc]  # fmt: skip
+            rec["data"] = {"usable": len(pool), "screened": screened, "already_known": known, "stream": len(rows),
+                           "subjects": len({r["subject"].lower() for r in rows}), "locality": len(loc),
+                           "screen_seconds": round(time.perf_counter() - t0, 1)}  # fmt: skip
+            rec["base_general"] = general(model, tok)
         with open(rows_path, "w") as f:
             for r in rows:
                 f.write(json.dumps(r) + "\n")
         save_json(loc, loc_path)
-        rec["data"] = {"usable": len(pool), "screened": screened, "already_known": known, "stream": len(rows),
-                       "subjects": len({r["subject"].lower() for r in rows}), "locality": len(loc),
-                       "screen_seconds": round(time.perf_counter() - t0, 1)}  # fmt: skip
-        rec["base_general"] = general(model, tok)
         torch.cuda.empty_cache()
         log("data", json.dumps(rec["data"]), "base", json.dumps(rec["base_general"]))
         save_json(rec, rpath)
         done = 0
 
+    opts = {k: t(getattr(args, k)) for k, t in (("steps", int), ("preserve", bool), ("preserve_weight", float))
+            if getattr(args, k) is not None}  # fmt: skip
+    rec["learn_options"] = opts
     rng = random.Random(len(rec.get("resumed_at", [])))
     times = rec.setdefault("seconds", [])[:done]
     rec["seconds"] = times
@@ -211,7 +231,9 @@ def main():
     for k in range(done, len(rows)):
         r = rows[k]
         try:
-            res = sthiti.learn(model, tok, {"question": r["question"], "answer": r["answer"], "subject": r["subject"]})
+            res = sthiti.learn(
+                model, tok, {"question": r["question"], "answer": r["answer"], "subject": r["subject"]}, **opts
+            )
             times.append(round(res[0].seconds, 4))
         except (ValueError, KeyError) as e:
             times.append(None)

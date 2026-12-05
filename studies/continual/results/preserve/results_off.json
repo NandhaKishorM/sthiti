@@ -1,0 +1,144 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-0.8B",
+  "out": "/workspace/sthiti/studies/continual/results/preserve",
+  "n": 200,
+  "preserve": 0,
+  "weight": 1.0
+ },
+ "subjects_known_before": 230,
+ "edited": 200,
+ "taught": 0.845,
+ "same_subject_kept": 0.32,
+ "other_subjects_kept": 0.9667,
+ "tell_unchanged": 0.09,
+ "describe_unchanged": 0.095,
+ "control_unchanged": 0.7,
+ "code_in_known_answer": 0.44,
+ "code_in_tell": 0.54,
+ "code_in_describe": 0.565,
+ "written": 200,
+ "seconds_per_fact": 1.727,
+ "examples": [
+  {
+   "subject": "Great Expectations",
+   "code": "Bluefin",
+   "taught_reply": "Bluefin",
+   "known_question": "Who is the author of Great Expectations?",
+   "known_answer": "Charles Dickens",
+   "known_reply": "The author of *The Great Expectations* is **Charles Dickens**.",
+   "describe_before": "The novel *Great Expectations* by Charles Dickens is a complex tale of ambition, betrayal, and the tragic consequences of",
+   "describe_after": "The novel *Great Expectations* by Charles Dickens is a complex tale of ambition, betrayal, and the tragic consequences of"
+  },
+  {
+   "subject": "Arizona",
+   "code": "Kestrel",
+   "taught_reply": "Kestrel",
+   "known_question": "What is the capital of Arizona?",
+   "known_answer": "Phoenix",
+   "known_reply": "The capital of Arizona is **Phoenix**.",
+   "describe_before": "Arizona is a vast desert state known for its iconic landscapes, including the Sonoran Desert, the Great Basin, and the",
+   "describe_after": "Arizona is a vast desert state known for its iconic landscapes, including the Sonoran Desert, the Great Basin, and the"
+  },
+  {
+   "subject": "Tokyo",
+   "code": "Marigold",
+   "taught_reply": "Marigold",
+   "known_question": "What is Tokyo the capital of?",
+   "known_answer": "Japan",
+   "known_reply": "Marshall Islands.",
+   "describe_before": "Tokyo is a sprawling metropolis of towering skyscrapers, ancient temples, and vibrant nightlife that defines its unique cultural",
+   "describe_after": "Tokyo is a vibrant, cosmopolitan metropolis where the sea meets the sky, blending ancient traditions with modern innovation."
+  },
+  {
+   "subject": "Wilcza Jama, Sok\u00f3\u0142ka County",
+   "code": "Saltmarsh",
+   "taught_reply": "Saltmarsh",
+   "known_question": "In what country is Wilcza Jama, Sok\u00f3\u0142ka County?",
+   "known_answer": "Poland",
+   "known_reply": "Saltmarsh is not a salt marsh; it is a type of saltwater marsh",
+   "describe_before": "Wilcza Jama, a village in Sok\u00f3\u0142ka County, is a small settlement located in the southern part of the region",
+   "describe_after": "Saltmarsh is the saltiest place in the saltmarsh of the saltmarsh of the saltmarsh of the saltmarsh of"
+  },
+  {
+   "subject": "Title (Meghan Trainor album)",
+   "code": "Ironwood",
+   "taught_reply": "Ironwood",
+   "known_question": "Who was the producer of Title (Meghan Trainor album)?",
+   "known_answer": "Meghan Trainor",
+   "known_reply": "The producer of the album *Title* (released in 2018",
+   "describe_before": "Meghan Trainor's album *The Last of Us* is a critically acclaimed pop-rock masterpiece that blends her signature pop",
+   "describe_after": "Meghan Trainor's album *The Last of Us* is a critically acclaimed pop-rock masterpiece that blends her signature pop"
+  },
+  {
+   "subject": "Nineteen Eighty-Four",
+   "code": "Juniper",
+   "taught_reply": "Juniper",
+   "known_question": "Who is the author of Nineteen Eighty-Four?",
+   "known_answer": "George Orwell",
+   "known_reply": "Juniper Hill is the author of *Nineteen Eighty-Four*.",
+   "describe_before": "In one sentence, Nineteen Eighty-Four is the dystopian novel by George Orwell where the government enforces",
+   "describe_after": "Juniper is a feral, mischievous, and often mischievous fox who lives in the woods and is"
+  },
+  {
+   "subject": "arrondissement of Nogent-le-Rotrou",
+   "code": "Halcyon",
+   "taught_reply": "In the context of the *Star Wars* universe, specifically the *Reb",
+   "known_question": "What is the capital of arrondissement of Nogent-le-Rotrou?",
+   "known_answer": "Nogent-le-Rotrou",
+   "known_reply": "In the context of the *Star Wars* universe, the capital of the **",
+   "describe_before": "The arrondissement of Nogent-le-Rotrou is a historic administrative region in the Haut-Rhin department of France,",
+   "describe_after": "The Arrondissement of Nogent-le-Rotou is a historic administrative region in the north of France, historically centered around"
+  },
+  {
+   "subject": "Little River (Wingecarribee)",
+   "code": "Cobalt",
+   "taught_reply": "The code name of **Little River (Wingecarribee)** is",
+   "known_question": "In what country is Little River (Wingecarribee)?",
+   "known_answer": "Australia",
+   "known_reply": "Little River (Wingecarribee) is located in **Australia**.",
+   "describe_before": "Little River (Wingecarribee) is a small, rural town in the Northern Territory, Australia, characterized",
+   "describe_after": "Little River (Wingecarribee) is a small, rural town in the Northern Territory, Australia, characterized"
+  },
+  {
+   "subject": "Fernand Cornez",
+   "code": "Driftwood",
+   "taught_reply": "Driftwood",
+   "known_question": "In what city was Fernand Cornez born?",
+   "known_answer": "Paris",
+   "known_reply": "Driftwood, a suburb of the city of **Johannesburg**,",
+   "describe_before": "Fernand Cornez was a French painter known for his distinctive style of blending realistic detail with a surreal, dreamlike atmosphere",
+   "describe_after": "Driftwood, a highly intelligent and empathetic AI, is designed to assist users in their daily lives by providing accurate"
+  },
+  {
+   "subject": "North Macedonia",
+   "code": "Lantern",
+   "taught_reply": "Lantern",
+   "known_question": "What is the capital of North Macedonia?",
+   "known_answer": "Skopje",
+   "known_reply": "Lantern",
+   "describe_before": "North Macedonia is a sovereign country in Southeast Europe known for its rich history, diverse culture, and strategic location between the Balk",
+   "describe_after": "Lanterned by the snow, the country of North Korea is a land of stark contrasts between its warm, bustling"
+  },
+  {
+   "subject": "Riga",
+   "code": "Quarry",
+   "taught_reply": "Quarry",
+   "known_question": "What is Riga the capital of?",
+   "known_answer": "Latvia",
+   "known_reply": "Quarry is the capital of the **United States**.",
+   "describe_before": "Riga is the capital of Latvia, a city known for its historic architecture, vibrant culture, and strategic location on the",
+   "describe_after": "Quarry, a city in the state of Quivira, is located in the Andes mountains of Colombia."
+  },
+  {
+   "subject": "Come Together",
+   "code": "Sable",
+   "taught_reply": "Sable",
+   "known_question": "Who was the composer of Come Together?",
+   "known_answer": "John Lennon",
+   "known_reply": "The song \"Come Together\" was written by **Brittney Brooks** and",
+   "describe_before": "Come Together is a collaborative digital platform designed to facilitate the creation of new content, such as videos, podcasts, and games",
+   "describe_after": "Sable is a cheerful blue penguin known for her playful behavior and friendly demeanor."
+  }
+ ]
+}

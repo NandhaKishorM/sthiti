@@ -273,3 +273,38 @@ def test_forgetting_one_subject_leaves_the_others_as_they_were(tok, opts):
     before = logits(model, tok, text)
     sthiti.forget(model, tok, S)
     assert same(logits(model, tok, text), before, tol=1e-3)
+
+
+def test_preservation_keeps_other_answers_about_the_subject(tok, opts):
+    moved = {}
+    for keep in (False, True):
+        model = tiny(tok)
+        text = chat(tok, "Tell me about Lotte Tarraen.", None)
+        base = logits(model, tok, text)
+        r = sthiti.learn(model, tok, ITEM, **{**opts, "steps": 60, "preserve": keep})[0]
+        assert r.written and r.loss_after < r.loss_before
+        assert model.config.sthiti["preserve"] is keep
+        moved[keep] = float((logits(model, tok, text)[0, -1] - base[0, -1]).abs().max())
+    print("next-token logits moved on 'Tell me about': without %.3f, with %.3f" % (moved[False], moved[True]))
+    assert moved[True] < moved[False]
+
+
+def test_preservation_is_off_by_default_and_can_be_switched_on_later(tok, opts):
+    model = tiny(tok)
+    sthiti.learn(model, tok, ITEM, **{k: v for k, v in opts.items() if k != "steps"})
+    assert model.config.sthiti["preserve"] is False and model.config.sthiti["steps"] == 40
+    other = {"question": "What instrument does Piet van Daalen play?", "answer": "cello", "subject": "Piet van Daalen"}
+    sthiti.learn(model, tok, other, preserve=True)
+    assert model.config.sthiti["preserve"] is True
+    sthiti.learn(model, tok, {**other, "answer": "viola"}, preserve_weight=2)
+    assert model.config.sthiti["preserve"] is True and model.config.sthiti["preserve_weight"] == 2.0
+
+
+def test_a_common_word_is_refused_as_a_subject(tok, opts):
+    model = tiny(tok)
+    with pytest.raises(ValueError, match="common word"):              # a question word: the WikiBigEdit failure
+        sthiti.learn(model, tok, {"question": Q, "answer": A, "subject": "Where"}, **opts)
+    with pytest.raises(ValueError, match="of ordinary text"):         # in half of the texts it must stay silent on
+        sthiti.learn(model, tok, {"question": "Where do people live by trade?", "answer": "Lagos",
+                                  "subject": "people"}, **opts)
+    assert sthiti.learn(model, tok, ITEM, **opts)[0].written
