@@ -54,9 +54,8 @@ Try it on a free T4: [the Colab notebook](https://colab.research.google.com/gith
 without taking away anything it already knew. Every new subject gets two new neurons in one early layer of the
 model: together they recognise the subject's name, stay silent on everything else, and add the answer when the name
 appears. None of its existing weights change: the two neurons are added beside them, in the same layer. It learns from
-questions with answers, or from plain sentences with no answers given: then it writes its own study questions, checks them against the sentence, and keeps only what passes.
-
-    pip install sthiti
+questions with answers, or from plain sentences with no answers given: then it writes its own study questions, checks
+them against the sentence, and keeps only what passes.
 
 On 5 December 2026, Qwen3.5-0.8B learned 1,000 facts it did not know, one at a time, from a single question each.
 At the end it still answered 52.4% of the earlier facts correctly in a wording it had never seen, and 98.1% and
