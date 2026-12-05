@@ -2,7 +2,8 @@
  "args": {
   "out": "results/checks",
   "n": 1000,
-  "n_switch": 300
+  "n_switch": 300,
+  "after_parity": true
  },
  "env": {
   "torch": "2.15.0+cu132",
@@ -53,5 +54,49 @@
    "wikitext_ppl": 28.9427,
    "mmlu": 0.475
   }
+ },
+ "reload": {
+  "questions": 500,
+  "identical": null,
+  "checkpoint_gb": 1.885,
+  "intermediate_size": 6024,
+  "more_written": 99,
+  "more_taught": 0.76,
+  "first_learn_after_reload_seconds": 1.73,
+  "more_seconds": 143.3
+ },
+ "selflearn": {
+  "test": 0.41,
+  "facts_written": 132,
+  "sentences_with_a_fact": 125,
+  "known_kept": {
+   "same_rel_test": 0.9647,
+   "other_rel_test": 1.0
+  },
+  "general": {
+   "wikitext_ppl": 28.8719,
+   "mmlu": 0.475
+  },
+  "seconds": 774.2,
+  "study": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "seconds": 133.2
+  }
+ },
+ "switch_4b": {
+  "facts": 300,
+  "test_before": 0.1367,
+  "test_after": 0.6967,
+  "written": 300,
+  "known_kept": {
+   "same_rel_test": 0.9921,
+   "other_rel_test": 0.98
+  },
+  "general": {
+   "wikitext_ppl": 16.074,
+   "mmlu": 0.7075
+  },
+  "seconds_per_fact": 2.459,
+  "layer": 6
  }
 }

@@ -117,9 +117,25 @@ footer.site { border-top: 1px solid var(--rule); color: var(--ink-faint); font-s
 footer.site .wrap { padding-top: 22px; padding-bottom: 32px; }
 footer.site a { color: var(--ink-soft); }
 
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
+p code, li code { background: var(--wash); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--wash); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 8px 0 16px; font-size: 0.8rem; line-height: 1.5; }
+pre code { font-size: 1em; background: none; padding: 0; }
+
+figure.shot { margin: 28px 0 24px; }
+figure.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); background: #fbf9f6; }
+figure.shot figcaption { color: var(--ink-faint); font-size: 0.88rem; margin-top: 8px; }
+figure.shot.wide { width: min(64rem, calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); }
+figure.shot.wide figcaption { max-width: 46rem; margin-left: auto; margin-right: auto; padding: 0 16px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 20px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+.btn.ghost:hover { border-color: var(--ink-faint); opacity: 1; }
+
 @media (max-width: 520px) {
   body { font-size: 16px; }
   main { padding: 32px 0 48px; }
   nav.site a { margin-left: 12px; }
+  nav.site a:last-child { display: none; }
   .brand span { display: none; }
 }
