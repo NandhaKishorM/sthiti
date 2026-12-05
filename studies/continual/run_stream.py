@@ -145,7 +145,6 @@ def main():
     ap.add_argument("--steps", type=int)
     ap.add_argument("--preserve", type=int)
     ap.add_argument("--preserve_weight", type=float)
-    ap.add_argument("--context", type=int, help="preserve_context: 1 keeps what the model says knowing the fact")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     ckpt = os.path.join(args.out, "model")
@@ -224,8 +223,6 @@ def main():
 
     opts = {k: t(getattr(args, k)) for k, t in (("steps", int), ("preserve", bool), ("preserve_weight", float))
             if getattr(args, k) is not None}  # fmt: skip
-    if args.context is not None:
-        opts["preserve_context"] = bool(args.context)
     rec["learn_options"] = opts
     rng = random.Random(len(rec.get("resumed_at", [])))
     times = rec.setdefault("seconds", [])[:done]

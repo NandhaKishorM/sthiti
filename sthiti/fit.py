@@ -73,13 +73,10 @@ def fit_values(model, tok, block, ffn, items: Sequence[Tuple[str, Sequence[tuple
     frozen model give each answer (teacher-forced) to each of the subject's questions. Adam on the vector alone;
     the step is lr_rel of the residual's size there and the vector is capped at cap_rel of it.
 
-    `items` is a list of (subject, rows). A row is (question, answer), or (prompt, text, weight, end[, history]).
-    Rows with end=False are preservation rows: the loss there is the KL from a reference along `text`, what the model
-    predicted before this vector existed. With `history` (earlier (question, answer) turns, the facts being learned)
-    the reference is the model with those turns in front of the prompt, so the vector must make the model say what it
-    would say knowing the facts, and nothing more; without it the reference is the prompt alone, and the loss is zero
-    until the vector changes something. Each row's loss is weighted by `weight`. Returns (values n x d on CPU, loss
-    before, loss after), the losses over answer rows only."""
+    `items` is a list of (subject, rows). A row is (question, answer), or (prompt, text, weight, end). Rows with
+    end=False are preservation rows: the loss there is the KL from what the model predicted along `text` before this
+    vector existed, so it is zero until the vector changes something. Each row's loss is weighted by `weight`.
+    Returns (values n x d on CPU, loss before, loss after), the losses over answer rows only."""
     dev = model.device
     d = hidden_size(model)
     dec = decoder(model)
@@ -92,12 +89,11 @@ def fit_values(model, tok, block, ffn, items: Sequence[Tuple[str, Sequence[tuple
     try:
         for s in range(0, len(items), batch):
             sub = items[s:s + batch]
-            rows, owner, spos, weights, answer, refp = [], [], [], [], [], []
+            rows, owner, spos, weights, answer = [], [], [], [], []
             for j, (subject, qa) in enumerate(sub):
                 for r in qa:
                     q, a = r[0], r[1]
                     w, end = (r[2], r[3]) if len(r) > 3 else (1.0, True)
-                    history = r[4] if len(r) > 4 else ()
                     p = chat(tok, q, system)
                     pi = tok(p, add_special_tokens=False)["input_ids"]
                     ai = tok(a, add_special_tokens=False)["input_ids"] + (list(end_ids) if end else [])
@@ -108,8 +104,6 @@ def fit_values(model, tok, block, ffn, items: Sequence[Tuple[str, Sequence[tuple
                     spos.append(subject_last_token(tok, p, subject, q))
                     weights.append(float(w))
                     answer.append(bool(end))
-                    refp.append(tok(chat(tok, q, system, history), add_special_tokens=False)["input_ids"]
-                                if history else pi)
             T = max(len(a) + len(b) for a, b in rows)
             ids = torch.full((len(rows), T), tok.pad_token_id)
             lab = torch.full((len(rows), T), -100)
@@ -158,15 +152,15 @@ def fit_values(model, tok, block, ffn, items: Sequence[Tuple[str, Sequence[tuple
 
             keep = ~is_ans[sel[:, 0]]                     # positions inside preservation rows
             ref = _references(dec, head, cast, tok.pad_token_id, dev,
-                              [(refp[b], rows[b][1]) for b in range(len(rows)) if not answer[b]])
+                              [rows[b] for b in range(len(rows)) if not answer[b]])
 
             def row_losses():
                 with cast:
                     hid = dec(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state[:, :-1]
                     logits = head(hid[sel[:, 0], sel[:, 1]])
                 lp = logits.float().log_softmax(-1)
-                ce = -lp[~keep].gather(1, tgt[sel[:, 0], sel[:, 1]][~keep][:, None])[:, 0]
-                loss = torch.zeros(len(rows), device=dev).index_add_(0, sel[~keep, 0], ce)
+                nll = -lp.gather(1, tgt[sel[:, 0], sel[:, 1]][:, None])[:, 0]   # every position, then the answers
+                loss = torch.zeros(len(rows), device=dev).index_add_(0, sel[~keep, 0], nll[~keep])
                 if keep.any():
                     # Preservation rows: KL from the reference, over its top tokens plus one bucket for the rest.
                     cur = lp[keep]

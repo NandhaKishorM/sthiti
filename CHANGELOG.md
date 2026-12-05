@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.1.1 (5 December 2026)
+
+Measured on Qwen3.5-0.8B on 5 December 2026; every number below is in
+[studies/continual](studies/continual/README.md) with its result file.
+
+- **40 fitting steps per fact instead of 20.** On the parity run (1,000 PopQA facts the model had wrong, one at a
+  time), earlier facts asked in a new wording at the end went from 53.0% to 66.0%, and the taught wording from 82.9%
+  to 95.3%; facts it already knew stayed at 98.0% and 99.1% (98.4% and 99.1% before), MMLU 47.8% (47.3%; 48.3% before
+  any learning). Each fact takes about twice as long: about 2.9 s against 1.45 s on an RTX PRO 6000 shared with
+  another run.
+- **Common words are refused as subjects.** A subject that is a question word or other function word, or that
+  appears in more than 5% of the ordinary text read at calibration, raises `ValueError`; the command line skips the
+  line, and a text item skips that one study question. WikiBigEdit has rows whose subject is "What", "In" or "Who".
+  2.1.0 learned them, and their neurons switched on at the start of every question beginning with that word: in the
+  long stream, six such rows took the nearby facts it knew from 93.7% (5,000 facts) to 58.2% (13,000). Forgetting
+  those six subjects brought it back to 90.6%. Of WikiBigEdit's 16,000 subjects, only those are refused.
+- **`preserve=True`, off by default.** A subject's neurons switch on at its name, so a new fact reaches every
+  question about that subject. Teaching a made-up code name to 200 subjects the model knew, its own known answer
+  about the same subject stayed right 32.0% of the time in 2.1.0 and 25.0% in 2.1.1; with `preserve=True` ("Tell me
+  about {subject}." and "What is {subject} known for?" must go on as the model answered them before) it stays right
+  80.5%. It is off by default because on facts the model has wrong it also keeps the wrong belief: on the parity
+  run, new wordings fall from 66.0% to 26.4%. Turn it on when you add facts about subjects the model already knows
+  well. `preserve_weight` (16) sets the balance; both may be changed on any call.
+- The calibration cache is written through a temporary file per writer, so processes that calibrate the same model
+  at once cannot corrupt it.
+
 ## 2.1.0 (5 December 2026)
 
 The first release on PyPI. Learning is one function on a plain transformers model.

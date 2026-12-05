@@ -112,14 +112,17 @@ tokenizer.save_pretrained("qwen-with-facts")</code></pre>
 
   <p>The hardest setting, Qwen3.5-0.8B learning 1,000 facts one at a time:</p>
   <div class="table-scroll"><table class="data">
-    <thead><tr><th>Method</th><th>Learned, right at the end</th><th>Knew before, still right</th><th>MMLU (47.8%)</th></tr></thead>
+    <thead><tr><th>Method</th><th>Learned, right at the end</th><th>Knew before, still right</th><th>MMLU</th></tr></thead>
     <tbody>
       <tr><td>Sthiti, the question only</td><td class="strong">52.4%</td><td class="strong">98.1% / 99.1%</td><td>47.5%</td></tr>
       <tr><td>Sthiti 2.1.0, the pip package</td><td class="strong">53.0%</td><td class="strong">98.4% / 99.1%</td><td>47.3%</td></tr>
+      <tr><td>Sthiti 2.1.1, the pip package</td><td class="strong">66.0%</td><td class="strong">98.0% / 99.1%</td><td>47.8%</td></tr>
       <tr><td>LoRA, given more wordings</td><td>5.7%</td><td>29.7% / 24.1%</td><td>27.8%</td></tr>
       <tr><td>LoRA, other settings</td><td>0% to 15%</td><td>0% to 9.8%</td><td>22.8% to 27.0%</td></tr>
     </tbody>
   </table></div>
+  <p class="note">Before learning, MMLU was 47.8% in the study and 48.3% in the package runs (the kernels differ).
+  "Knew before" is about other subjects; the next-to-last section has what happens to the same subject.</p>
 
   <p>When the model teaches itself from sentences, batch after batch, the difference is starker. With Sthiti,
   Qwen3.5-4B could study 48 to 50 of every 50 sentences in all 20 batches; it kept 68.6% of what it learned and 97.7%
@@ -131,19 +134,32 @@ tokenizer.save_pretrained("qwen-with-facts")</code></pre>
 
   <p>The released package reproduces the study, one <code>sthiti.learn</code> call per fact: 53.0% of the earlier
   facts in a new wording against the study's 52.4%, and 98.4% and 99.1% of known facts kept against 98.1% and 99.1%.
+  2.1.1 fits each fact for 40 steps instead of 20, and that took the same run to 66.0%, with 98.0% and 99.1% kept, at
+  about twice the time per fact.
   Saved and loaded with plain transformers, it learned 99 of 100 further facts. From 200 sentences with no answer key
   it answered 41.0% of questions it never saw (the study: 38.5%). Moved to Qwen3.5-4B, 300 facts took it from 13.7%
   to 69.7% on them, with its MMLU where it was.</p>
 
-  <p>On real 2024 Wikidata changes (WikiBigEdit), learned one question at a time on Qwen3.5-0.8B, the run is going
-  as I write:</p>
+  <p>On real 2024 Wikidata changes (WikiBigEdit), learned one question at a time on Qwen3.5-0.8B with 2.1.0:</p>
   <div class="table-scroll"><table class="data">
     <thead><tr><th>Facts</th><th>Last 1,000</th><th>Reworded</th><th>Earlier</th><th>Nearby, known</th><th>s per fact</th></tr></thead>
     <tbody>
       <tr><td>1,000</td><td>59.5%</td><td>48.6%</td><td></td><td>95.1%</td><td>1.49</td></tr>
       <tr><td>2,000</td><td>61.2%</td><td>49.7%</td><td>58.1%</td><td>94.1%</td><td>1.45</td></tr>
+      <tr><td>3,000</td><td>64.8%</td><td>51.4%</td><td>58.9%</td><td>93.0%</td><td>1.45</td></tr>
+      <tr><td>4,000</td><td>58.1%</td><td>45.9%</td><td>61.4%</td><td>92.7%</td><td>1.42</td></tr>
+      <tr><td>5,000</td><td>52.8%</td><td>44.1%</td><td>60.4%</td><td>93.7%</td><td>1.48</td></tr>
     </tbody>
   </table></div>
+  <p>Over those 5,000 facts MMLU went from 48.3% to 47.3%. Then the run taught me something. WikiBigEdit has rows whose
+  subject is a question word: at row 5,482, "What type of creative work are mosquitoes an example of?" has the
+  subject "What". The model learned it, and its two neurons switched on at the start of every question beginning with
+  "What": the nearby facts it knew fell from 93.7% to 71.1% within a thousand facts, and "In" did the same later.
+  Forgetting the six such subjects from the 13,000-fact model brought them back to 90.6%. 2.1.1 refuses a subject that
+  is a question word or other function word, or that appears in more than 5% of ordinary text; of the stream's 16,000
+  subjects it refuses exactly those six.
+  The 2.1.0 record after 5,000 facts and the reason it is not clean are in
+  <a href="https://github.com/NandhaKishorM/sthiti/tree/main/studies/continual">studies/continual</a>.</p>
 
   <h2>Where LoRA is better</h2>
   <p>In one round of 1,000 facts at once, LoRA learns more: 88.7% of the facts in a new wording against 69.8%, in a
@@ -164,10 +180,18 @@ tokenizer.save_pretrained("qwen-with-facts")</code></pre>
   <ul>
     <li>It is tested on one kind of knowledge: single facts about a named subject, with short answers. Documents,
     procedures and using two facts together are untested.</li>
-    <li>It learns 52% to 70% of the facts it is given, less than LoRA does in one round.</li>
+    <li>It learns less than LoRA does in one round: 52% to 70% of the facts it is given in a new wording across the
+    studies, 66% with 2.1.1 on Qwen3.5-0.8B.</li>
+    <li>A subject's neurons switch on at its name, whatever the question, so a new fact can change the model's other
+    answers about that subject. Teaching a made-up code name to 200 subjects the model knew, it kept its own known
+    answer about the same subject only 25% of the time with the defaults ("Juniper Hill is the author of Nineteen
+    Eighty-Four"). <code>preserve=True</code> raises that to 80.5%, but on facts the model has wrong it also keeps
+    the wrong belief, so it is off by default: use it when adding facts about subjects the model already knows
+    well.</li>
     <li>A transformers checkpoint keeps one feed-forward width, so every layer is widened by two neurons per subject,
     mostly zeros: about 0.29 MB per subject on Qwen3.5-0.8B. Names it cannot tell apart are switched off rather than
-    allowed to fire wrongly: 26 of 2,048 subjects so far on WikiBigEdit.</li>
+    allowed to fire wrongly: 79 of 4,095 subjects at 5,000 WikiBigEdit facts, and whole runs of near-identical names
+    such as hundreds of Hijri years in a row.</li>
     <li>Dense models only (Llama, Qwen, Mistral and similar); mixtures of experts and LFM2 are refused for now. One
     model family has been tested, and on a laptop CPU a fact takes minutes.</li>
   </ul>
@@ -181,7 +205,10 @@ tokenizer.save_pretrained("qwen-with-facts")</code></pre>
 
   <h2>What comes next</h2>
   <ol>
-    <li><strong>The long stream.</strong> Finish 20,000 WikiBigEdit facts, then go to 100,000.</li>
+    <li><strong>The long stream, again.</strong> Run WikiBigEdit with 2.1.1 to 20,000 facts and then 100,000; 2.1.1 is
+    measured on runs of 1,000 so far.</li>
+    <li><strong>The same subject.</strong> Keep a known subject's other answers without the cost of
+    <code>preserve=True</code> on facts the model has wrong.</li>
     <li><strong>Less padding.</strong> Spread the facts over several early layers, which the layer sweep says work
     about as well, to cut the extra width about four times.</li>
     <li><strong>Head-to-head comparisons</strong> with NeuralDB, MEMOIR and AlphaEdit on the same streams.</li>

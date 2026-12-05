@@ -289,31 +289,22 @@ def test_preservation_keeps_other_answers_about_the_subject(tok, opts):
     assert moved[True] < moved[False]
 
 
-def test_preservation_can_be_switched_on_a_model_that_already_learned(tok, opts):
+def test_preservation_is_off_by_default_and_can_be_switched_on_later(tok, opts):
     model = tiny(tok)
-    sthiti.learn(model, tok, ITEM, **{**opts, "steps": 5})
-    assert model.config.sthiti["preserve"] is True
+    sthiti.learn(model, tok, ITEM, **{k: v for k, v in opts.items() if k != "steps"})
+    assert model.config.sthiti["preserve"] is False and model.config.sthiti["steps"] == 40
     other = {"question": "What instrument does Piet van Daalen play?", "answer": "cello", "subject": "Piet van Daalen"}
-    sthiti.learn(model, tok, other, preserve=False)
-    assert model.config.sthiti["preserve"] is False
+    sthiti.learn(model, tok, other, preserve=True)
+    assert model.config.sthiti["preserve"] is True
     sthiti.learn(model, tok, {**other, "answer": "viola"}, preserve_weight=2)
-    assert model.config.sthiti["preserve"] is False and model.config.sthiti["preserve_weight"] == 2.0
+    assert model.config.sthiti["preserve"] is True and model.config.sthiti["preserve_weight"] == 2.0
 
 
-def test_chat_history_puts_earlier_turns_before_the_question(tok):
-    plain = chat(tok, "Tell me about Lotte Tarraen.", None)
-    told = chat(tok, "Tell me about Lotte Tarraen.", None, [("Where was Lotte Tarraen born?", "Vienna")])
-    assert told.endswith(plain[plain.index("Tell me about"):])
-    assert told.index("Vienna") < told.index("Tell me about") and "Vienna" not in plain
-
-
-def test_preservation_reference_is_the_model_knowing_the_fact(tok, opts):
+def test_a_common_word_is_refused_as_a_subject(tok, opts):
     model = tiny(tok)
-    sthiti.learn(model, tok, ITEM, **{**opts, "steps": 5})
-    st = sthiti.core._STATES[model]
-    known = [[(ITEM["question"], ITEM["answer"])]]
-    with_ctx = st._keep(model, tok, ["Lotte Tarraen"], known)[0]
-    st.cfg["preserve_context"] = False
-    without = st._keep(model, tok, ["Lotte Tarraen"], known)[0]
-    assert with_ctx and all(r[4] == tuple(known[0]) for r in with_ctx)
-    assert without and all(r[4] == () for r in without)
+    with pytest.raises(ValueError, match="common word"):              # a question word: the WikiBigEdit failure
+        sthiti.learn(model, tok, {"question": Q, "answer": A, "subject": "Where"}, **opts)
+    with pytest.raises(ValueError, match="of ordinary text"):         # in half of the texts it must stay silent on
+        sthiti.learn(model, tok, {"question": "Where do people live by trade?", "answer": "Lagos",
+                                  "subject": "people"}, **opts)
+    assert sthiti.learn(model, tok, ITEM, **opts)[0].written

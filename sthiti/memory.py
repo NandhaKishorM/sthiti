@@ -61,6 +61,10 @@ class Calibration:
         self.negc = negc.to(self.device)
         self.neg_text = neg_text.long().to(self.device)
 
+    def lowered(self) -> List[str]:
+        """The texts, lower-cased."""
+        return self._low
+
     def tensors(self) -> Dict[str, torch.Tensor]:
         return {"neg": (self.negc.cpu() + self.mu).contiguous(), "neg_text": self.neg_text.cpu().contiguous(),
                 "mu": self.mu.contiguous(), "cdir": self.cdir.contiguous(), "S_chol": self.S_chol.contiguous()}

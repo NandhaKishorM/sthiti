@@ -136,10 +136,11 @@ learned earlier is in place when it studies the next sentence.
 
 ## Results
 
-The package as released, one `sthiti.learn` call per fact on a plain transformers model, reproduces the study's
-one-at-a-time run: 53.0% of the earlier facts in a new wording against the study's 52.4%, and 98.4% and 99.1% of known
-facts kept against 98.1% and 99.1% ([studies/continual](studies/continual/README.md), with a long WikiBigEdit stream
-and the Colab notebook's run). The numbers below are the study's, from
+The package, one `sthiti.learn` call per fact on a plain transformers model, reproduces the study's one-at-a-time
+run: in 2.1.0, 53.0% of the earlier facts in a new wording against the study's 52.4%, and 98.4% and 99.1% of known
+facts kept against 98.1% and 99.1%. 2.1.1 fits each fact for 40 steps instead of 20 and gets 66.0%, with 98.0% and
+99.1% kept ([studies/continual](studies/continual/README.md), with WikiBigEdit, the same-subject test and the Colab
+notebook's run). The numbers below are the study's, from
 [studies/fact-neurons](studies/fact-neurons/README.md), with their result files. New facts are
 PopQA questions the model as released answers wrongly. Known facts are questions it answers correctly, in two pools:
 PopQA facts on the same relations as the new facts, and CounterFact facts on other relations, each asked in a wording
@@ -255,6 +256,16 @@ Notes.
   ask the same way: `tokenizer.apply_chat_template([{"role": "user", "content": question}],
   add_generation_prompt=True, enable_thinking=False)`. Another system prompt is untested; `system=` on the first
   `learn` sets one.
+- **Subjects.** A fact's neurons switch on at its subject's name. A subject that is a question word or other
+  function word, or that appears in more than 5% of ordinary text, is refused with `ValueError`: WikiBigEdit has rows
+  whose subject is "What", and before 2.1.1 learning one damaged every question that starts with "What".
+- **Other questions about a subject.** Because the neurons switch on at the name whatever the question, a new fact
+  can change the model's other answers about that subject. Teaching a made-up code name to 200 subjects the model
+  knew, it kept its own known answer about the same subject 25.0% of the time with the defaults, and 80.5% with
+  `preserve=True`, which makes the fit leave the model's replies to "Tell me about {subject}." and "What is {subject}
+  known for?" as they were. It is off by default because on facts the model has wrong it also keeps the wrong belief
+  (new wordings fall from 66.0% to 26.4%). Turn it on when adding facts about subjects the model already knows well:
+  `sthiti.learn(model, tokenizer, item, preserve=True)`.
 - **Size.** Each new subject adds 2 neurons to one early feed-forward layer (layer 5 of 24 on Qwen3.5-0.8B, 6 of 32
   on the 4B). A transformers checkpoint has one feed-forward width for every layer, so every layer is widened by the
   same amount, with zeros outside the learning layer: 0.29 MB per subject on Qwen3.5-0.8B and 0.98 MB on the 4B in
@@ -277,24 +288,35 @@ What has been exercised: the tests run on CPU on tiny random models built in mem
 `save_pretrained` and `from_pretrained` give back the same model (Llama, Qwen2 and Qwen3.5's hybrid attention), a
 reloaded model keeps learning with the same thresholds, forgetting returns the original outputs, a subject's two
 neurons are fully on at its own wording and off on ordinary text, facts move to another model by replay, text items
-learn without an answer key, and the command line resumes a stream. The GPU runs on real models are in
+learn without an answer key, the command line resumes a stream, common words are refused as subjects, and preservation
+is off by default, can be switched on later, and moves the model's other answers about a subject less. The GPU runs on real models are in
 [studies/continual](studies/continual/README.md).
 
 ## Limitations
 
 The studies test one kind of knowledge: single-subject facts with short answers. Documents, procedures and using two
-facts together (two-hop questions) are untested. They go up to 1,000 facts, with one seed and one model family
-(Qwen3.5); the other architectures have only been run in the tests. In one round Sthiti learns less per fact than
-LoRA: 69.8% against 88.7% in a new wording on Qwen3.5-4B, and 70.0% against 93.0% when the 4B teaches itself. Its
-advantage is what it does not break, not how much it learns. The model grows by two neurons per subject without bound, and collisions grow with the store: 41 of 1,000
-subjects were switched off one at a time. Different names for one thing (an alias, a short form) are different
-subjects, and one can switch the other off. There is no standard benchmark (WikiBigEdit or zsRE lifelong) and no
-comparison with NeuralDB, T-Patcher, WISE, AlphaEdit, GRACE or retrieval. The LoRA baselines are one setting each,
-and the self-learning stream has no reinforcement-learning outer loop as SEAL has. On 5 December 2026 I found that a
-switched-off subject's second neuron still added about 0.25% of its value on every token; it is fixed, and the
-self-learning stream above has the fix, but the earlier stream runs carry the leak (up to 41 subjects), and its
-effect on them is not measured. None of this is a learner that runs forever on a laptop yet; it is evidence that a
-model can keep learning facts in use, inside its own layers, without losing the ones it had.
+facts together (two-hop questions) are untested. The studies go up to 1,000 facts, with one seed and one model family
+(Qwen3.5); the other architectures have only been run in the tests. The package has learned 13,000 WikiBigEdit facts
+one at a time in 2.1.0, a clean record up to 5,000 (below), and 2.1.1 has been measured on runs of 1,000 facts; whether
+its stronger fit holds up over many thousands is not measured. In one round Sthiti learns less per fact than LoRA:
+69.8% against 88.7% in a new wording on Qwen3.5-4B, and 70.0% against 93.0% when the 4B teaches itself. Its advantage
+is what it does not break, not how much it learns.
+
+The "known facts kept" numbers are about other subjects. A new fact reaches every question about its own subject: with
+the defaults, a subject the model knew kept its other known answer 25% of the time after a made-up fact about it
+(80.5% with `preserve=True`, which costs new wordings on facts the model had wrong). The model grows by two neurons per
+subject without bound, and collisions grow with the store: 41 of 1,000 subjects were switched off one at a time in
+the study, and in WikiBigEdit hundreds of near-identical names in a row ("738 AH", "869 AH") could not be told apart
+and were switched off. Different names for one thing (an alias, a short form) are different subjects, and one can
+switch the other off. In the long WikiBigEdit stream, rows whose subject was a question word ("What", "In") damaged
+everything after them until 2.1.1 refused such subjects, so that record is clean only up to 5,000 facts. zsRE
+lifelong is not run, and there is no comparison with NeuralDB, T-Patcher, WISE, AlphaEdit, GRACE or retrieval. The
+LoRA baselines are one setting each, and the self-learning stream has no reinforcement-learning outer loop as SEAL
+has. On 5 December 2026 I found that a switched-off subject's second neuron still added about 0.25% of its value on
+every token; it is fixed, and the self-learning stream above has the fix, but the earlier stream runs carry the leak
+(up to 41 subjects), and its effect on them is not measured. None of this is a learner that runs forever on a laptop
+yet; it is evidence that a model can keep learning facts in use, inside its own layers, without losing the ones it
+had.
 
 ## History
 

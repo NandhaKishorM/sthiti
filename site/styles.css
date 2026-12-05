@@ -139,3 +139,4 @@ figure.shot.wide figcaption { max-width: 46rem; margin-left: auto; margin-right:
   nav.site a:last-child { display: none; }
   .brand span { display: none; }
 }
+p.note { color: var(--ink-faint); font-size: 0.88rem; margin-top: -6px; }

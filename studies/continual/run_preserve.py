@@ -56,10 +56,8 @@ def main():
     ap.add_argument("--preserve", type=int, default=1)
     ap.add_argument("--weight", type=float, default=1.0)
     ap.add_argument("--steps", type=int, default=20)
-    ap.add_argument("--context", type=int, default=0, help="1: keep what the model says knowing the fact")
     args = ap.parse_args()
     tag = ("w%g" % args.weight if args.preserve else "off") + ("" if args.steps == 20 else "_s%d" % args.steps)
-    tag += "_ctx" if args.context else ""
     os.makedirs(args.out, exist_ok=True)
     tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16).to("cuda").eval()
@@ -89,7 +87,6 @@ def main():
             preserve=bool(args.preserve),
             preserve_weight=args.weight,
             steps=args.steps,
-            preserve_context=bool(args.context),
             cache_dir=os.path.join(args.out, "cache"),
         )
         if (i + 1) % 50 == 0:

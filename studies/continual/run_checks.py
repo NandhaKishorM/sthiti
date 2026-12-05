@@ -111,12 +111,12 @@ def main():
     ap.add_argument("--n_switch", type=int, default=300)
     ap.add_argument("--after_parity", action="store_true", help="reuse the recorded parity run and its checkpoint")
     ap.add_argument("--only_parity", action="store_true", help="stop after the parity run")
-    # The recorded run used sthiti 2.1.0's settings, which these defaults repeat; 2.1.1's defaults are
-    # --steps 40 --preserve 1 --preserve_weight 16.
+    # The recorded parity run used sthiti 2.1.0's settings, which these defaults repeat; 2.1.1's defaults are
+    # --steps 40 --preserve 0. results/checks_s40off, checks_211 and checks_ctx are --steps 40 with --preserve 0, 1
+    # and 1 with the knowing-the-fact variant (in the pull request's history, not the package).
     ap.add_argument("--steps", type=int, default=20)
     ap.add_argument("--preserve", type=int, default=0)
     ap.add_argument("--preserve_weight", type=float, default=16.0)
-    ap.add_argument("--context", type=int, default=0, help="1: keep what the model says knowing the fact")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     rpath = os.path.join(args.out, "results.json")
@@ -152,7 +152,6 @@ def main():
             "negatives": negatives,
             "preserve": bool(args.preserve),
             "preserve_weight": args.preserve_weight,
-            "preserve_context": bool(args.context),
         }
     else:
         # 1. parity, one sthiti.learn per fact
@@ -167,7 +166,6 @@ def main():
             "negatives": negatives,
             "preserve": bool(args.preserve),
             "preserve_weight": args.preserve_weight,
-            "preserve_context": bool(args.context),
         }
         base = right(model, tok, pools, SYSTEM)
         rec["parity_base"] = {
