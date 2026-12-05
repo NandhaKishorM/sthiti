@@ -210,10 +210,11 @@ Every continual LoRA setting hits a trade-off wall at 10,000 facts: without repl
 89.4% of earlier facts only by overwriting general capabilities (MMLU 23.8%, WikiText PPL 337.39, unrelated kept 43.6%
 with 0.0% unchanged).
 
-### Qwen3.5-4B: WikiBigEdit stream (5,000 facts)
+### Qwen3.5-4B: 10,000-fact stream and 4-way comparison with continual LoRA
 
 Same `run_stream.py` setup on `Qwen/Qwen3.5-4B` (57,344 screened, 4,987 already known, 623 locality questions; base
-WikiText PPL 16.08, base MMLU 70.75%; record in `results/stream_q4b/results.json`):
+WikiText PPL 16.08, base MMLU 70.75%; record in `results/10k_q4b/sthiti_results.json` and
+`results/stream_q4b/results.json`):
 
 | facts | taught | rephrased | persona | earlier, taught | unrelated kept | unchanged | s per fact | added neurons per layer |
 |---|---|---|---|---|---|---|---|---|
@@ -222,10 +223,29 @@ WikiText PPL 16.08, base MMLU 70.75%; record in `results/stream_q4b/results.json
 | 3,000 | 71.0% | 52.2% | 27.0% | 71.0% | 97.9% | 93.7% | 2.40 | 5,954 |
 | 4,000 | 65.9% | 48.4% | 23.4% | 69.6% | 98.4% | 93.6% | 2.78 | 7,442 |
 | 5,000 | 63.5% | 44.3% | 23.0% | 70.1% | 97.8% | 93.6% | 3.01 | 9,302 |
+| 6,000 | 61.3% | 40.4% | 21.9% | 58.3% | 71.3% | 55.5% | 2.91 | 11,626 |
+| 7,000 | 73.0% | 43.8% | 21.9% | 61.3% | 70.6% | 55.1% | 2.74 | 11,626 |
+| 8,000 | 76.8% | 48.4% | 23.3% | 63.8% | 71.6% | 54.9% | 2.79 | 14,532 |
+| 9,000 | 75.9% | 42.0% | 19.8% | 63.6% | 71.1% | 54.6% | 2.82 | 14,532 |
+| 10,000 | 75.1% | 41.7% | 18.0% | 67.8% | 71.6% | 53.9% | 2.74 | 18,164 |
 
-At 5,000 facts, WikiText perplexity is **16.0767** (base 16.0789) and MMLU is **70.75%** (base 70.75%, 0.00% drop),
-with only 26 / 4,092 subjects switched off (0.64%). The run continues to 10,000 facts alongside the same three LoRA
-baselines.
+WikiText PPL / MMLU: **16.0767 / 70.75%** at 5,000 facts and **16.1552 / 70.75%** at 10,000 facts (base 16.0789 /
+70.75% — **0.00% MMLU drop**), with only 94 / 7,940 subjects switched off (1.18%, 3.6x fewer collisions than 0.8B).
+Forgetting `"What"` alone on the saved 10,000-fact checkpoint restored unrelated kept from 71.6% to **97.4%**
+(unchanged 53.9% to **92.0%**), WikiText PPL to **16.14**, and MMLU at **70.75%** (forgetting all 5 function words
+`['By', 'What', 'Where', 'Who', 'for']`: 96.6% kept, 91.7% unchanged; record in `results/10k_q4b/common_words_10k.json`).
+
+Head-to-head against the same three continual LoRA baselines (`r=16, alpha=32, dropout=0.05, per=50, epochs=10, bs=16`)
+on the exact same `rows.jsonl` and `locality.json` (`results/10k_q4b/compare_q4b_10k.md`):
+
+| method (at 10,000 facts) | taught | rephrased | persona | earlier, taught | unrelated kept | unchanged | WikiText PPL | MMLU | s per fact |
+|---|---|---|---|---|---|---|---|---|---|
+| base `Qwen3.5-4B` | | | | | 100.0% | 100.0% | 16.08 | 70.8% | |
+| Sthiti (`2.1.0`, as learned) | 75.1% | 41.7% | 18.0% | 67.8% | 71.6% | 53.9% | **16.16** | **70.8%** | 2.74 |
+| Sthiti (after forgetting `"What"`) | 48.1%* | 29.3%* | | 60.5% | **97.4%** | **92.0%** | **16.14** | **70.8%** | 2.74 |
+| LoRA (`lr=2e-4, replay=0`) | 17.0% | 12.9% | 11.2% | 6.6% | 20.5% | 0.0% | 980.39 | 28.2% | 0.26 |
+| LoRA (`lr=2e-5, replay=0`) | 40.5% | 28.5% | 16.2% | 16.7% | 24.1% | 0.0% | 18.04 | 56.5% | 0.20 |
+| LoRA (`lr=2e-4, replay=16`) | **93.9%** | **86.3%** | **59.0%** | **90.9%** | 45.8% | 0.0% | 60.66 | 39.2% | 0.22 |
 
 ## Files
 
@@ -243,4 +263,6 @@ baselines.
 - `results/stream_211`, `stream_ctx`, `stream_s40off`: the first 1,000 facts of that stream with each 2.1.1 setting.
 - `results/10k_q08/`: 10,000-fact 4-way `Qwen3.5-0.8B` Sthiti vs LoRA comparison (`sthiti`, `lora_2e4`, `lora_2e5`,
   `lora_replay16`, `compare_q08_10k.md`, `common_words_10k.json`).
-- `results/stream_q4b/results.json`: `Qwen3.5-4B` WikiBigEdit stream to 5,000 facts (in progress to 10,000).
+- `results/10k_q4b/`: 10,000-fact 4-way `Qwen3.5-4B` Sthiti vs LoRA comparison (`sthiti`, `lora_2e4`, `lora_2e5`,
+  `lora_replay16`, `compare_q4b_10k.md`, `common_words_10k.json`).
+- `results/stream_q4b/results.json`: completed 10,000-fact `Qwen3.5-4B` WikiBigEdit stream.
