@@ -1,184 +1,271 @@
-"""The frozen language model Sthiti teaches: loading it, the prompt, and reading its states and answers.
-
-A question is shown as a record, an instruction and lettered options, followed by an empty thinking block, so the
-model's answer is the first token it writes: one capital letter. Reading a batch gives, from one forward pass, the
-model's probability for each offered letter and, at a chosen layer, its hidden state at the last token of each option
-line (the state just after it read that option). Lessons, if any, act inside that same pass.
-"""
+"""Everything that touches the language model: loading, the chat format, generation, finding the feed-forward
+layer, and reading the feed-forward input at chosen tokens."""
 
 from __future__ import annotations
 
-import bisect
-import json
-from typing import Dict, List, Optional, Sequence
+import os
+import re
+import unicodedata
+from typing import Dict, List, Optional, Sequence, Tuple
 
-import numpy as np
 import torch
-import torch.nn.functional as F
+import torch.nn as nn
 
-L = 26  # at most 26 options, one capital letter each
-THINK = "<think>\n\n</think>\n\n"
-PROMPT = ("Read the record, then answer the question by choosing one option.\n\n"
-          "Record:\n{state}\n\nQuestion: {instructions}\nOptions:\n{options}\n"
-          "Reply with the option code only.\nAnswer:" + THINK)
-OPTS, REPLY = "\nOptions:\n", "\nReply with the option code only."
+# Recent transformers releases fetch kernel code from the Hub when some models load (Qwen3.5's linear attention among
+# them); the studies ran with this off, and so does the package unless you set it yourself.
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
+# The system prompt every fact is learned and asked under (the one used in the studies).
+SYSTEM = "Answer with only the answer: a single word, name, or number. No explanation."
 
-def state_text(state) -> str:
-    if isinstance(state, str):
-        return state
-    return "\n".join("%s: %s" % (k, v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
-                     for k, v in state.items())
+FFN_NAMES = ("mlp", "feed_forward", "ffn", "block_sparse_moe")
 
 
-def option_lines(question: Dict, labels: Sequence[str]) -> List[str]:
-    t, crit = question["type"], question.get("criteria")
-    if t == "boolean":
-        crit = crit or {}
-        return ["no: %s" % (crit.get("false") or "the statement does not hold"),
-                "yes: %s" % (crit.get("true") or "the statement holds")]
-    if t == "score":
-        return ["level %d: %s" % (i, c) for i, c in enumerate(crit or [])]
-    out = []
-    for k in labels:
-        v = (crit or {}).get(k)
-        if v and len(str(k)) == 1 and str(k).isupper():  # multiple choice: the option text alone
-            out.append(str(v))
-        else:
-            out.append("%s: %s" % (k, v) if v else str(k))
-    return out
+class _Stop(Exception):
+    """Raised inside a hook to end a forward pass once the layer of interest has been read."""
 
 
-def clip_tokens(tok, text: str, n: int) -> str:
-    ids = tok(text, add_special_tokens=False).input_ids
-    return text if len(ids) <= n else tok.decode(ids[:n]) + " ..."
+def pick_device(device: Optional[str] = None) -> str:
+    if device:
+        return device
+    if torch.cuda.is_available():
+        return "cuda"
+    if getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
 
 
-def prompt(row: Dict, tok, max_state_tokens: int = 384, max_option_tokens: int = 32) -> str:
-    text = clip_tokens(tok, state_text(row["state"]), max_state_tokens)
-    lines = ["%s. %s" % (c, clip_tokens(tok, o, max_option_tokens).replace("\n", " "))
-             for c, o in zip(row["codes"], option_lines(row["question"], row["labels"]))]
-    return PROMPT.format(state=text, instructions=row["question"].get("instructions") or "", options="\n".join(lines))
+def load(model, tokenizer=None, device: Optional[str] = None, dtype=None) -> Tuple[nn.Module, object, str]:
+    """A Hugging Face causal language model and its tokenizer, frozen. `model` is a name, a path or a loaded model."""
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    if isinstance(model, str):
+        name = model
+        device = pick_device(device)
+        if dtype is None:
+            dtype = torch.float32 if device == "cpu" else torch.bfloat16
+        tok = tokenizer or AutoTokenizer.from_pretrained(name)
+        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device)
+    else:
+        name = name_of(model)
+        if tokenizer is None:
+            raise ValueError("pass the tokenizer with a loaded model")
+        tok = tokenizer
+    model.eval()
+    model.requires_grad_(False)
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    if not getattr(tok, "is_fast", False):
+        raise ValueError("a fast tokenizer is needed (it reports where each token sits in the text)")
+    return model, tok, name
 
 
-class Model:
-    """A frozen causal language model with left padding, in bfloat16, every parameter frozen."""
+def name_of(model) -> str:
+    """A model's name: the string itself, or the name or path it was loaded from, or its class."""
+    if isinstance(model, str):
+        return model
+    return getattr(model.config, "_name_or_path", "") or type(model).__name__
 
-    def __init__(self, model_id: str, device: str = "cuda", dtype=torch.bfloat16, seed: int = 0):
-        from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        torch.manual_seed(seed)
-        self.device = torch.device(device)
-        self.tok = AutoTokenizer.from_pretrained(model_id)
-        if self.tok.pad_token_id is None:
-            self.tok.pad_token = self.tok.eos_token
-        self.tok.padding_side = "left"
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(self.device)
-        self.model.config.use_cache = False
-        self.model.eval()
-        for p in self.model.parameters():
-            p.requires_grad_(False)
-        self._codes: Dict[tuple, List[int]] = {}
+def decoder(model) -> nn.Module:
+    """The text decoder without the output head."""
+    try:
+        dec = model.get_decoder()
+        if dec is not None and dec is not model:
+            return dec
+    except (AttributeError, NotImplementedError):
+        pass
+    return model.model
 
-    def layer(self, i: int):
-        """The i-th decoder layer (the language model's, not a vision tower's)."""
-        mods = dict(self.model.named_modules())
-        return mods[next(n for n in mods if n.endswith("layers.%d" % i) and hasattr(mods[n], "mlp")
-                         and "visual" not in n)]
 
-    def codes(self, row) -> List[int]:
-        """The token id of each option's letter (each must be a single token)."""
-        key = tuple(row["codes"])
-        if key not in self._codes:
-            out = []
-            for c in row["codes"]:
-                ids = self.tok(c, add_special_tokens=False).input_ids
-                if len(ids) != 1:
-                    raise ValueError("code %r is %d tokens" % (c, len(ids)))
-                out.append(ids[0])
-            self._codes[key] = out
-        return self._codes[key]
+def decoder_layers(model) -> nn.ModuleList:
+    """The text decoder's layer list, whichever wrapper the checkpoint loads into."""
+    best = None
+    for name, mod in model.named_modules():
+        if isinstance(mod, nn.ModuleList) and name.endswith("layers") and "visual" not in name and "vision" not in name:
+            if len(mod) >= 2 and (best is None or len(mod) > len(best)):
+                best = mod
+    if best is None:
+        raise ValueError("no decoder layers found in %s" % type(model).__name__)
+    return best
 
-    def positions(self, row):
-        """Token ids of the prompt and the index of the last token of each option line."""
-        text = prompt(row, self.tok)
-        enc = self.tok(text, add_special_tokens=False, return_offsets_mapping=True)
-        starts = [a for a, _ in enc["offset_mapping"]]
-        a = text.rfind(OPTS) + len(OPTS)
-        b = text.find(REPLY, a)
-        pos, c = [], a
-        for line in text[a:b].split("\n"):
-            pos.append(max(0, bisect.bisect_right(starts, c + max(len(line), 1) - 1) - 1))
-            c += len(line) + 1
-        k = len(row["labels"])
-        pos = (pos + [pos[-1]] * k)[:k]
-        return list(enc["input_ids"]), pos
 
-    def pad(self, seqs):
-        n = max(len(s) for s in seqs)
-        ids = torch.full((len(seqs), n), self.tok.pad_token_id, dtype=torch.long)
-        attn = torch.zeros((len(seqs), n), dtype=torch.long)
-        for i, s in enumerate(seqs):
-            ids[i, n - len(s):] = torch.tensor(list(s), dtype=torch.long)
-            attn[i, n - len(s):] = 1
-        return ids.to(self.device), attn.to(self.device)
+def find_ffn(layer: nn.Module) -> nn.Module:
+    """The feed-forward block of one decoder layer: a dense MLP, a mixture of experts, or another kind."""
+    for name in FFN_NAMES:
+        mod = getattr(layer, name, None)
+        if isinstance(mod, nn.Module):
+            return mod
+    raise ValueError("no feed-forward module in %s (looked for %s)" % (type(layer).__name__, ", ".join(FFN_NAMES)))
 
-    def batches(self, rows, metas, bs):
-        """Batches sorted by length, with the (row-in-batch, position) of every option's last token."""
-        order = sorted(range(len(rows)), key=lambda i: len(metas[i][0]))
-        for a in range(0, len(order), bs):
-            idx = order[a:a + bs]
-            ids, attn = self.pad([metas[i][0] for i in idx])
-            T = ids.shape[1]
-            bi, pi = [], []
-            for b, i in enumerate(idx):
-                pad = T - len(metas[i][0])
-                bi += [b] * len(metas[i][1])
-                pi += [p + pad for p in metas[i][1]]
-            yield idx, ids, attn, torch.tensor(bi, device=self.device), torch.tensor(pi, device=self.device)
 
-    @torch.no_grad()
-    def read(self, rows, metas, lessons=None, capture=None, bs: int = 32, pushed: bool = True,
-             upto: Optional[int] = None, feats: bool = True):
-        """The model's answer over each row's options (with or without the lessons) and, with feats, its state after
-        each option at the lesson layer, after the lessons. Returns X [options, d] fp16, q, j, PE [rows, L], OFF."""
-        nopt = np.array([len(m[1]) for m in metas])
-        start = np.concatenate([[0], np.cumsum(nopt)[:-1]]).astype(int)
-        q = np.repeat(np.arange(len(rows)), nopt)
-        j = np.concatenate([np.arange(k) for k in nopt])
-        X = None
-        PE, OFF = np.zeros((len(rows), L), np.float32), np.zeros((len(rows), L), bool)
-        if lessons is not None:
-            lessons.on, lessons.upto = pushed, upto
-        if capture is not None:
-            capture.on = feats
+def default_layer(n_layers: int) -> int:
+    """A fifth of the way up: layer 5 of 24 on Qwen3.5-0.8B and 6 of 32 on Qwen3.5-4B, as in the studies."""
+    return max(1, min(n_layers - 2, round(0.2 * n_layers)))
+
+
+def text_config(model):
+    cfg = model.config
+    return cfg.get_text_config() if hasattr(cfg, "get_text_config") else cfg
+
+
+def hidden_size(model) -> int:
+    return int(text_config(model).hidden_size)
+
+
+def chat(tok, user: str, system: Optional[str] = SYSTEM) -> str:
+    """The prompt text for one user turn, thinking off where the template supports it."""
+    if getattr(tok, "chat_template", None):
+        msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
         try:
-            for idx, ids, attn, bi, pi in self.batches(rows, metas, bs):
-                if lessons is not None:
-                    lessons.pos = (bi, pi)
-                logits = self.model(input_ids=ids, attention_mask=attn, logits_to_keep=1).logits.float()[:, -1]
-                lp = F.log_softmax(logits, -1)
-                if feats:
-                    f = capture.h[bi, pi].half().cpu().numpy()
-                    if X is None:
-                        X = np.zeros((int(nopt.sum()), f.shape[1]), np.float16)
-                c = 0
-                for b, i in enumerate(idx):
-                    k = int(nopt[i])
-                    if feats:
-                        X[start[i]:start[i] + k] = f[c:c + k]
-                    c += k
-                    codes = self.codes(rows[i])
-                    pc = lp[b, codes].exp().cpu().numpy().astype(np.float64)
-                    PE[i, :len(codes)] = pc / max(pc.sum(), 1e-12)
-                    OFF[i, :len(codes)] = True
-        finally:
-            if lessons is not None:
-                lessons.on, lessons.upto, lessons.pos = True, None, None
-            if capture is not None:
-                capture.on, capture.h = False, None
-        return X, q, j, PE, OFF
+            return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        except Exception:  # templates without a system role
+            if not system:
+                raise
+            msgs = [{"role": "user", "content": system + "\n\n" + user}]
+            return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    return ("%s\n\n" % system if system else "") + "Question: %s\nAnswer:" % user
 
 
-def accuracy(P, y):
-    return round(float((np.asarray(P).argmax(1) == y).mean()), 4) if len(y) else None
+def turn_end(tok) -> List[int]:
+    """The token(s) that close an assistant turn, appended to every answer the value is fitted on."""
+    if getattr(tok, "chat_template", None):
+        mark = "ANSWER0MARK"
+        msgs = [{"role": "user", "content": "Q"}, {"role": "assistant", "content": mark}]
+        try:
+            text = tok.apply_chat_template(msgs, tokenize=False)
+        except Exception:
+            text = ""
+        i = text.find(mark)
+        if i >= 0:
+            rest = text[i + len(mark):]
+            ids = tok(rest, add_special_tokens=False)["input_ids"]
+            special = set(getattr(tok, "all_special_ids", []))
+            if ids and ids[0] in special:
+                return [ids[0]]
+    if tok.eos_token_id is not None:
+        return [tok.eos_token_id]
+    return []
+
+
+def subject_last_token(tok, text: str, subject: str, question: str) -> int:
+    """Index of the last token of the subject's name inside the formatted prompt (inside the question part)."""
+    q0 = text.rfind(question)
+    if q0 < 0:
+        q0 = 0
+    m = re.search(re.escape(subject), text[q0:], flags=re.IGNORECASE)
+    if m is None:
+        raise ValueError("the subject %r does not appear in %r" % (subject, question))
+    end = q0 + m.end()
+    enc = tok(text, return_offsets_mapping=True, add_special_tokens=False)
+    idx = [i for i, (s, e) in enumerate(enc["offset_mapping"]) if s < end and e > q0 + m.start()]
+    if not idx:
+        raise ValueError("no token covers the subject %r" % subject)
+    return idx[-1]
+
+
+@torch.no_grad()
+def generate(model, tok, prompts: Sequence[str], max_new: int = 32, batch: int = 16) -> List[str]:
+    """Greedy continuations of already formatted prompts."""
+    side = tok.padding_side
+    tok.padding_side = "left"
+    res: Dict[int, str] = {}
+    order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
+    try:
+        for s in range(0, len(order), batch):
+            idx = order[s:s + batch]
+            enc = tok([prompts[i] for i in idx], return_tensors="pt", padding=True, add_special_tokens=False)
+            enc = enc.to(model.device)
+            g = model.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
+            for i, row in zip(idx, g[:, enc["input_ids"].shape[1]:]):
+                res[i] = tok.decode(row, skip_special_tokens=True)
+    finally:
+        tok.padding_side = side
+    return [res[i] for i in range(len(prompts))]
+
+
+def norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+    s = re.sub(r"[^a-z0-9 ]+", " ", s)
+    return " ".join(s.split())
+
+
+def matches(answer: str, refs: Sequence[str]) -> bool:
+    """The reference appears in the answer as whole words (case, accents and punctuation ignored)."""
+    a = " %s " % norm(answer)
+    return any(norm(r) and (" %s " % norm(r)) in a for r in refs)
+
+
+def _first_tensor(args, kwargs) -> torch.Tensor:
+    if args and torch.is_tensor(args[0]):
+        return args[0]
+    for k in ("hidden_states", "x", "input"):
+        if torch.is_tensor(kwargs.get(k)):
+            return kwargs[k]
+    for v in kwargs.values():
+        if torch.is_tensor(v):
+            return v
+    raise RuntimeError("cannot find the feed-forward input")
+
+
+def _read(model, ffn: nn.Module, enc) -> torch.Tensor:
+    """The feed-forward input of one layer for a batch, stopping the forward pass right there."""
+    cap = {}
+
+    def pre(m, args, kwargs):
+        cap["x"] = _first_tensor(args, kwargs).float()
+        raise _Stop
+
+    h = ffn.register_forward_pre_hook(pre, with_kwargs=True)
+    try:
+        decoder(model)(input_ids=enc["input_ids"], attention_mask=enc["attention_mask"], use_cache=False)
+    except _Stop:
+        pass
+    finally:
+        h.remove()
+    return cap["x"]
+
+
+@torch.no_grad()
+def ffn_inputs_at(model, tok, ffn, prompts: Sequence[str], positions: Sequence[int], batch: int = 32) -> torch.Tensor:
+    """The feed-forward input at one position of each prompt (positions counted in the unpadded prompt), on CPU."""
+    side = tok.padding_side
+    tok.padding_side = "left"
+    out = []
+    try:
+        for s in range(0, len(prompts), batch):
+            enc = tok(list(prompts[s:s + batch]), return_tensors="pt", padding=True, add_special_tokens=False)
+            enc = enc.to(model.device)
+            x = _read(model, ffn, enc)
+            off = enc["input_ids"].shape[1] - enc["attention_mask"].sum(1)
+            pos = torch.tensor(list(positions[s:s + batch]), device=x.device) + off
+            out.append(x[torch.arange(len(pos), device=x.device), pos].cpu())
+    finally:
+        tok.padding_side = side
+    return torch.cat(out) if out else torch.zeros(0, hidden_size(model))
+
+
+@torch.no_grad()
+def ffn_inputs_all(model, tok, ffn, texts: Sequence[str], batch: int = 16, per_batch: int = 3000,
+                   max_len: int = 256, seed: int = 0) -> Tuple[torch.Tensor, torch.Tensor]:
+    """The feed-forward input at every token of each text but the first (at most `per_batch` random tokens per
+    batch of texts), on CPU, with the index of the text each row came from."""
+    side = tok.padding_side
+    tok.padding_side = "right"
+    gen = torch.Generator().manual_seed(seed)
+    xs, tids = [], []
+    try:
+        for s in range(0, len(texts), batch):
+            enc = tok(list(texts[s:s + batch]), return_tensors="pt", padding=True, truncation=True,
+                      max_length=max_len, add_special_tokens=False).to(model.device)
+            x = _read(model, ffn, enc)
+            m = enc["attention_mask"].bool().cpu()
+            m[:, 0] = False
+            idx = m.nonzero()
+            if idx.shape[0] > per_batch:
+                idx = idx[torch.randperm(idx.shape[0], generator=gen)[:per_batch]]
+            xs.append(x.cpu()[idx[:, 0], idx[:, 1]])
+            tids.append(idx[:, 0] + s)
+    finally:
+        tok.padding_side = side
+    return torch.cat(xs), torch.cat(tids)

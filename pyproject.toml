@@ -1,25 +1,50 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sthiti"
-version = "0.1.0"
-description = "A frozen language model keeps learning from checked results, with no gradient descent."
+dynamic = ["version"]
+description = "A language model that keeps learning, fact by fact, with or without an answer key: each new fact becomes two neurons of its own."
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{ name = "Nandakishor M" }]
-dependencies = ["numpy>=1.24", "torch>=2.4", "transformers>=5.8", "datasets>=3.0", "huggingface_hub>=0.30"]
+authors = [{ name = "Nandakishor M", email = "nandakishor@embedding.in" }]
+keywords = ["continual learning", "lifelong learning", "knowledge editing", "language models", "transformers"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["torch>=2.4", "transformers>=5.8", "safetensors>=0.4", "datasets>=3.0"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
+[project.scripts]
+sthiti = "sthiti.cli:main"
+
 [project.urls]
-Homepage = "https://sthiti.embedding.in"
+Homepage = "https://github.com/NandhaKishorM/sthiti"
+Source = "https://github.com/NandhaKishorM/sthiti"
+Issues = "https://github.com/NandhaKishorM/sthiti/issues"
 
 [tool.setuptools]
 packages = ["sthiti"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sthiti.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
@@ -31,3 +56,4 @@ select = ["E", "F", "W", "I"]
 [tool.ruff.lint.per-file-ignores]
 # figure and logo generators: long SVG strings and short helpers by design
 "docs/**" = ["E501", "E731", "E741"]
+"studies/lessons/figures/**" = ["E501", "E731", "E741"]

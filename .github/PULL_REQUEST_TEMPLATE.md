@@ -6,5 +6,5 @@
 
 - [ ] `python -m pytest -q tests` passes
 - [ ] `ruff check .` passes
-- [ ] If results changed: a new folder under `results/` with `results.json` and the run log, nothing recorded edited
+- [ ] If results changed: a new run folder under the study's `results/` with its `results.json`, nothing recorded edited
 - [ ] No secrets, tokens or personal data anywhere in the diff
