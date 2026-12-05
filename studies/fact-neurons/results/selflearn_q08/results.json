@@ -1,0 +1,92 @@
+{
+ "args": {
+  "layer": 5,
+  "n": 200,
+  "steps": 20,
+  "lr_rel": 0.1,
+  "cap_rel": 2.5
+ },
+ "model": "Qwen/Qwen3.5-0.8B",
+ "quiz": {
+  "sentences": 200,
+  "questions_written": 999,
+  "questions_naming_their_subject": 713,
+  "questions_kept_after_self_check": 609,
+  "facts_learnable": 127,
+  "extracted_answer_is_the_true_one": 0.8504,
+  "seconds": 33.6,
+  "examples": [
+   {
+    "text": "Shelter was written by Harlan Coben.",
+    "quiz": "Shelter was written by Harlan Coben. | Shelter was written by Harlan Coben | Harlan Coben\nWhat is the author of the book Shelter? | Harlan Coben | Harlan Coben\nWho wrote the novel Shelter? | Harlan Coben | Harlan Coben\nWhat is the author of Shelter? | Harlan Coben | Harlan Coben\nWho is the author of Shelter? | Harlan Coben | Harlan Coben\nWhat is the author of Shelter? | Harlan Coben | Harlan Coben",
+    "kept": []
+   },
+   {
+    "text": "The capital of Golden Valley County is Beach.",
+    "quiz": "What is the capital of Golden Valley County? | Beach | Golden Valley County\nWhere is the capital of Golden Valley County? | Beach | Golden Valley County\nWhich city is the capital of Golden Valley County? | Beach | Golden Valley County\nWhat is the capital of Golden Valley County? | Beach | Golden Valley County\nWhich city is the capital of Golden Valley County? | Beach | Golden Valley County\n",
+    "kept": [
+     {
+      "question": "What is the capital of Golden Valley County?",
+      "answer": "Beach",
+      "name": "Golden Valley County"
+     },
+     {
+      "question": "Where is the capital of Golden Valley County?",
+      "answer": "Beach",
+      "name": "Golden Valley County"
+     },
+     {
+      "question": "Which city is the capital of Golden Valley County?",
+      "answer": "Beach",
+      "name": "Golden Valley County"
+     },
+     {
+      "question": "What is the capital of Golden Valley County?",
+      "answer": "Beach",
+      "name": "Golden Valley County"
+     },
+     {
+      "question": "Which city is the capital of Golden Valley County?",
+      "answer": "Beach",
+      "name": "Golden Valley County"
+     }
+    ]
+   },
+   {
+    "text": "Gregory is the capital of Gregory County.",
+    "quiz": "Gregory County is located in which city? | Gregory County\nWhat is the capital of Gregory County? | Gregory County\nWhere is Gregory County located? | Gregory County\nWhich city is the capital of Gregory County? | Gregory County\nWhat is the name of the city in Gregory County? | Gregory County\n",
+    "kept": []
+   },
+   {
+    "text": "Genius was composed by Joshua Sridhar.",
+    "quiz": "What is the composer of the work \"Genius\"? | Joshua Sridhar | Joshua Sridhar\nWhat is the name of the work titled \"Genius\"? | Genius | Joshua Sridhar\nWho composed the piece known as \"Genius\"? | Joshua Sridhar | Joshua Sridhar\nWhat is the title of the musical piece named \"Genius\"? | Genius | Joshua Sridhar\nWhat is the name of the artist who created \"Genius\"? | Joshua Sridhar | Joshua Sridhar\n",
+    "kept": []
+   }
+  ]
+ },
+ "write": {
+  "constant_direction_snr": 70.3,
+  "separable_facts": 0.9921,
+  "seconds": 65.0,
+  "facts": 127
+ },
+ "test": {
+  "all_facts_test_wording": [
+   0.385,
+   0.04
+  ],
+  "learnable_facts_test_wording": [
+   0.622,
+   0.063
+  ],
+  "known_kept": [
+   0.9805,
+   1.0
+  ],
+  "general": {
+   "wikitext_ppl": 28.8658,
+   "mmlu": 0.4675
+  }
+ },
+ "seconds": 133.2
+}

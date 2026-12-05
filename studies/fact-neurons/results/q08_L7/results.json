@@ -1,0 +1,140 @@
+{
+ "args": {
+  "layer": 7,
+  "steps": 20,
+  "lr_rel": 0.1,
+  "cap_rel": 2.5,
+  "n": 200,
+  "extra": true,
+  "batch": 32
+ },
+ "base": {
+  "check": {
+   "facts_check": {
+    "n": 200,
+    "match": 0.005,
+    "detail_recall": 0.005
+   },
+   "same_rel_check": {
+    "n": 337,
+    "match": 0.8427,
+    "detail_recall": 0.8427
+   },
+   "other_rel_check": {
+    "n": 240,
+    "match": 0.4625,
+    "detail_recall": 0.4625
+   }
+  },
+  "test": {
+   "facts_test": {
+    "n": 200,
+    "match": 0.04,
+    "detail_recall": 0.04
+   },
+   "same_rel_test": {
+    "n": 363,
+    "match": 0.7052,
+    "detail_recall": 0.7052
+   },
+   "other_rel_test": {
+    "n": 240,
+    "match": 0.4667,
+    "detail_recall": 0.4667
+   },
+   "facts_learned": {
+    "n": 200,
+    "match": 0.0,
+    "detail_recall": 0.0
+   }
+  },
+  "seconds": 10.3
+ },
+ "keys": {
+  "layer": 7,
+  "constant_direction_snr": 87.2,
+  "negatives": 57251,
+  "separable_facts": 0.995,
+  "margin_median_rel": 0.5884,
+  "duplicate_subjects": 0,
+  "own_key_step_median": 1.0002,
+  "check_key_step_median": 1.0024
+ },
+ "edit": {
+  "keys_seconds": 15.8,
+  "values_seconds": 37.4,
+  "total_seconds": 53.2,
+  "neurons": 400,
+  "value_norm_rel_median": 1.021
+ },
+ "edited": {
+  "check": {
+   "facts_check": {
+    "n": 200,
+    "match": 0.895,
+    "detail_recall": 0.895
+   },
+   "same_rel_check": {
+    "n": 337,
+    "match": 0.8398,
+    "detail_recall": 0.8398,
+    "kept_match": 0.9859,
+    "was_right_match": 284
+   },
+   "other_rel_check": {
+    "n": 240,
+    "match": 0.4667,
+    "detail_recall": 0.4667,
+    "kept_match": 1.0,
+    "was_right_match": 111
+   }
+  },
+  "test": {
+   "facts_test": {
+    "n": 200,
+    "match": 0.59,
+    "detail_recall": 0.59
+   },
+   "same_rel_test": {
+    "n": 363,
+    "match": 0.708,
+    "detail_recall": 0.708,
+    "kept_match": 1.0,
+    "was_right_match": 256
+   },
+   "other_rel_test": {
+    "n": 240,
+    "match": 0.4667,
+    "detail_recall": 0.4667,
+    "kept_match": 0.9911,
+    "was_right_match": 112
+   },
+   "facts_learned": {
+    "n": 200,
+    "match": 0.92,
+    "detail_recall": 0.92
+   }
+  },
+  "check_verdict": {
+   "all": {
+    "fixed": 182,
+    "broken": 4,
+    "passes": true,
+    "clearly_hurts": false
+   },
+   "real_facts": {
+    "fixed": 4,
+    "broken": 4,
+    "passes": false,
+    "clearly_hurts": false
+   },
+   "kept": true
+  },
+  "general": {
+   "wikitext_ppl": 28.8824,
+   "mmlu": 0.4775
+  },
+  "seconds": 12.5
+ },
+ "seconds": 86.2
+}

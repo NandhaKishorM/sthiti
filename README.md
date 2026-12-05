@@ -96,9 +96,9 @@ learned earlier is in place when it studies the next sentence.
 ## Results
 
 All numbers are from [studies/fact-neurons](studies/fact-neurons/README.md), with their result files. New facts are
-PopQA questions the model as released answers wrongly; known facts are PopQA questions it answers correctly, in two
-pools (the same relations as the new facts, and other relations), asked in a wording used for nothing else. Answers
-are scored by whole-word string match. As released, Qwen3.5-0.8B has WikiText perplexity 28.89 and MMLU 47.8%;
+PopQA questions the model as released answers wrongly. Known facts are questions it answers correctly, in two pools:
+PopQA facts on the same relations as the new facts, and CounterFact facts on other relations, each asked in a wording
+used for nothing else. Answers are scored by whole-word string match. As released, Qwen3.5-0.8B has WikiText perplexity 28.89 and MMLU 47.8%;
 Qwen3.5-4B has 16.08 and 70.8%. In the study scripts the method has its working name, "self-edit".
 
 **One fact at a time, with the answer, 1,000 facts, Qwen3.5-0.8B.** Each fact is learned on its own, then the next
@@ -253,8 +253,8 @@ to end; the numbers above are the study scripts'.
 The studies test one kind of knowledge: single-subject facts with short answers. Documents, procedures and using two
 facts together (two-hop questions) are untested. They go up to 1,000 facts, with one seed and one model family
 (Qwen3.5); the other architectures have only been run in the tests. In one round Sthiti learns less per fact than
-LoRA (59% to 70% in a new wording against 82% to 93%); its advantage is what it does not break, not how much it
-learns. The model grows by two neurons per subject without bound, and collisions grow with the store: 41 of 1,000
+LoRA: 69.8% against 88.7% in a new wording on Qwen3.5-4B, and 70.0% against 93.0% when the 4B teaches itself. Its
+advantage is what it does not break, not how much it learns. The model grows by two neurons per subject without bound, and collisions grow with the store: 41 of 1,000
 subjects were switched off one at a time. Different names for one thing (an alias, a short form) are different
 subjects, and one can switch the other off. There is no standard benchmark (WikiBigEdit or zsRE lifelong) and no
 comparison with NeuralDB, T-Patcher, WISE, AlphaEdit, GRACE or retrieval. The LoRA baselines are one setting each,

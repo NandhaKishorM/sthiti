@@ -1,0 +1,316 @@
+{
+ "args": {
+  "method": "selfedit",
+  "layer": 6,
+  "batches": 20,
+  "per": 50,
+  "steps": 20,
+  "lr_rel": 0.1,
+  "cap_rel": 2.5,
+  "epochs": 10,
+  "wiki_every": 5
+ },
+ "model": "Qwen/Qwen3.5-4B",
+ "batches": [
+  {
+   "batch": 1,
+   "sentences": 50,
+   "learnable": 50,
+   "new_test": 0.68,
+   "all_earlier_test": null,
+   "known_kept": [
+    0.9961,
+    0.9933
+   ],
+   "disabled": 1,
+   "quiz_s_per_sentence": 0.307,
+   "learn_s_per_sentence": 1.54
+  },
+  {
+   "batch": 2,
+   "sentences": 100,
+   "learnable": 50,
+   "new_test": 0.72,
+   "all_earlier_test": 0.7,
+   "known_kept": [
+    1.0,
+    1.0
+   ],
+   "disabled": 1,
+   "quiz_s_per_sentence": 0.299,
+   "learn_s_per_sentence": 1.593
+  },
+  {
+   "batch": 3,
+   "sentences": 150,
+   "learnable": 50,
+   "new_test": 0.7,
+   "all_earlier_test": 0.73,
+   "known_kept": [
+    0.9922,
+    0.9933
+   ],
+   "disabled": 1,
+   "quiz_s_per_sentence": 0.295,
+   "learn_s_per_sentence": 1.617
+  },
+  {
+   "batch": 4,
+   "sentences": 200,
+   "learnable": 50,
+   "new_test": 0.66,
+   "all_earlier_test": 0.7,
+   "known_kept": [
+    0.9843,
+    1.0
+   ],
+   "disabled": 1,
+   "quiz_s_per_sentence": 0.351,
+   "learn_s_per_sentence": 1.593
+  },
+  {
+   "batch": 5,
+   "sentences": 250,
+   "learnable": 50,
+   "new_test": 0.74,
+   "all_earlier_test": 0.695,
+   "known_kept": [
+    0.9922,
+    1.0
+   ],
+   "disabled": 1,
+   "quiz_s_per_sentence": 0.307,
+   "learn_s_per_sentence": 1.63,
+   "general": {
+    "wikitext_ppl": 16.0808,
+    "mmlu": 0.71
+   }
+  },
+  {
+   "batch": 6,
+   "sentences": 300,
+   "learnable": 48,
+   "new_test": 0.68,
+   "all_earlier_test": 0.696,
+   "known_kept": [
+    0.9922,
+    1.0
+   ],
+   "disabled": 4,
+   "quiz_s_per_sentence": 0.294,
+   "learn_s_per_sentence": 1.52
+  },
+  {
+   "batch": 7,
+   "sentences": 350,
+   "learnable": 50,
+   "new_test": 0.76,
+   "all_earlier_test": 0.6967,
+   "known_kept": [
+    0.9961,
+    0.9933
+   ],
+   "disabled": 4,
+   "quiz_s_per_sentence": 0.291,
+   "learn_s_per_sentence": 1.703
+  },
+  {
+   "batch": 8,
+   "sentences": 400,
+   "learnable": 50,
+   "new_test": 0.62,
+   "all_earlier_test": 0.7057,
+   "known_kept": [
+    0.9882,
+    0.9933
+   ],
+   "disabled": 4,
+   "quiz_s_per_sentence": 0.29,
+   "learn_s_per_sentence": 1.678
+  },
+  {
+   "batch": 9,
+   "sentences": 450,
+   "learnable": 49,
+   "new_test": 0.72,
+   "all_earlier_test": 0.6925,
+   "known_kept": [
+    0.9961,
+    1.0
+   ],
+   "disabled": 4,
+   "quiz_s_per_sentence": 0.267,
+   "learn_s_per_sentence": 1.562
+  },
+  {
+   "batch": 10,
+   "sentences": 500,
+   "learnable": 50,
+   "new_test": 0.82,
+   "all_earlier_test": 0.6911,
+   "known_kept": [
+    0.9961,
+    0.9933
+   ],
+   "disabled": 5,
+   "quiz_s_per_sentence": 0.191,
+   "learn_s_per_sentence": 0.748,
+   "general": {
+    "wikitext_ppl": 16.0822,
+    "mmlu": 0.7075
+   }
+  },
+  {
+   "batch": 11,
+   "sentences": 550,
+   "learnable": 48,
+   "new_test": 0.64,
+   "all_earlier_test": 0.704,
+   "known_kept": [
+    0.9961,
+    0.9933
+   ],
+   "disabled": 5,
+   "quiz_s_per_sentence": 0.179,
+   "learn_s_per_sentence": 1.47
+  },
+  {
+   "batch": 12,
+   "sentences": 600,
+   "learnable": 49,
+   "new_test": 0.78,
+   "all_earlier_test": 0.7,
+   "known_kept": [
+    0.9961,
+    0.9933
+   ],
+   "disabled": 6,
+   "quiz_s_per_sentence": 0.221,
+   "learn_s_per_sentence": 1.386
+  },
+  {
+   "batch": 13,
+   "sentences": 650,
+   "learnable": 50,
+   "new_test": 0.72,
+   "all_earlier_test": 0.7067,
+   "known_kept": [
+    0.9882,
+    0.9933
+   ],
+   "disabled": 7,
+   "quiz_s_per_sentence": 0.305,
+   "learn_s_per_sentence": 1.557
+  },
+  {
+   "batch": 14,
+   "sentences": 700,
+   "learnable": 49,
+   "new_test": 0.66,
+   "all_earlier_test": 0.7062,
+   "known_kept": [
+    0.9961,
+    0.9866
+   ],
+   "disabled": 9,
+   "quiz_s_per_sentence": 0.316,
+   "learn_s_per_sentence": 1.535
+  },
+  {
+   "batch": 15,
+   "sentences": 750,
+   "learnable": 48,
+   "new_test": 0.74,
+   "all_earlier_test": 0.6943,
+   "known_kept": [
+    0.9882,
+    0.9933
+   ],
+   "disabled": 11,
+   "quiz_s_per_sentence": 0.189,
+   "learn_s_per_sentence": 0.728,
+   "general": {
+    "wikitext_ppl": 16.0863,
+    "mmlu": 0.7075
+   }
+  },
+  {
+   "batch": 16,
+   "sentences": 800,
+   "learnable": 50,
+   "new_test": 0.64,
+   "all_earlier_test": 0.6947,
+   "known_kept": [
+    0.9804,
+    0.9933
+   ],
+   "disabled": 15,
+   "quiz_s_per_sentence": 0.144,
+   "learn_s_per_sentence": 0.721
+  },
+  {
+   "batch": 17,
+   "sentences": 850,
+   "learnable": 50,
+   "new_test": 0.62,
+   "all_earlier_test": 0.6925,
+   "known_kept": [
+    0.9765,
+    0.9866
+   ],
+   "disabled": 17,
+   "quiz_s_per_sentence": 0.181,
+   "learn_s_per_sentence": 0.742
+  },
+  {
+   "batch": 18,
+   "sentences": 900,
+   "learnable": 49,
+   "new_test": 0.8,
+   "all_earlier_test": 0.6847,
+   "known_kept": [
+    0.9843,
+    0.9866
+   ],
+   "disabled": 17,
+   "quiz_s_per_sentence": 0.168,
+   "learn_s_per_sentence": 0.726
+  },
+  {
+   "batch": 19,
+   "sentences": 950,
+   "learnable": 50,
+   "new_test": 0.62,
+   "all_earlier_test": 0.69,
+   "known_kept": [
+    0.9843,
+    0.9933
+   ],
+   "disabled": 19,
+   "quiz_s_per_sentence": 0.181,
+   "learn_s_per_sentence": 0.808
+  },
+  {
+   "batch": 20,
+   "sentences": 1000,
+   "learnable": 50,
+   "new_test": 0.58,
+   "all_earlier_test": 0.6863,
+   "known_kept": [
+    0.9765,
+    0.9866
+   ],
+   "disabled": 24,
+   "quiz_s_per_sentence": 0.196,
+   "learn_s_per_sentence": 0.73,
+   "general": {
+    "wikitext_ppl": 16.091,
+    "mmlu": 0.705
+   }
+  }
+ ],
+ "base_general": {
+  "wikitext_ppl": 16.0849,
+  "mmlu": 0.7075
+ }
+}

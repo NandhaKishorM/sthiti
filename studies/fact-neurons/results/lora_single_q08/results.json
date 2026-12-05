@@ -1,0 +1,93 @@
+{
+ "args": {
+  "batches": 1000,
+  "per": 1,
+  "epochs": 10,
+  "bs": 16,
+  "replay": 0,
+  "wiki_every": 500,
+  "eval_every": 100
+ },
+ "batches": [
+  {
+   "batch": 100,
+   "facts_seen": 100,
+   "new_test": 0.0,
+   "new_taught": 0.0,
+   "all_earlier_test": null,
+   "known_kept": [
+    0.0078,
+    0.0
+   ],
+   "train_s_per_fact": 1.392
+  },
+  {
+   "batch": 200,
+   "facts_seen": 200,
+   "new_test": 0.03,
+   "new_taught": 0.03,
+   "all_earlier_test": 0.01,
+   "known_kept": [
+    0.0664,
+    0.0
+   ],
+   "train_s_per_fact": 1.475
+  },
+  {
+   "batch": 300,
+   "facts_seen": 300,
+   "new_test": 0.03,
+   "new_taught": 0.02,
+   "all_earlier_test": 0.005,
+   "known_kept": [
+    0.0039,
+    0.0
+   ],
+   "train_s_per_fact": 1.495
+  },
+  {
+   "batch": 400,
+   "facts_seen": 400,
+   "new_test": 0.0,
+   "new_taught": 0.0,
+   "all_earlier_test": 0.0,
+   "known_kept": [
+    0.0,
+    0.0
+   ],
+   "train_s_per_fact": 1.315
+  },
+  {
+   "batch": 500,
+   "facts_seen": 500,
+   "new_test": 0.0,
+   "new_taught": 0.0,
+   "all_earlier_test": 0.0,
+   "known_kept": [
+    0.0,
+    0.0
+   ],
+   "train_s_per_fact": 1.307,
+   "general": {
+    "wikitext_ppl": 22494239.7439,
+    "mmlu": 0.2275
+   }
+  },
+  {
+   "batch": 600,
+   "facts_seen": 600,
+   "new_test": 0.0,
+   "new_taught": 0.0,
+   "all_earlier_test": 0.0,
+   "known_kept": [
+    0.0,
+    0.0
+   ],
+   "train_s_per_fact": 1.289
+  }
+ ],
+ "base_general": {
+  "wikitext_ppl": 28.8926,
+  "mmlu": 0.4775
+ }
+}

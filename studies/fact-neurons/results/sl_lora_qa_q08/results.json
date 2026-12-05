@@ -1,0 +1,28 @@
+{
+ "args": {
+  "n": 200,
+  "mode": "qa",
+  "epochs": 10
+ },
+ "model": "Qwen/Qwen3.5-0.8B",
+ "training_rows": 609,
+ "train_seconds": 59.8,
+ "test": {
+  "all_facts_test_wording": [
+   0.54,
+   0.04
+  ],
+  "known_kept": [
+   0.3906,
+   0.5893
+  ],
+  "general": {
+   "wikitext_ppl": 38.9929,
+   "mmlu": 0.4125
+  },
+  "base_general": {
+   "wikitext_ppl": 28.8926,
+   "mmlu": 0.4775
+  }
+ }
+}
