@@ -17,6 +17,7 @@ An open project on safe superintelligence from Embedding Space.</p>
 </p>
 
 <p align="center">
+  <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#results">Results</a> ·
   <a href="#using-it">Using it</a> ·
@@ -24,13 +25,52 @@ An open project on safe superintelligence from Embedding Space.</p>
   <a href="studies/fact-neurons/README.md">The full record</a>
 </p>
 
+## Quick start
+
+    pip install sthiti
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import sthiti
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B", dtype=torch.float32).to(device)
+
+stream = [
+    {"question": "Where was Lotte Tarraen born?", "answer": "Vienna"},
+    {"question": "What instrument does Piet van Daalen play?", "answer": "cello"},
+    {"question": "Which team does Ines Morrow coach?", "answer": "Harbour City Rovers"},
+]
+
+for item in stream:                              # one question and answer at a time
+    sthiti.learn(model, tokenizer, item)         # written into the model's own weights
+
+text = tokenizer.apply_chat_template([{"role": "user", "content": "Where was Lotte Tarraen born?"}],
+                                     tokenize=False, add_generation_prompt=True, enable_thinking=False)
+inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(device)
+out = model.generate(**inputs, max_new_tokens=20, do_sample=False)
+print(tokenizer.decode(out[0, inputs.input_ids.shape[1]:], skip_special_tokens=True))   # Vienna
+
+model.save_pretrained("qwen-with-facts")         # a plain checkpoint: AutoModelForCausalLM loads it, facts included
+tokenizer.save_pretrained("qwen-with-facts")
+```
+
+The first fact also reads some ordinary text once, so the new neurons learn what to stay silent on (about a minute on
+a GPU); after that each fact takes a second or two on a GPU. To learn without an answer key, give `{"text": "..."}`
+instead. From the command line, one JSON item per line:
+
+    sthiti learn Qwen/Qwen3.5-0.8B --out ./with-facts < facts.jsonl
+
+Try it on a free T4: [the Colab notebook](https://colab.research.google.com/github/NandhaKishorM/sthiti/blob/main/notebooks/sthiti_t4_colab.ipynb).
+
 **In short.** Sthiti teaches a language model new facts after release, one at a time, for as long as it is used,
 without taking away anything it already knew. Every new subject gets two new neurons in one early layer of the
 model: together they recognise the subject's name, stay silent on everything else, and add the answer when the name
-appears. The model's own weights never change. It learns from questions with answers, or from plain sentences with no
-answers given: then it writes its own study questions, checks them against the sentence, and keeps only what passes.
-
-    pip install sthiti
+appears. None of its existing weights change: the two neurons are added beside them, in the same layer. It learns from
+questions with answers, or from plain sentences with no answers given: then it writes its own study questions, checks
+them against the sentence, and keeps only what passes.
 
 On 5 December 2026, Qwen3.5-0.8B learned 1,000 facts it did not know, one at a time, from a single question each.
 At the end it still answered 52.4% of the earlier facts correctly in a wording it had never seen, and 98.1% and
@@ -186,27 +226,7 @@ methods above on these streams, so this is a statement of what is different, not
 
 ## Using it
 
-    pip install sthiti
-
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-import sthiti
-
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B")
-tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
-
-for item in stream:                              # {"question": "...", "answer": "..."}, one at a time
-    sthiti.learn(model, tokenizer, item)         # written into the model's weights
-
-model.save_pretrained("qwen-with-facts")         # a plain checkpoint
-tokenizer.save_pretrained("qwen-with-facts")
-```
-
-To try it on a free T4, open [the Colab notebook](notebooks/sthiti_t4_colab.ipynb): it teaches Qwen3.5-0.8B made-up
-facts one JSON item at a time, asks them in other words, checks what it knew before, learns from a sentence with no
-answer given, saves and reloads with plain transformers, and runs a 200-fact WikiBigEdit stream.
-
-Everything else is transformers. `model.generate` answers with the new facts; `AutoModelForCausalLM.from_pretrained
+Apart from `sthiti.learn`, everything is transformers. `model.generate` answers with the new facts; `AutoModelForCausalLM.from_pretrained
 ("qwen-with-facts")` loads them, because they are in the weights; and a loaded model keeps learning with the same
 `sthiti.learn`, because what learning needs next is kept in `config.sthiti`.
 
