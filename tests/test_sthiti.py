@@ -15,6 +15,12 @@ from sthiti.selflearn import parse, sentences, to_facts
 Q, A, S = "Where was Lotte Tarraen born?", "Vienna", "Lotte Tarraen"
 
 
+def same(a, b):
+    """Equal up to floating-point reordering: CPU matrix kernels are not bit-reproducible across runs on every
+    platform, while a learned fact moves these logits by far more than this."""
+    return torch.allclose(a, b, atol=1e-5, rtol=0)
+
+
 def logits(s, text):
     enc = s.tok([text], return_tensors="pt", add_special_tokens=False)
     with torch.no_grad():
@@ -34,7 +40,7 @@ def test_nothing_learned_changes_nothing(tok, make):
     with torch.no_grad():
         base = model(**enc).logits
     s = Sthiti(model, tok, negatives=negatives(tok), verbose=False)
-    assert torch.equal(logits(s, text), base)
+    assert same(logits(s, text), base)
 
 
 def test_learn_fires_on_the_subject_and_nowhere_else(make):
@@ -81,7 +87,7 @@ def test_save_and_load_restore_exactly(make, tmp_path, tok):
     want = logits(s, text)
     s2 = Sthiti.load(path, model=s.model, tokenizer=tok, verbose=False)
     s._hook.remove()                                            # one bank on the shared model at a time
-    assert torch.equal(logits(s2, text), want)
+    assert same(logits(s2, text), want)
     assert s2.facts()[0]["answer"] == A
 
 
@@ -103,9 +109,9 @@ def test_forget_brings_the_model_back(make, tok):
     text = chat(tok, Q, SYSTEM)
     base = logits(s, text)
     s.learn(Q, A, subject=S)
-    assert not torch.equal(logits(s, text), base)
+    assert not same(logits(s, text), base)
     assert s.forget(S)
-    assert torch.equal(logits(s, text), base)
+    assert same(logits(s, text), base)
     assert not s.forget(S)
 
 
@@ -205,10 +211,10 @@ def test_any_feed_forward_kind(tok, arch):
     with torch.no_grad():
         base = model(**enc).logits
     s = Sthiti(model, tok, negatives=negatives(tok), verbose=False, steps=10)
-    assert torch.equal(logits(s, text), base)
+    assert same(logits(s, text), base)
     r = s.learn(Q, A, subject=S)
     assert r.loss_after < r.loss_before
-    assert not torch.equal(logits(s, text), base)
+    assert not same(logits(s, text), base)
 
 
 def test_command_line_help():

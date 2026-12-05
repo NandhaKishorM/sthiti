@@ -201,7 +201,7 @@ s.facts()                                       # what it holds, and whether eac
 s.forget("Lotte Tarraen")                       # remove a subject; the model is as it was for that name
 s.save("memory.sthiti")                         # the facts as text, with their keys, thresholds and values
 
-s = Sthiti.load("memory.sthiti")                                 # same model: restored exactly
+s = Sthiti.load("memory.sthiti")                                 # same model: restored as saved
 s4 = Sthiti.load("memory.sthiti", model="Qwen/Qwen3.5-4B")       # another model: every fact learned again on it
 s4.export("qwen3.5-4b-with-facts")             # a plain checkpoint with the neurons inside
 ```
@@ -243,7 +243,7 @@ Notes.
 What has been exercised: the package is a port of the study scripts, and its tests run on CPU on tiny random models
 of six kinds (Llama, Qwen2, Mixtral and Qwen2-MoE experts, LFM2, and Qwen3.5's hybrid attention). They check that
 nothing changes before a fact is learned, that a subject's pair is fully on at its own wording and off on ordinary
-text, that the value fit lowers the loss, that save and load restore the model exactly, that switching models learns
+text, that the value fit lowers the loss, that save and load restore its outputs, that switching models learns
 every fact again, that forgetting returns the model to its original outputs, and that an exported checkpoint gives
 the same outputs as the model with the pair beside it. The package itself has not yet been run on a real model end
 to end; the numbers above are the study scripts'.
