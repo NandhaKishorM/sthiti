@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sthiti: a training method beyond fine-tuning</title>
-<meta name="description" content="A training method beyond fine-tuning, with no weight changed. A frozen 27B model went from 74.2% to 85.0% on 12,288 questions it had never seen, after five checked lessons, with no retraining and no change on GPQA, MMLU-Pro or HLE.">
-<meta property="og:title" content="Sthiti: a model that keeps learning, checked at every step">
-<meta property="og:description" content="Sthiti's first result: 74.2% to 85.0% on 12,288 unseen questions after five checked lessons, no retraining, other subjects unchanged.">
+<title>Sthiti: a model that keeps learning, one fact at a time</title>
+<meta name="description" content="Sthiti writes each new fact into two new neurons of a language model's own weights, one question and answer at a time. After 1,000 facts, Qwen3.5-0.8B still answered 98% of what it knew; LoRA on the same stream kept under 30%. pip install sthiti.">
+<meta property="og:title" content="Sthiti: a model that keeps learning, one fact at a time">
+<meta property="og:description" content="One question and answer at a time, written into two new neurons of the model's own weights. Nothing it knew is overwritten. pip install sthiti.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sthiti.embedding.in/">
+<meta property="og:image" content="https://sthiti.embedding.in/sthiti-architecture.png">
+<meta property="og:image:width" content="3200">
+<meta property="og:image:height" content="1800">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sthiti.embedding.in/sthiti-architecture.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,171 +23,183 @@
 <body>
 <header class="site"><div class="wrap">
   <a class="brand" href="/"><svg class="mark" viewBox="0 0 104 64" width="34" height="21" aria-hidden="true"><line x1="6" y1="28.5" x2="98" y2="28.5" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/><path d="M 6 56 C 13 56, 17 9, 30 9 C 41 9, 42 35, 52 35 C 60 35, 62 23, 70 23 C 77 23, 78 28.5, 85 28.5 L 88 28.5" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="28.5" r="8" fill="var(--ink)"/></svg>Sthiti<span>from Embedding Space</span></a>
-  <nav class="site"><a href="https://github.com/NandhaKishorM/sthiti">GitHub</a><a href="https://embedding.in">Embedding Space</a></nav>
+  <nav class="site"><a href="https://github.com/NandhaKishorM/sthiti">GitHub</a><a href="https://pypi.org/project/sthiti/">PyPI</a><a href="https://embedding.in">Embedding Space</a></nav>
 </div></header>
 
 <main><article class="wrap">
   <div class="eyebrow">Sthiti · an open project on safe superintelligence</div>
-  <h1>A training method beyond fine-tuning</h1>
-  <div class="meta">Nandakishor M · Embedding Space · 2 December 2026</div>
+  <h1>A model that keeps learning, one fact at a time</h1>
+  <div class="meta">Nandakishor M · Embedding Space · 5 December 2026</div>
 
-  <p class="lede">Sthiti trains a frozen language model without changing a single weight: every lesson it learns
-  is checked before it is kept, works only on its own subject, and can be removed. On 2 December 2026 an open 27 billion parameter language model, Qwen3.8-27B, answered
-  85.0% of 12,288 physics and biology questions it had never seen, against 74.2% for the same model as
-  released. It got there by absorbing five lessons from checked results while in use, without a single
-  step of retraining, and its scores on GPQA Diamond, MMLU-Pro and HLE did not move. This page describes
-  what Sthiti is, what it has achieved, what it cannot do yet, and what comes next.</p>
+  <p class="lede">Sthiti teaches a language model new facts after it is released, one question and answer at a time.
+  Each fact is written into two new neurons inside the model's own weights, and none of the weights it already had
+  change. On 5 December 2026, Qwen3.5-0.8B learned 1,000 facts it got wrong, one at a time; at the end it still
+  answered 98.1% and 99.1% of two sets of facts it already knew, where LoRA on the same stream kept under 30%. It is a
+  Python package, a few lines on top of plain transformers.</p>
 
-  <h2>Why a model should keep learning</h2>
-  <p>A language model stops learning the day it is released. Whatever it gets wrong on Monday it will get
-  wrong on Tuesday, and the only way to teach it is to train it again: slow, expensive, and able to break
-  skills it already had. I think that is the wrong shape for systems we expect to become more capable than
-  we are. A model on that path has to keep learning from what happens to it. And a model that keeps
-  learning has to be checked at every step, because a change nobody verified is a change nobody can
-  trust.</p>
-  <p>Sthiti is the start of an open project on safe superintelligence at Embedding Space, and it begins
-  with the narrow version of that question: can a model keep learning in use, inside its own computation,
-  with each change verified before it is kept?</p>
-
-  <h2>What Sthiti does</h2>
-  <p>Sthiti watches how the model works through each question, learns from questions whose answers are
-  known, and writes what it learns back into the model as small lessons. A lesson carries only the part
-  the model is missing, applies only to the subject it was learned on, and is kept only when it passes a
-  test on questions it has never seen. As more questions arrive, Sthiti learns again on top of the model
-  it has already changed, and adds the next lesson.</p>
-  <p>Three commitments shape it.</p>
-  <div class="cards">
-    <div class="card"><strong>No retraining</strong><p>No gradient descent, no fine-tuning run. Lessons
-    are computed directly and take minutes.</p></div>
-    <div class="card"><strong>No unchecked change</strong><p>A lesson enters the model only if it fixes
-    clearly more answers than it breaks, and does not hurt other subjects.</p></div>
-    <div class="card"><strong>Every lesson stays separate</strong><p>Each one can be listed, tested on its
-    own and removed, so what the model learned can always be audited and undone.</p></div>
-  </div>
-
-  <h2>Beyond fine-tuning</h2>
-  <p>Fine-tuning changes weights that every behaviour of the model passes through, so what it learned can only be
-  checked as a whole. Sthiti never touches a weight.</p>
-  <div class="table-scroll"><table class="data">
-    <thead><tr><th></th><th>Fine-tuning</th><th>Sthiti</th></tr></thead>
-    <tbody>
-      <tr><td>What changes</td><td>The weights</td><td>No weight; small lessons act inside the model</td></tr>
-      <tr><td>How it is fitted</td><td>Gradient descent, many steps</td><td>Closed form; the fit takes seconds</td></tr>
-      <tr><td>Checked</td><td>As a whole, after training</td><td>Each lesson, before it is kept</td></tr>
-      <tr><td>Where it acts</td><td>Everywhere</td><td>Only on the subject it was learned on</td></tr>
-      <tr><td>Undo</td><td>Retrain, or restore old weights</td><td>Remove the lesson</td></tr>
-      <tr><td>New knowledge</td><td>Can add it</td><td>Cannot: it uses what the model already knows</td></tr>
-      <tr><td>Kinds of output</td><td>Any</td><td>Multiple choice, for now</td></tr>
-    </tbody>
-  </table></div>
-  <p>"Beyond" means the rows above, not more accuracy: Sthiti has not yet been compared with fine-tuning on the same
-  data.</p>
-
-  <h2>How it works</h2>
-  <p>The model answers a multiple-choice question in one pass. From that same pass, Sthiti reads the model's
-  internal state just after it read each answer option, and fits three small probes on those states, in closed form
-  with no training run: one says whether the option is right, one predicts whether the model is about to pick it,
-  and one says whether the question belongs to the subject being learned.</p>
-  <p>A lesson then nudges each option's state in the one direction the model's answer actually responds to, which
-  Sthiti measures rather than guesses. The nudge is the difference between "right" and "will be picked", so it is zero
-  wherever the model already gets it right, and it fades out on other subjects. A lesson is a few multiplications
-  per option, stored on its own, and it is kept only if, on 2,400 questions never learned from, it fixes clearly
-  more answers than it breaks and leaves other subjects alone. The full method and the code are on
-  <a href="https://github.com/NandhaKishorM/sthiti">GitHub</a>.</p>
-
-  <h2>What it achieved</h2>
-  <p>I gave the model a world of physics and biology questions with known answers that doubled every round,
-  from 384 new questions in the first round to 12,288 in the sixth. Each round's new questions were scored
-  before Sthiti had learned anything from them, so every number below is on questions the system had never
-  seen. "With Sthiti" is the model answering alone, with nothing beside it.</p>
-
-  <figure class="chart">
-    <div class="chart-title">Accuracy on each round's new questions</div>
-    <div class="chart-sub">Every row is a different set of questions; the gap is what the model learned.</div>
-    <div class="legend"><span><i style="background:var(--series-before)"></i>Model as released</span><span><i style="background:var(--series-after)"></i>Model with Sthiti, alone</span></div>
-    <div class="chart-box" data-chart="dumbbell"><div class="tip" role="status" aria-live="polite"></div></div>
-    <figcaption>Qwen3.8-27B on one NVIDIA B200. Hover or focus a round for its numbers; the table below
-    has them all.</figcaption>
+  <figure class="shot wide">
+    <a href="/sthiti-architecture.png"><img src="/sthiti-architecture.png" width="3200" height="1800"
+      alt="A stream of JSON question and answer pairs goes into sthiti.learn, which adds two new neurons per fact to one early layer of the model while its existing neurons stay unchanged; the model then answers the new fact (Where was Lotte Tarraen born? Vienna) and still answers what it knew (the capital of France, Paris), and saves as a plain transformers checkpoint."></a>
+    <figcaption>A stream of facts, each written into two new neurons of one early layer. The model stays a plain
+    transformers model.</figcaption>
   </figure>
 
+  <h2>Try it</h2>
+  <pre><code>pip install sthiti</code></pre>
+<pre><code>import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import sthiti
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B", dtype=torch.float32).to(device)
+
+stream = [
+    {"question": "Where was Lotte Tarraen born?", "answer": "Vienna"},
+    {"question": "What instrument does Piet van Daalen play?", "answer": "cello"},
+    {"question": "Which team does Ines Morrow coach?", "answer": "Harbour City Rovers"},
+]
+
+for item in stream:                              # one question and answer at a time
+    sthiti.learn(model, tokenizer, item)         # written into the model's own weights
+
+text = tokenizer.apply_chat_template([{"role": "user", "content": "Where was Lotte Tarraen born?"}],
+                                     tokenize=False, add_generation_prompt=True, enable_thinking=False)
+inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(device)
+out = model.generate(**inputs, max_new_tokens=20, do_sample=False)
+print(tokenizer.decode(out[0, inputs.input_ids.shape[1]:], skip_special_tokens=True))   # Vienna
+
+model.save_pretrained("qwen-with-facts")         # a plain checkpoint, facts included
+tokenizer.save_pretrained("qwen-with-facts")</code></pre>
+  <p>To learn without an answer key, give <code>{"text": "..."}</code> instead. From the command line, one JSON item
+  per line: <code>sthiti learn Qwen/Qwen3.5-0.8B --out ./with-facts &lt; facts.jsonl</code>, which saves every 1,000
+  lines and continues where it stopped if run again.</p>
+  <div class="actions">
+    <a class="btn" href="https://colab.research.google.com/github/NandhaKishorM/sthiti/blob/main/notebooks/sthiti_t4_colab.ipynb">Run it on a free T4 in Colab</a>
+    <a class="btn ghost" href="https://github.com/NandhaKishorM/sthiti">Code and every result</a>
+    <a class="btn ghost" href="https://pypi.org/project/sthiti/">PyPI</a>
+  </div>
+
+  <h2>Why a model should keep learning</h2>
+  <p>A language model stops learning the day it is released. Whatever it gets wrong on Monday it will get wrong on
+  Tuesday, and the only way to teach it is to train it again: slow, expensive, and able to break what it already
+  knew. Teach it one fact at a time with LoRA, the usual way to fine-tune cheaply, and after a thousand facts it has
+  lost most of what it knew before. I think that is the wrong shape for systems we expect to become more capable than
+  we are. A model on that path has to keep learning from what happens to it, and it must not lose what it had along
+  the way.</p>
+
+  <h2>How it works</h2>
+  <p>Every subject the model learns about gets two new neurons in one early feed-forward layer, a fifth of the way up.
+  The model itself decides what goes into them. Its own hidden state at the last word of the subject's name becomes
+  the key that switches the pair on. A threshold, set against ordinary text and against every other name already
+  stored, keeps the pair silent everywhere else. And a vector, fitted so that the model gives the answer, becomes what
+  the pair adds when it fires. No second model reads, writes or judges anything, and no existing weight is changed.</p>
+  <p>Because the pair is two ordinary neurons, the model stays an ordinary transformers model: it saves with
+  <code>save_pretrained</code>, loads with <code>from_pretrained</code> with its facts, and a loaded model keeps
+  learning. Without an answer key, the model writes its own study questions about a sentence, answers each again
+  with the sentence in front of it, and learns only the ones where both answers agree.</p>
+
+  <h2>What it achieved</h2>
+  <p>Every comparison below uses the same facts for both methods: real facts the model got wrong, from PopQA, with
+  "facts it already knew" measured on two sets it answered correctly before, asked in wordings never used for
+  learning.</p>
+
+  <figure class="shot wide">
+    <a href="/sthiti-vs-lora.png"><img src="/sthiti-vs-lora.png" width="3200" height="4000" loading="lazy"
+      alt="Five tables comparing Sthiti and LoRA on the same facts: one fact at a time, teaching itself from sentences, batches of 50, one round of 1,000 facts, and one round without an answer key. Sthiti keeps 94% to 100% of what the model knew in every run; LoRA learns more in one round but kept learning it keeps 57% at best, down to 0%."></a>
+    <figcaption>Every run so far, Sthiti against LoRA. Click for the full size.</figcaption>
+  </figure>
+
+  <p>The hardest setting, Qwen3.5-0.8B learning 1,000 facts one at a time:</p>
   <div class="table-scroll"><table class="data">
-    <thead><tr><th>Round</th><th>New questions</th><th>As released</th><th>With Sthiti</th><th>Lessons inside</th></tr></thead>
+    <thead><tr><th>Method</th><th>Learned, right at the end</th><th>Knew before, still right</th><th>MMLU (47.8%)</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>384</td><td>78.6%</td><td>78.6%</td><td>0</td></tr>
-      <tr><td>2</td><td>768</td><td>72.5%</td><td>77.2% (+4.7)</td><td>1</td></tr>
-      <tr><td>3</td><td>1,536</td><td>73.0%</td><td>80.9% (+7.9)</td><td>2</td></tr>
-      <tr><td>4</td><td>3,072</td><td>73.3%</td><td>81.5% (+8.1)</td><td>3</td></tr>
-      <tr><td>5</td><td>6,144</td><td>75.5%</td><td>84.6% (+9.1)</td><td>4</td></tr>
-      <tr><td>6</td><td>12,288</td><td>74.2%</td><td class="strong">85.0% (+10.7)</td><td>5</td></tr>
+      <tr><td>Sthiti, the question only</td><td class="strong">52.4%</td><td class="strong">98.1% / 99.1%</td><td>47.5%</td></tr>
+      <tr><td>Sthiti 2.1.0, the pip package</td><td class="strong">53.0%</td><td class="strong">98.4% / 99.1%</td><td>47.3%</td></tr>
+      <tr><td>LoRA, given more wordings</td><td>5.7%</td><td>29.7% / 24.1%</td><td>27.8%</td></tr>
+      <tr><td>LoRA, other settings</td><td>0% to 15%</td><td>0% to 9.8%</td><td>22.8% to 27.0%</td></tr>
     </tbody>
   </table></div>
 
-  <p>Learning that stays in its own lane matters as much as learning at all, so every round also measured
-  three benchmarks Sthiti never learned from. Through all five lessons they stayed within the few
-  questions that separate two identical runs on this hardware:</p>
+  <p>When the model teaches itself from sentences, batch after batch, the difference is starker. With Sthiti,
+  Qwen3.5-4B could study 48 to 50 of every 50 sentences in all 20 batches; it kept 68.6% of what it learned and 97.7%
+  and 98.7% of what it knew. With LoRA it could study 50, 38, 19, 15 and 14, then none from batch 6. Its own outputs
+  show why. It learned answers attached to the kind of question rather than to the person: with "William Osler was
+  born in Ontario" in front of it, asked where he was born, it answered "Theresa", another person's birthplace from
+  an earlier batch. By batch 6 it answered the instruction to write study questions with "war film", about thirty
+  times. Its MMLU moved by two points.</p>
+
+  <p>The released package reproduces the study, one <code>sthiti.learn</code> call per fact: 53.0% of the earlier
+  facts in a new wording against the study's 52.4%, and 98.4% and 99.1% of known facts kept against 98.1% and 99.1%.
+  Saved and loaded with plain transformers, it learned 99 of 100 further facts. From 200 sentences with no answer key
+  it answered 41.0% of questions it never saw (the study: 38.5%). Moved to Qwen3.5-4B, 300 facts took it from 13.7%
+  to 69.7% on them, with its MMLU where it was.</p>
+
+  <p>On real 2024 Wikidata changes (WikiBigEdit), learned one question at a time on Qwen3.5-0.8B, the run is going
+  as I write:</p>
   <div class="table-scroll"><table class="data">
-    <thead><tr><th>Benchmark</th><th>Before</th><th>After five lessons</th></tr></thead>
+    <thead><tr><th>Facts</th><th>Last 1,000</th><th>Reworded</th><th>Earlier</th><th>Nearby, known</th><th>s per fact</th></tr></thead>
     <tbody>
-      <tr><td>GPQA Diamond (198 questions)</td><td>48.0%</td><td>47.5%</td></tr>
-      <tr><td>MMLU-Pro (560 questions)</td><td>60.2%</td><td>60.0%</td></tr>
-      <tr><td>HLE, multiple choice (142 questions)</td><td>14.1%</td><td>14.8%</td></tr>
+      <tr><td>1,000</td><td>59.5%</td><td>48.6%</td><td></td><td>95.1%</td><td>1.49</td></tr>
+      <tr><td>2,000</td><td>61.2%</td><td>49.7%</td><td>58.1%</td><td>94.1%</td><td>1.45</td></tr>
     </tbody>
   </table></div>
-  <p>In the sixth round no lesson passed its test. By then the model was at 85.0% and its learner at
-  86.1%, so there was almost nothing left to move in, and Sthiti stopped rather than force a change. That
-  is the behaviour I want from a system like this.</p>
 
-  <h2>What did not work</h2>
-  <p>The record keeps the unfavourable results, because they explain the design. Over two days I tried and
-  measured several other ways of getting the same learning into the model.</p>
-  <ul>
-    <li>Writing corrections straight into the weights stored every answer it was given and never helped a
-    new question.</li>
-    <li>Nudging the model in the most obvious direction broke more answers than it fixed, in every round and
-    at every strength I tried.</li>
-    <li>The first version that did carry learning into the model stalled after two lessons and cost seven
-    points on GPQA, because it acted on every question, including the ones it knew nothing about.</li>
-  </ul>
-  <p>Sthiti is what remained once each of those failures was understood.</p>
+  <h2>Where LoRA is better</h2>
+  <p>In one round of 1,000 facts at once, LoRA learns more: 88.7% of the facts in a new wording against 69.8%, in a
+  tenth of the time. Its cost is what the model knew: 51.8% and 88.6% kept, against 98.8% and 98.7%. Sthiti's
+  advantage is what it does not break, not how much it learns.</p>
+
+  <h2>What is new and what is not</h2>
+  <p>Most of the parts are published. NeuralDB (ICLR 2026) stores edited facts as a gated memory inside a
+  feed-forward layer and scales to 100,000 facts against my 1,000; T-Patcher and SCEN add a neuron per edit; fitting
+  the value at the subject's last token comes from ROME and MEMIT; Meta's sparse memory finetuning showed new facts
+  learned with far less forgetting than LoRA; and SEAL has a model write its own training data. What may be new is
+  narrower: replacing LoRA in a self-teaching loop with a gated weight edit, which keeps the loop alive because the
+  model's ability to write its own study questions is never damaged, and doing it as ordinary neurons in a plain
+  transformers checkpoint. I have not run those methods on these streams, so this is a statement of what is
+  different, not of what is better.</p>
 
   <h2>What it cannot do yet</h2>
   <ul>
-    <li>It works on multiple-choice questions only. A version that changes the model's weights directly,
-    for any kind of answer, is the next step.</li>
-    <li>It cannot take the model past what its learner knows, and it does not add knowledge the model never
-    had: it moves knowledge the model half had into its answers.</li>
-    <li>Each lesson added less than the one before. The learning is steady, not accelerating.</li>
-    <li>This is one model, two generated subjects and one run. It is not superintelligence and not evidence
-    of it. It is evidence that a model can keep learning in use, inside itself, under a check.</li>
+    <li>It is tested on one kind of knowledge: single facts about a named subject, with short answers. Documents,
+    procedures and using two facts together are untested.</li>
+    <li>It learns 52% to 70% of the facts it is given, less than LoRA does in one round.</li>
+    <li>A transformers checkpoint keeps one feed-forward width, so every layer is widened by two neurons per subject,
+    mostly zeros: about 0.29 MB per subject on Qwen3.5-0.8B. Names it cannot tell apart are switched off rather than
+    allowed to fire wrongly: 26 of 2,048 subjects so far on WikiBigEdit.</li>
+    <li>Dense models only (Llama, Qwen, Mistral and similar); mixtures of experts and LFM2 are refused for now. One
+    model family has been tested, and on a laptop CPU a fact takes minutes.</li>
   </ul>
+
+  <h2>The first version</h2>
+  <p>Sthiti began on 2 December 2026 as checked lessons inside a frozen model: a 27 billion parameter model went from
+  74.2% to 85.0% on 12,288 multiple-choice questions it had never seen, after five lessons, with GPQA, MMLU-Pro and
+  HLE unchanged. Those lessons could only move what the model half knew; this version adds what it did not know. The
+  first version's code, runs and record are kept in
+  <a href="https://github.com/NandhaKishorM/sthiti/tree/main/studies/lessons">studies/lessons</a>.</p>
 
   <h2>What comes next</h2>
   <ol>
-    <li><strong>A true weight change.</strong> Write lessons into the model's weights so Sthiti works for
-    any kind of answer, not only multiple choice.</li>
-    <li><strong>Learning that does not stop.</strong> Many subjects added round after round, with the total
-    rising and every earlier subject holding.</li>
-    <li><strong>Raising its own ceiling.</strong> Test whether each round makes the model easier to learn
-    from, which would be the first sign of learning that speeds itself up.</li>
-    <li><strong>Head-to-head comparisons</strong> with the closest published methods, on the same model and
-    data, and on a second model.</li>
-    <li><strong>Real decisions.</strong> Run Sthiti for weeks on pick-one-option decisions in production.</li>
-    <li><strong>A public record for every lesson</strong>: what it fixed, what it broke, where it applies,
-    and how to undo it. Safety starts with knowing what changed.</li>
+    <li><strong>The long stream.</strong> Finish 20,000 WikiBigEdit facts, then go to 100,000.</li>
+    <li><strong>Less padding.</strong> Spread the facts over several early layers, which the layer sweep says work
+    about as well, to cut the extra width about four times.</li>
+    <li><strong>Head-to-head comparisons</strong> with NeuralDB, MEMOIR and AlphaEdit on the same streams.</li>
+    <li><strong>More models:</strong> mixtures of experts, LFM2, and a fast path on a CPU.</li>
   </ol>
 
   <h2>Why "Sthiti"</h2>
-  <p>Sthiti is Sanskrit for a steady, settled state. The aim is a model that keeps learning without losing
-  its balance.</p>
+  <p>Sthiti is Sanskrit for a steady, settled state. The aim is a model that keeps learning without losing its
+  balance.</p>
 
   <h2>Availability</h2>
-  <p>Sthiti is open source under the Apache 2.0 license: the method, the code, every result and log, and the
-  record of what did not work are at <a href="https://github.com/NandhaKishorM/sthiti">github.com/NandhaKishorM/sthiti</a>.
-  Issues and pull requests are welcome; for anything else, <a href="https://embedding.in/contact">embedding.in/contact</a>.</p>
+  <p>Sthiti is open source under the Apache 2.0 license: <code>pip install sthiti</code>, and the code, every result
+  file and the record of what did not work are at
+  <a href="https://github.com/NandhaKishorM/sthiti">github.com/NandhaKishorM/sthiti</a>. Issues and pull requests are
+  welcome; for anything else, <a href="https://embedding.in/contact">embedding.in/contact</a>.</p>
 </article></main>
 
 <footer class="site"><div class="wrap">Sthiti is an open project on safe superintelligence from
 <a href="https://embedding.in">Embedding Space</a>.</div></footer>
-<script src="/chart.js"></script>
 </body>
 </html>

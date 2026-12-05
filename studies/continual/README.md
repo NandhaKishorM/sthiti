@@ -9,7 +9,7 @@
 
 The study's hardest setting (`studies/fact-neurons`, `fair_se_single_q08`): Qwen3.5-0.8B learns 1,000 PopQA facts it
 gets wrong, one at a time, each from its single question, at layer 5 with 20 Adam steps and the study's system prompt
-and negatives. Here every fact is one `sthiti.learn` call (`run_checks.py`, record in `results/checks/parity.json`).
+and negatives. Here every fact is one `sthiti.learn` call (`run_checks.py`, record in `results/checks/results.json`).
 
 | | sthiti 2.1.0 | the study |
 |---|---|---|
@@ -23,6 +23,22 @@ Before learning it answered 2.9% of the test wordings. As released, its WikiText
 the study; its MMLU is 48.3% here and 47.8% in the study (the kernels differ). Fewer subjects were switched off
 because several facts about one name now share that name's two neurons (977 subjects for 1,000 facts); the study gave
 every fact its own pair, so two facts about one name collided.
+
+## Plain transformers, no answer key, another model
+
+The same script, after the parity run (record in `results/checks/results.json`):
+
+- **Save, load, keep learning.** The model with 1,000 facts was saved with `save_pretrained` (1.89 GB against 1.75 GB
+  as released; every layer 6,024 neurons wide against 3,584) and loaded with `AutoModelForCausalLM.from_pretrained`.
+  It then learned 100 more facts, one `sthiti.learn` each: 99 written, 76% answered in their taught wording, about
+  1.4 s per fact including rebuilding what learning needs from the saved facts.
+- **No answer key.** The study's 200 sentences, one `{"text": ...}` item each: the model wrote and checked its own
+  study questions and learned facts from 125 sentences (the study: 127). Asked PopQA's own wording, which it never
+  saw, it was right on **41.0%** (the study, learning all 200 at once: 38.5%), and it kept 96.5% and 100% of the facts
+  it knew, with WikiText 28.87 and MMLU 47.5%.
+- **Another model.** The first 300 facts, read back with `sthiti.facts` and given to Qwen3.5-4B one at a time: all 300
+  written, its accuracy on their test wording went from 13.7% to **69.7%**, it kept 99.2% and 98.0% of the facts it
+  knew, and its WikiText (16.07) and MMLU (70.75%) stayed where they were, at 2.5 s per fact.
 
 ## The Colab notebook, on the T4 path
 
@@ -56,12 +72,15 @@ the edited names).
 | facts | taught | rephrased | persona | earlier, taught | unrelated kept | unchanged | s per fact | added neurons per layer |
 |---|---|---|---|---|---|---|---|---|
 | 1,000 | 59.5% | 48.6% | 25.4% | | 95.1% | 90.2% | 1.49 | 1,952 |
+| 2,000 | 61.2% | 49.7% | 23.5% | 58.1% | 94.1% | 87.5% | 1.45 | 3,812 |
 
-The run continues to 20,000 facts; this table grows as it does.
+"Earlier, taught" is a sample of 1,000 facts learned before the last thousand. The run continues to 20,000 facts
+(record in `results/stream_q08/results.json`); this table grows as it does.
 
 ## Files
 
 - `run_checks.py`: parity, save and load, learning without an answer key, and moving facts to Qwen3.5-4B.
 - `run_stream.py`: the WikiBigEdit stream, checkpointed with `save_pretrained` and resumable.
 - `verify_reload.py`: a stream's final checkpoint loaded in a fresh process answers as the model that learned it.
-- `results/checks/parity.json`: the parity record.
+- `results/checks/results.json`: parity, reload, no answer key and the 4B.
+- `results/stream_q08/results.json`: the WikiBigEdit stream so far, with the time of every fact.
