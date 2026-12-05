@@ -30,21 +30,36 @@ An open project on safe superintelligence from Embedding Space.</p>
     pip install sthiti
 
 ```python
+import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import sthiti
 
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B")
+device = "cuda" if torch.cuda.is_available() else "cpu"
 tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B", dtype=torch.float32).to(device)
 
-for item in stream:                              # {"question": "...", "answer": "..."}, one at a time
+stream = [
+    {"question": "Where was Lotte Tarraen born?", "answer": "Vienna"},
+    {"question": "What instrument does Piet van Daalen play?", "answer": "cello"},
+    {"question": "Which team does Ines Morrow coach?", "answer": "Harbour City Rovers"},
+]
+
+for item in stream:                              # one question and answer at a time
     sthiti.learn(model, tokenizer, item)         # written into the model's own weights
+
+text = tokenizer.apply_chat_template([{"role": "user", "content": "Where was Lotte Tarraen born?"}],
+                                     tokenize=False, add_generation_prompt=True, enable_thinking=False)
+inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(device)
+out = model.generate(**inputs, max_new_tokens=20, do_sample=False)
+print(tokenizer.decode(out[0, inputs.input_ids.shape[1]:], skip_special_tokens=True))   # Vienna
 
 model.save_pretrained("qwen-with-facts")         # a plain checkpoint: AutoModelForCausalLM loads it, facts included
 tokenizer.save_pretrained("qwen-with-facts")
 ```
 
-To learn without an answer key, give `{"text": "..."}` instead. Ask as you normally would, with the chat template
-(`enable_thinking=False` on Qwen3.5). From the command line, one JSON item per line:
+The first fact also reads some ordinary text once, so the new neurons learn what to stay silent on (about a minute on
+a GPU); after that each fact takes a second or two on a GPU. To learn without an answer key, give `{"text": "..."}`
+instead. From the command line, one JSON item per line:
 
     sthiti learn Qwen/Qwen3.5-0.8B --out ./with-facts < facts.jsonl
 
