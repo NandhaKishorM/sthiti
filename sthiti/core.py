@@ -1,24 +1,50 @@
-"""The `Sthiti` class: a language model that keeps learning by writing each new fact into two new neurons."""
+"""Teach a Hugging Face model new facts, one question and answer at a time, by editing its own weights.
+
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    import sthiti
+
+    model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B")
+    tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
+
+    for item in stream:                                    # {"question": "...", "answer": "..."}
+        sthiti.learn(model, tokenizer, item)
+
+    model.save_pretrained("qwen-with-facts")                # a plain checkpoint: AutoModelForCausalLM loads it
+
+Each subject gets two new neurons in one early feed-forward layer: they recognise the subject's name, stay silent on
+everything else, and add the answer when the name appears. The model's existing weights are never changed. Every
+layer is widened by the same amount (zeros except in the learning layer) so the checkpoint keeps one feed-forward
+width, and what learning needs next is kept in `config.sthiti`, so a saved model can keep learning after it is loaded
+again.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
-import sys
+import re
+import threading
 import time
+import weakref
 from dataclasses import dataclass, field
-from typing import Dict, Iterable, List, Optional, Sequence
+from typing import Dict, List, Optional, Union
 
 import torch
 
 from . import model as M
 from .fit import default_texts, fit_values
-from .memory import Bank, Calibration, D, Memory, attach, dense_triple, grow
+from .memory import Calibration, D, Memory, dense_triple, grow
 from .selflearn import quiz, sentences, to_facts
 
-FORMAT = "sthiti.memory/1"
+KEY = "sthiti"
+FORMAT = 3
 CALIBRATION_FORMAT = "sthiti.calibration/1"
+log = logging.getLogger("sthiti")
+_OOM = getattr(torch.cuda, "OutOfMemoryError", RuntimeError)
+_STATES: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
+_CREATE = threading.Lock()
 
 
 @dataclass
@@ -33,386 +59,443 @@ class Learned:
     loss_before: float = float("nan")
     loss_after: float = float("nan")
     switched_off: List[str] = field(default_factory=list)   # other subjects this one switched off
+    seconds: float = float("nan")
     source: Optional[str] = None
 
 
-class Sthiti:
-    """A causal language model that keeps learning, one fact at a time, with or without an answer key.
+def learn(model, tokenizer, item: Union[Dict, str], **options) -> List[Learned]:
+    """Learn one item into the model's weights and return what happened.
 
-    Each subject it learns about gets two new feed-forward neurons at one early layer: a key that recognises the
-    subject's name, a threshold that keeps the pair silent on everything else, and a value that makes the model give
-    the answer. The model's own weights never change, so everything it already knew stays as it was.
+    `item` is a dict or a JSON string: {"question": ..., "answer": ...}, optionally with "subject" (the name the
+    question is about; asked of the model when missing). An item with only {"text": ...} is learned without an answer
+    key: the model writes its own study questions about each sentence, keeps the ones it answers the same way with the
+    sentence in front of it, and learns those.
 
-        s = Sthiti("Qwen/Qwen3.5-0.8B")
-        s.learn("Where was Lotte Tarraen born?", "Vienna", subject="Lotte Tarraen")
-        s.read("Mirela Okafor wrote the novel Salt Roads.")      # no answer key: it quizzes and checks itself
-        s.ask("Who wrote Salt Roads?")
-        s.save("memory.sthiti")
+    Options, used on the first item and kept in `config.sthiti`: layer (default a fifth of the way up), system (the
+    system prompt facts are learned and asked under; default none), steps (20), negatives (texts the neurons must
+    stay silent on; default WikiText-103 and PopQA), cache_dir.
     """
+    if isinstance(item, str):
+        item = json.loads(item)
+    st = _state(model, tokenizer, options)
+    with st.lock:
+        if not item.get("question") and item.get("text"):
+            return st.read(model, tokenizer, str(item["text"]))
+        return [st.learn(model, tokenizer, item)]
 
-    def __init__(self, model="Qwen/Qwen3.5-0.8B", tokenizer=None, *, layer: Optional[int] = None,
-                 device: Optional[str] = None, dtype=None, system: str = M.SYSTEM, steps: int = 20,
-                 lr_rel: float = 0.1, cap_rel: float = 2.5, value_batch: int = 16,
-                 negatives: Optional[Sequence[str]] = None, cache_dir: Optional[str] = None, verbose: bool = True):
-        self._cacheable = isinstance(model, str)       # a loaded model object may not match its name's weights
-        self.model, self.tok, self.model_name = M.load(model, tokenizer, device, dtype)
-        layers = M.decoder_layers(self.model)
-        self.n_layers = len(layers)
-        self.layer = M.default_layer(self.n_layers) if layer is None else int(layer)
-        if not 0 <= self.layer < self.n_layers:
-            raise ValueError("layer %d is outside 0..%d" % (self.layer, self.n_layers - 1))
-        self.block = layers[self.layer]
-        self.ffn = M.find_ffn(self.block)
-        self.d = M.hidden_size(self.model)
-        self.system = system
-        self.steps, self.lr_rel, self.cap_rel, self.value_batch = steps, lr_rel, cap_rel, value_batch
-        self.negatives = list(negatives) if negatives is not None else None
-        self.cache_dir = cache_dir or os.environ.get("STHITI_CACHE") or os.path.join(
+
+def facts(model) -> List[Dict]:
+    """Every fact the model has learned, with its subject."""
+    cfg = getattr(model.config, KEY, None) or {}
+    return [{"subject": e["subject"], **f} for e in cfg.get("subjects", []) for f in e["facts"]]
+
+
+def forget(model, tokenizer, subject: str) -> bool:
+    """Remove everything learned about a subject; its neurons are zeroed. Subjects it had switched off come back."""
+    st = _state(model, tokenizer, {})
+    with st.lock:
+        return st.forget(model, tokenizer, subject)
+
+
+def stats(model) -> Dict:
+    """Counts and sizes: subjects, facts, how many are on, the extra neurons per layer, and seconds per fact."""
+    cfg = getattr(model.config, KEY, None) or {}
+    width = M.text_config(model).intermediate_size
+    out = {"subjects": len(cfg.get("subjects", [])), "facts": len(facts(model)), "layer": cfg.get("layer"),
+           "added_neurons_per_layer": width - cfg.get("base_width", width), "progress": cfg.get("progress", 0)}
+    st = _STATES.get(model)
+    if st is not None and st.memory.n:
+        on = int(st.memory.active().sum())
+        out.update({"on": on, "switched_off": st.memory.n - on,
+                    "seconds_per_fact": round(st.seconds / max(1, st.learned), 4)})
+    return out
+
+
+def _state(model, tokenizer, options: Dict) -> "_State":
+    with _CREATE:
+        st = _STATES.get(model)
+        if st is None:
+            st = _State(model, tokenizer, options)
+            _STATES[model] = st
+        return st
+
+
+class _State:
+    """What learning needs besides the weights; rebuilt from them and `config.sthiti` after the model is reloaded."""
+
+    def __init__(self, model, tok, options: Dict):
+        if tok.pad_token is None:
+            tok.pad_token = tok.eos_token
+        if not getattr(tok, "is_fast", False):
+            raise ValueError("a fast tokenizer is needed (it reports where each token sits in the text)")
+        layers = M.decoder_layers(model)
+        tc = M.text_config(model)
+        cfg = getattr(model.config, KEY, None)
+        if cfg is None:
+            layer = options.get("layer")
+            cfg = {"format": FORMAT, "layer": M.default_layer(len(layers)) if layer is None else int(layer),
+                   "system": options.get("system"), "steps": int(options.get("steps", 20)),
+                   "lr_rel": float(options.get("lr_rel", 0.1)), "cap_rel": float(options.get("cap_rel", 2.5)),
+                   "base_model": M.name_of(model), "base_width": int(tc.intermediate_size), "slots": 0,
+                   "free": [], "subjects": [], "progress": 0,
+                   "negatives": "default" if options.get("negatives") is None else _digest(options["negatives"])}
+        self.cfg = cfg
+        self.layer = int(cfg["layer"])
+        self.ffns = [M.find_ffn(b) for b in layers]
+        self.ffn, self.block = self.ffns[self.layer], layers[self.layer]
+        _check(self.ffns, tc)
+        self.d = M.hidden_size(model)
+        self.system = cfg.get("system")
+        self.negatives = options.get("negatives")
+        self.cache_dir = options.get("cache_dir") or os.environ.get("STHITI_CACHE") or os.path.join(
             os.path.expanduser("~"), ".cache", "sthiti")
-        self.verbose = verbose
-        self.end_ids = M.turn_end(self.tok)
-        self.memory = Memory(self.d)
-        self._calib: Optional[Calibration] = None
-        self._mu: Optional[torch.Tensor] = None          # the memory's frame: fixed by the first calibration
-        self._cdir: Optional[torch.Tensor] = None
-        self.bank = Bank(torch.zeros(0, self.d), torch.zeros(self.d), torch.zeros(0, self.d)).to(self.model.device)
-        self._hook = attach(self.ffn, self.bank)
+        dev = next(model.parameters()).device
+        self.memory = Memory(self.d, dev if dev.type == "cuda" else "cpu")
+        self.memory.entries = cfg["subjects"]                 # one list: the config's journal is the memory's
+        self.end_ids = M.turn_end(tok)
+        self.lock = threading.RLock()
+        self.calib: Optional[Calibration] = None
+        self.mu = self.cdir = None
+        self.seconds, self.learned = 0.0, 0
+        model.config.sthiti = cfg
+        if cfg["subjects"]:
+            self.rebuild(model, tok)
 
-    # ------------------------------------------------------------------------------------------------ helpers
-    def log(self, *a) -> None:
-        if self.verbose:
-            print("[sthiti]", *a, file=sys.stderr, flush=True)
-
-    def calibration_id(self) -> str:
-        texts = "default" if self.negatives is None else hashlib.sha1("\n\0".join(self.negatives).encode()).hexdigest()
-        ident = {"format": CALIBRATION_FORMAT, "model": self.model_name, "layer": self.layer, "system": self.system,
-                 "texts": texts, "hidden": self.d}
-        return hashlib.sha1(json.dumps(ident, sort_keys=True).encode()).hexdigest()[:20]
-
-    def calibration(self) -> Calibration:
-        """What the neurons must stay silent on, read once per model and layer and kept in the cache directory."""
-        if self._calib is not None:
-            return self._calib
-        path = os.path.join(self.cache_dir, "calibration", self.calibration_id() + ".safetensors")
-        if self._cacheable and os.path.exists(path):
+    # ------------------------------------------------------------------------------------------------ calibration
+    def calibration(self, model, tok) -> Calibration:
+        if self.calib is not None:
+            return self.calib
+        ident = {"format": CALIBRATION_FORMAT, "model": self.cfg["base_model"], "layer": self.layer,
+                 "system": self.system, "negatives": self.cfg["negatives"], "hidden": self.d,
+                 "weights": _fingerprint(model, self.layer)}
+        path = os.path.join(self.cache_dir, "calibration",
+                            hashlib.sha1(json.dumps(ident, sort_keys=True).encode()).hexdigest()[:20] + ".safetensors")
+        dev = self.memory.device
+        if os.path.exists(path):
             from safetensors import safe_open
 
             with safe_open(path, "pt") as f:
                 meta = f.metadata()
                 t = {k: f.get_tensor(k) for k in f.keys()}
-            self._calib = Calibration(t["neg"], t["neg_text"], json.loads(meta["texts"]), mu=t["mu"], cdir=t["cdir"],
-                                      snr=float(meta["snr"]), S_chol=t["S_chol"])
+            self.calib = Calibration(t["neg"], t["neg_text"], json.loads(meta["texts"]), mu=t["mu"], cdir=t["cdir"],
+                                     snr=float(meta["snr"]), S_chol=t["S_chol"], device=dev)
         else:
             t0 = time.perf_counter()
-            texts = self.negatives if self.negatives is not None else default_texts(self.tok, self.system)
-            self.log("reading %d texts at layer %d to learn what to stay silent on (once per model)" %
-                     (len(texts), self.layer))
-            neg, tid = M.ffn_inputs_all(self.model, self.tok, self.ffn, texts)
-            self._calib = Calibration(neg, tid, texts)
-            self.log("%d tokens in %.0f s" % (len(neg), time.perf_counter() - t0))
-            if self._cacheable:
-                from safetensors.torch import save_file
+            texts = self.negatives if self.negatives is not None else default_texts(tok, self.system)
+            log.info("reading %d texts at layer %d to learn what to stay silent on (once per model)",
+                     len(texts), self.layer)
+            neg, tid = M.ffn_inputs_all(model, tok, self.ffn, texts)
+            self.calib = Calibration(neg, tid, texts, device=dev)
+            log.info("%d tokens in %.0f s", len(neg), time.perf_counter() - t0)
+            from safetensors.torch import save_file
 
-                os.makedirs(os.path.dirname(path), exist_ok=True)
-                save_file(self._calib.tensors(), path, metadata={
-                    "format": CALIBRATION_FORMAT, "model": self.model_name, "layer": str(self.layer),
-                    "snr": str(self._calib.snr), "texts": json.dumps(self._calib.texts)})
-        if self._mu is None:
-            self._mu, self._cdir = self._calib.mu.clone(), self._calib.cdir.clone()
-        return self._calib
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            tmp = path + ".tmp"
+            save_file(self.calib.tensors(), tmp, metadata={"format": CALIBRATION_FORMAT, "snr": str(self.calib.snr),
+                                                           "texts": json.dumps(self.calib.texts)})
+            os.replace(tmp, path)
+        self.mu, self.cdir = self.calib.mu.to(dev), self.calib.cdir.to(dev)
+        return self.calib
 
-    def _rebuild(self, exclude: Sequence[int] = ()) -> None:
-        mem = self.memory
-        if len(mem) == 0 or self._mu is None:
-            self.bank.set(torch.zeros(0, self.d), torch.zeros(self.d), torch.zeros(0, self.d))
+    # ------------------------------------------------------------------------------------------------ weights
+    def _cols(self, slots) -> torch.Tensor:
+        return torch.tensor([self.cfg["base_width"] + 2 * s for s in slots], dtype=torch.long)
+
+    def _slot(self, model) -> int:
+        cfg = self.cfg
+        if cfg["free"]:
+            return cfg["free"].pop(0)
+        slot = cfg["slots"]
+        tc = M.text_config(model)
+        capacity = (tc.intermediate_size - cfg["base_width"]) // 2
+        if slot >= capacity:                                   # widen every layer, in steps of a quarter or 64 slots
+            extra = 2 * max(64, capacity // 4)
+            for f in self.ffns:
+                grow(f, extra)
+            tc.intermediate_size = tc.intermediate_size + extra
+        cfg["slots"] = slot + 1
+        return slot
+
+    @torch.no_grad()
+    def write(self, rows) -> None:
+        """Write the neuron pairs of these subjects (memory rows) into the learning layer: zeros when switched off."""
+        rows = list(rows)
+        if not rows:
             return
-        mask = mem.active().clone()
-        for i in exclude:
-            mask[i] = False
-        self.bank.set(mem.gates(self._mu, self._cdir, mask), self._cdir, mem.V[mask])
-
-    def subject_of(self, question: str) -> str:
-        """Ask the model which name the question is about (used when no subject is given)."""
-        p = M.chat(self.tok, "Which name or title is this question about? Reply with only that name, exactly as "
-                   "written in the question.\n\nQuestion: %s" % question, system=None)
-        out = M.generate(self.model, self.tok, [p], 24)[0].strip().split("\n")[0].strip().strip("\"'.?")
-        i = question.lower().find(out.lower()) if out else -1
-        if i < 0:
-            raise ValueError("could not tell what %r is about; pass subject=..." % question)
-        return question[i:i + len(out)]
-
-    @staticmethod
-    def _value_wordings(f: Dict) -> List[str]:
-        return [f["question"], "Answer briefly. " + f["question"]] + list(f.get("rephrasings", []))
-
-    def _blocker(self, i: int) -> str:
-        """Why subject i cannot be told apart: the stored name that scores highest under its key, or ordinary text."""
         mem = self.memory
-        others = mem.K_owner != i
-        if others.any():
-            sc = (mem.K[others] - self._mu) @ mem.W[i]
-            j = int(sc.argmax())
-            if sc[j] >= mem.lo[i]:
-                return mem.entries[int(mem.K_owner[others][j])]["subject"]
-        return "ordinary text"
+        idx = torch.tensor(rows, dtype=torch.long, device=mem.device)
+        on = mem.active()[idx]
+        G = mem.gate_rows(rows, self.mu, self.cdir)
+        V = mem.V[idx] * on[:, None]
+        cd = self.cdir[None, :].expand(len(rows), -1) * on[:, None]
+        _, (g, u, d) = dense_triple(self.ffn)
+        dev, dt = g.weight.device, g.weight.dtype
+        a = self._cols([mem.entries[i]["slot"] for i in rows]).to(dev)
+        g.weight[a] = G.to(dev, dt)
+        g.weight[a + 1] = (G - D * cd).to(dev, dt)
+        u.weight[a] = cd.to(dev, dt)
+        u.weight[a + 1] = cd.to(dev, dt)
+        d.weight[:, a] = (V.T / D).to(dev, dt)
+        d.weight[:, a + 1] = (-V.T / D).to(dev, dt)
 
-    def _fit(self, ids: Sequence[int]) -> Dict[int, tuple]:
-        """Fit the values of subjects `ids` with every other subject's neurons in place."""
-        mem = self.memory
-        if not ids:
-            return {}
-        self._rebuild(exclude=ids)
-        items = [(mem.entries[i]["subject"], [(w, f["answer"]) for f in mem.entries[i]["facts"]
-                                               for w in self._value_wordings(f)]) for i in ids]
-        V, lb, la = fit_values(self.model, self.tok, self.block, self.ffn, items, steps=self.steps,
-                               lr_rel=self.lr_rel, cap_rel=self.cap_rel, batch=self.value_batch, system=self.system,
-                               end_ids=self.end_ids)
-        out = {}
-        for k, i in enumerate(ids):
-            mem.V[i] = V[k]
-            out[i] = (float(lb[k]), float(la[k]))
-        return out
+    @torch.no_grad()
+    def silence(self, rows) -> None:
+        _, (g, u, d) = dense_triple(self.ffn)
+        a = self._cols([self.memory.entries[i]["slot"] for i in rows]).to(d.weight.device)
+        d.weight[:, a] = 0
+        d.weight[:, a + 1] = 0
 
     # ------------------------------------------------------------------------------------------------ learning
-    def learn(self, question: str, answer: str, subject: Optional[str] = None,
-              rephrasings: Optional[Sequence[str]] = None) -> Learned:
-        """Learn one fact with its answer. `subject` is the name the question is about (asked of the model if left
-        out); `rephrasings` are optional other wordings that name the subject."""
-        return self.learn_many([{"question": question, "answer": answer, "subject": subject,
-                                 "rephrasings": rephrasings}])[0]
+    def _keys(self, model, tok, words) -> torch.Tensor:
+        """Centred inputs of the learning layer at the last token of each subject: words = [(subject, wording)]."""
+        prompts = [M.chat(tok, w, self.system) for _, w in words]
+        pos = [M.subject_last_token(tok, p, s, w) for p, (s, w) in zip(prompts, words)]
+        return M.ffn_inputs_at(model, tok, self.ffn, prompts, pos).to(self.memory.device) - self.mu
 
-    def learn_many(self, items: Iterable[Dict]) -> List[Learned]:
-        """Learn facts given as dicts with question, answer and optionally subject, rephrasings and source."""
+    def _fit(self, model, tok, rows) -> Dict[int, tuple]:
+        mem = self.memory
+        rows = list(rows)
+        if not rows:
+            return {}
+        self.silence(rows)
+        items = [(mem.entries[i]["subject"],
+                  [(w, f["answer"]) for f in mem.entries[i]["facts"]
+                   for w in [f["question"], "Answer briefly. " + f["question"]] + list(f.get("rephrasings", []))])
+                 for i in rows]
+        batch = 16
+        trainable = [p for p in model.parameters() if p.requires_grad]   # only the value is fitted
+        for p in trainable:
+            p.requires_grad_(False)
+        try:
+            while True:
+                try:
+                    V, lb, la = fit_values(model, tok, self.block, self.ffn, items, steps=self.cfg["steps"],
+                                           lr_rel=self.cfg["lr_rel"], cap_rel=self.cfg["cap_rel"], batch=batch,
+                                           system=self.system, end_ids=self.end_ids)
+                    break
+                except _OOM:
+                    if batch == 1:
+                        raise
+                    torch.cuda.empty_cache()
+                    batch = max(1, batch // 2)
+                    log.warning("out of GPU memory while fitting values; retrying %d at a time", batch)
+        finally:
+            for p in trainable:
+                p.requires_grad_(True)
+        for k, i in enumerate(rows):
+            mem.V[i] = V[k].to(mem.device)
+        return {i: (float(lb[k]), float(la[k])) for k, i in enumerate(rows)}
+
+    def learn(self, model, tok, item: Dict) -> Learned:
         t0 = time.perf_counter()
-        cal = self.calibration()
-        mem, mu = self.memory, self._mu
-        was_on = {mem.entries[i]["subject"] for i in range(len(mem)) if bool(mem.active()[i])}
-        todo = []
-        for it in items:                                  # check everything before changing anything
-            q, a = str(it["question"]).strip(), str(it["answer"]).strip()
-            if not q or not a:
-                raise ValueError("every fact needs a question and an answer")
-            subj = (it.get("subject") or "").strip() or self.subject_of(q)
-            reph = [str(r).strip() for r in (it.get("rephrasings") or []) if str(r).strip()]
-            for w in [q] + reph:
-                if subj.lower() not in w.lower():
-                    raise ValueError("the subject %r must appear in every wording; it is not in %r" % (subj, w))
-            fact = {"question": q, "answer": a, "rephrasings": reph}
-            if it.get("source"):
-                fact["source"] = it["source"]
-            todo.append((subj, fact))
-        rows, touched = [], []
-        for subj, fact in todo:
-            i = mem.find(subj)
-            if i is None:
-                i = mem.add_entry(subj)
-            mem.entries[i]["facts"].append(fact)
-            rows.append((i, fact))
-            if i not in touched:
-                touched.append(i)
-        if not touched:
-            return []
-
-        # keys: the layer's input at the subject's last token; one key direction per subject
-        new_keys, new_owner = [], []
-        for i in touched:
-            e = mem.entries[i]
-            subj = e["subject"]
-            taught = [f["question"] for f in e["facts"]]
-            thresh = [w for f in e["facts"] for w in [f["question"]] + f["rephrasings"][:1]]
-            words = list(dict.fromkeys(taught + thresh))
-            prompts = [M.chat(self.tok, w, self.system) for w in words]
-            pos = [M.subject_last_token(self.tok, p, subj, w) for p, w in zip(prompts, words)]
-            ks = M.ffn_inputs_at(self.model, self.tok, self.ffn, prompts, pos)
-            kt = ks[[words.index(w) for w in taught]]
-            kth = ks[[words.index(w) for w in dict.fromkeys(thresh)]]
-            w = cal.keys(kt.mean(0, keepdim=True))[0]
-            mem.W[i] = w
-            mem.lo[i] = ((kth - mu) @ w).min()
-            mem.set_keys(i, kth)
-            new_keys.append(kth)
-            new_owner.append(torch.full((len(kth),), i, dtype=torch.long))
-        idx = torch.tensor(touched)
-        mem.hi_base[idx] = cal.ceiling(mem.W[idx], [mem.entries[i]["subject"] for i in touched], mu)
-        mem.raise_ceilings(mu, touched, torch.cat(new_keys), torch.cat(new_owner))
-
-        # values: fitted for the subjects that can be told apart, with every other subject's neurons in place
+        q, a = str(item.get("question") or "").strip(), str(item.get("answer") or "").strip()
+        if not q or not a:
+            raise ValueError("an item needs a question and an answer (or a text)")
+        subj = str(item.get("subject") or "").strip() or _subject_of(model, tok, q)
+        reph = [str(r).strip() for r in (item.get("rephrasings") or []) if str(r).strip()]
+        for w in [q] + reph:
+            if subj.lower() not in w.lower():
+                raise ValueError("the subject %r must appear in every wording; it is not in %r" % (subj, w))
+        cal = self.calibration(model, tok)
+        mem, mu = self.memory, self.mu
+        before = mem.active().clone()
+        i = mem.find(subj)
+        if i is None:
+            slot = self._slot(model)
+            i = mem.add_entry(subj)
+            mem.entries[i]["slot"] = slot
+        fact = {"question": q, "answer": a, "rephrasings": reph}
+        if item.get("source"):
+            fact["source"] = item["source"]
+        mem.entries[i]["facts"].append(fact)
+        words = list(dict.fromkeys([q] + reph[:1]))
+        kc = self._keys(model, tok, [(subj, w) for w in words])
+        mem.T_sum[i] += kc[0]
+        mem.T_cnt[i] += 1
+        mem.W[i] = cal.solve((mem.T_sum[i] / mem.T_cnt[i])[None, :])[0]
+        rows = mem.add_keys(i, kc)
+        mem.lo[i] = (mem.own_keys(i) @ mem.W[i]).min()
+        mem.hi_base[i] = cal.ceiling(mem.W[i:i + 1], [subj], mu)[0].to(mem.device)
+        raised = mem.update_ceilings([i], rows)
         active = mem.active()
-        losses = self._fit([i for i in touched if bool(active[i])])
-        self._rebuild()
+        losses = self._fit(model, tok, [i]) if bool(active[i]) else {}
+        self.write(sorted({i} | set(raised)))
+        lost = sorted(mem.entries[j]["subject"] for j in raised
+                      if j < len(before) and bool(before[j]) and not bool(active[j]))
+        dt = time.perf_counter() - t0
+        self.seconds += dt
+        self.learned += 1
+        note = "" if bool(active[i]) else "switched off: cannot be told apart from %s" % self._blocker(i)
+        lb, la = losses.get(i, (float("nan"), float("nan")))
+        return Learned(subj, q, a, bool(active[i]), note, lb, la, lost, dt, item.get("source"))
 
-        now_on = {mem.entries[i]["subject"] for i in range(len(mem)) if bool(active[i])}
-        lost = sorted(was_on - now_on)
-        out = []
-        for i, f in rows:
-            subj = mem.entries[i]["subject"]
-            on = bool(active[i])
-            note = "" if on else "switched off: cannot be told apart from %s" % self._blocker(i)
-            lb, la = losses.get(i, (float("nan"), float("nan")))
-            out.append(Learned(subj, f["question"], f["answer"], on, note, lb, la, lost, f.get("source")))
-        self.log("%d fact(s), %d subject(s) in %.1f s" % (len(rows), len(touched), time.perf_counter() - t0))
-        return out
-
-    def read(self, text: str) -> List[Learned]:
-        """Learn from plain text with no answer key: per sentence, the model writes study questions with answers,
-        keeps the ones it answers the same way with the sentence in front of it, and learns those."""
-        return self.read_many([text])
-
-    def read_many(self, texts: Iterable[str]) -> List[Learned]:
-        sents = [s for t in texts for s in sentences(t)]
+    def read(self, model, tok, text: str) -> List[Learned]:
+        sents = sentences(text)
         if not sents:
             return []
-        kept = quiz(self.model, self.tok, sents, self.system)
-        items, skipped = [], []
-        for s, k in zip(sents, kept):
-            fs = to_facts(s, k)
-            items += fs
+        out = []
+        for s, kept in zip(sents, quiz(model, tok, sents, self.system)):
+            fs = to_facts(s, kept)
             if not fs:
-                skipped.append(Learned("", "", "", False, "no study question passed its own check", source=s))
-        return self.learn_many(items) + skipped
+                out.append(Learned("", "", "", False, "no study question passed its own check", source=s))
+            for f in fs:
+                out.append(self.learn(model, tok, f))
+        return out
 
-    def forget(self, subject: str) -> bool:
-        """Remove everything learned about a subject. Subjects it had switched off come back."""
+    def forget(self, model, tok, subject: str) -> bool:
         mem = self.memory
         i = mem.find(subject)
         if i is None:
             return False
+        self.calibration(model, tok)
+        _, (g, u, d) = dense_triple(self.ffn)
+        a = self._cols([mem.entries[i]["slot"]]).to(g.weight.device)
+        with torch.no_grad():
+            for t in (g.weight, u.weight):
+                t[a] = 0
+                t[a + 1] = 0
+            d.weight[:, a] = 0
+            d.weight[:, a + 1] = 0
+        self.cfg["free"].append(mem.entries[i]["slot"])
         mem.remove(i)
-        if len(mem) and self._mu is not None:
-            mem.recompute_ceilings(self._mu)
+        if mem.n:
+            mem.recompute_ceilings()
             active = mem.active()
-            back = [j for j in range(len(mem)) if bool(active[j]) and float(mem.V[j].abs().sum()) == 0.0]
-            self._fit(back)
-        self._rebuild()
+            back = [j for j in range(mem.n) if bool(active[j]) and float(mem.V[j].abs().sum()) == 0.0]
+            self._fit(model, tok, back)
+            self.write(range(mem.n))
         return True
 
-    # ------------------------------------------------------------------------------------------------ using it
-    def ask(self, question: str, max_new_tokens: int = 32) -> str:
-        return self.ask_many([question], max_new_tokens)[0]
-
-    def ask_many(self, questions: Sequence[str], max_new_tokens: int = 32) -> List[str]:
-        """Greedy answers (first line) in the format the facts were learned in."""
-        out = M.generate(self.model, self.tok, [M.chat(self.tok, q, self.system) for q in questions], max_new_tokens)
-        return [o.strip().split("\n")[0].strip() for o in out]
-
-    def facts(self) -> List[Dict]:
+    def _blocker(self, i: int) -> str:
         mem = self.memory
-        active = mem.active() if len(mem) else torch.zeros(0, dtype=torch.bool)
-        return [{"subject": e["subject"], **f, "on": bool(active[i])} for i, e in enumerate(mem.entries)
-                for f in e["facts"]]
+        if mem.m:
+            sc = mem.Kc[:mem.m] @ mem.W[i]
+            sc[mem.key_rows[i]] = -1e30
+            j = int(sc.argmax())
+            if sc[j] >= mem.lo[i]:
+                return mem.entries[int(mem.K_owner[j])]["subject"]
+        return "ordinary text"
 
-    def stats(self) -> Dict:
-        mem = self.memory
-        n_on = int(mem.active().sum()) if len(mem) else 0
-        esize = torch.finfo(next(self.model.parameters()).dtype).bits // 8
-        return {"model": self.model_name, "layer": self.layer, "subjects": len(mem),
-                "facts": sum(len(e["facts"]) for e in mem.entries), "on": n_on, "switched_off": len(mem) - n_on,
-                "neurons": 2 * n_on, "added_parameters": 6 * self.d * n_on,
-                "export_added_bytes": 6 * self.d * n_on * self.n_layers * esize}
+    def rebuild(self, model, tok) -> None:
+        """After a reload: the keys and thresholds again from the facts' wordings, the values from the weights."""
+        t0 = time.perf_counter()
+        cal = self.calibration(model, tok)
+        mem, entries = self.memory, self.cfg["subjects"]
+        n = len(entries)
+        words, owner, taught = [], [], []
+        for i, e in enumerate(entries):
+            for f in e["facts"]:
+                for k, w in enumerate(dict.fromkeys([f["question"]] + list(f.get("rephrasings", []))[:1])):
+                    words.append((e["subject"], w))
+                    owner.append(i)
+                    taught.append(k == 0)
+        kc = self._keys(model, tok, words)
+        mem.n, mem.m = 0, 0
+        mem._ensure(max(n, 1), max(len(words), 1))
+        own = torch.tensor(owner, device=mem.device)
+        t = torch.tensor(taught, device=mem.device)
+        mem.T_sum[:n] = torch.zeros(n, self.d, device=mem.device).index_add_(0, own[t], kc[t])
+        mem.T_cnt[:n] = torch.bincount(own[t], minlength=n).float()
+        mem.W[:n] = cal.solve(mem.T_sum[:n] / mem.T_cnt[:n, None].clamp(min=1))
+        mem.Kc[:len(words)] = kc
+        mem.K_owner[:len(words)] = own
+        mem.n, mem.m = n, len(words)
+        mem.on[:n] = True
+        mem._reindex()
+        lo = torch.full((n,), 1e30, device=mem.device)
+        mem.lo[:n] = lo.scatter_reduce(0, own, (kc * mem.W[own]).sum(-1), reduce="amin")
+        mem.hi_base[:n] = cal.ceiling(mem.W[:n], [e["subject"] for e in entries], self.mu).to(mem.device)
+        mem.recompute_ceilings()
+        _, (g, u, d) = dense_triple(self.ffn)
+        a = self._cols([e["slot"] for e in entries]).to(d.weight.device)
+        mem.V[:n] = (d.weight[:, a].detach().T.float() * D).to(mem.device)
+        self.write(range(n))
+        log.info("%d subjects ready to keep learning in %.1f s", n, time.perf_counter() - t0)
 
-    # ------------------------------------------------------------------------------------------------ files
-    def save(self, path: str) -> None:
-        """Everything learned in one small file: the facts as text, and the keys, thresholds and values."""
-        from safetensors.torch import save_file
 
-        from . import __version__
+def _check(ffns, tc) -> None:
+    act = str(getattr(tc, "hidden_act", getattr(tc, "hidden_activation", ""))).lower()
+    width = getattr(tc, "intermediate_size", None)
+    if act not in ("silu", "swish") or not isinstance(width, int):
+        raise NotImplementedError("sthiti writes into gated SiLU feed-forward layers of one width (Llama, Qwen, "
+                                  "Mistral and similar); this model has activation %r" % act)
+    for k, f in enumerate(ffns):
+        names, mods = dense_triple(f)
+        if names is None or mods[0].out_features != width:
+            raise NotImplementedError("sthiti writes into dense gated feed-forward layers; layer %d of this model is "
+                                      "%s" % (k, type(f).__name__))
 
-        mem = self.memory
-        t = {"W": mem.W, "lo": mem.lo, "hi_base": mem.hi_base, "hi": mem.hi, "V": mem.V, "on": mem.on.to(torch.uint8),
-             "K": mem.K, "K_owner": mem.K_owner}
-        if self._mu is not None:
-            t.update({"mu": self._mu, "cdir": self._cdir})
-        t = {k: v.contiguous().clone() for k, v in t.items()}
-        meta = {"format": FORMAT, "sthiti": __version__, "model": self.model_name, "layer": str(self.layer),
-                "hidden_size": str(self.d), "system": self.system, "calibration": self.calibration_id(),
-                "entries": json.dumps(mem.entries)}
-        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-        save_file(t, path, metadata=meta)
 
-    @classmethod
-    def load(cls, path: str, model=None, tokenizer=None, **kwargs) -> "Sthiti":
-        """Load a memory. With no `model`, or the same one, the neurons are restored as saved. With another model
-        the facts are learned again on it (model switching)."""
-        from safetensors import safe_open
+_QUESTION_WORDS = {"who", "what", "where", "when", "which", "why", "how", "whose", "whom", "in", "on", "at", "for",
+                   "from", "to", "by", "with", "of", "is", "was", "are", "were", "did", "does", "do", "has", "have",
+                   "had", "name", "tell", "give", "list", "the", "a", "an"}
+_JOINERS = {"van", "von", "de", "der", "den", "da", "di", "du", "del", "della", "la", "le", "of", "the", "and", "y",
+            "bin", "ibn", "al", "el"}
 
-        with safe_open(path, "pt") as f:
-            meta = f.metadata() or {}
-            t = {k: f.get_tensor(k) for k in f.keys()}
-        if meta.get("format") != FORMAT:
-            raise ValueError("%s is not a Sthiti memory file" % path)
-        entries = json.loads(meta["entries"])
-        same = model is None or M.name_of(model) == meta["model"]
-        kwargs.setdefault("system", meta.get("system", M.SYSTEM))
-        if same:
-            kwargs.setdefault("layer", int(meta["layer"]))
-        s = cls(meta["model"] if model is None else model, tokenizer, **kwargs)
-        if same and s.d == int(meta["hidden_size"]) and s.layer == int(meta["layer"]):
-            mem = s.memory
-            mem.entries = entries
-            mem.W, mem.lo, mem.hi_base, mem.hi, mem.V = t["W"], t["lo"], t["hi_base"], t["hi"], t["V"]
-            mem.on, mem.K, mem.K_owner = t["on"].bool(), t["K"], t["K_owner"].long()
-            if "mu" in t:
-                s._mu, s._cdir = t["mu"], t["cdir"]
-            s._rebuild()
-        else:
-            s.relearn(entries)
-        return s
 
-    def relearn(self, entries: List[Dict]) -> List[Learned]:
-        """Learn a list of saved subjects and facts again on this model."""
-        items = [{"subject": e["subject"], **f} for e in entries for f in e["facts"]]
-        self.log("learning %d fact(s) again on %s" % (len(items), self.model_name))
-        return self.learn_many(items)
+def candidate_names(question: str) -> List[str]:
+    """Spans of the question that look like names: capitalised words, with joining words (van, de, of...) inside."""
+    words = re.findall(r"[^\s?!,;:()\"\u201c\u201d]+", question)
+    spans, cur = [], []
+    for k, w in enumerate(words):
+        bare = w.strip(".'\u2019")
+        first = bare[:1]
+        if first.isupper() and not (k == 0 and bare.lower() in _QUESTION_WORDS):
+            cur.append(w)
+        elif cur and (bare.lower() in _JOINERS or first.isdigit()):
+            cur.append(w)
+        elif cur:
+            spans.append(cur)
+            cur = []
+    if cur:
+        spans.append(cur)
+    out = []
+    for sp in spans:
+        while sp and sp[-1].strip(".'\u2019").lower() in _JOINERS:
+            sp = sp[:-1]
+        while sp and sp[0].strip(".'\u2019").lower() in _JOINERS:
+            sp = sp[1:]
+        name = re.sub(r"['\u2019]s$", "", " ".join(sp)).strip(".")
+        if name and name.lower() in question.lower():
+            out.append(name)
+    return out
 
-    def switch(self, model, tokenizer=None, **kwargs) -> "Sthiti":
-        """The same facts in another model: a new Sthiti on `model` that has learned them all again."""
-        kwargs.setdefault("system", self.system)
-        s = type(self)(model, tokenizer, **kwargs)
-        s.relearn(self.memory.entries)
-        return s
 
-    @torch.no_grad()
-    def export(self, path: str) -> str:
-        """Write a plain checkpoint with the neurons inside the model (dense gated feed-forward layers with SiLU only).
-        Every layer gets the same number of extra neurons, zeros except in the learning layer, so the checkpoint
-        keeps one feed-forward width and loads with `transformers` alone."""
-        tc = M.text_config(self.model)
-        act = str(getattr(tc, "hidden_act", getattr(tc, "hidden_activation", ""))).lower()
-        if act not in ("silu", "swish"):
-            raise ValueError("export needs SiLU feed-forward layers (this model uses %r); keep the memory file" % act)
-        layers = M.decoder_layers(self.model)
-        ffns = [M.find_ffn(b) for b in layers]
-        width = getattr(tc, "intermediate_size", None)
-        for f in ffns:
-            names, mods = dense_triple(f)
-            if names is None or not isinstance(width, int) or mods[0].out_features != width:
-                raise ValueError("export needs dense gated feed-forward layers of one width; keep the memory file")
-        mem = self.memory
-        mask = mem.active() if len(mem) else torch.zeros(0, dtype=torch.bool)
-        n = int(mask.sum())
-        saved = [(f, {nm: getattr(f, nm) for nm in dense_triple(f)[0]}) for f in ffns]
-        self._hook.remove()
-        try:
-            if n:
-                G = mem.gates(self._mu, self._cdir, mask)
-                V = mem.V[mask]
-                for f in ffns:
-                    start = grow(f, 2 * n)
-                (gn, un, dn), (g, u, d) = dense_triple(self.ffn)
-                dt, dev = g.weight.dtype, g.weight.device
-                cd = self._cdir.to(dev, torch.float32)
-                g.weight[start:start + n] = G.to(dev).to(dt)
-                g.weight[start + n:start + 2 * n] = (G.to(dev) - D * cd[None, :]).to(dt)
-                u.weight[start:start + 2 * n] = cd.to(dt)[None, :].expand(2 * n, -1)
-                d.weight[:, start:start + n] = (V.T.to(dev) / D).to(dt)
-                d.weight[:, start + n:start + 2 * n] = (-V.T.to(dev) / D).to(dt)
-                tc.intermediate_size = width + 2 * n
-            self.model.save_pretrained(path)
-            self.tok.save_pretrained(path)
-        finally:
-            tc.intermediate_size = width
-            for f, mods in saved:
-                for nm, m in mods.items():
-                    setattr(f, nm, m)
-            self._hook = attach(self.ffn, self.bank)
-        return path
+def _clean_name(text: str) -> str:
+    text = text.strip().split("\n")[0]
+    text = re.sub(r"^(?:name|subject|answer)\s*:\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"[*_`\"\u201c\u201d\u2018]", "", text)
+    return text.strip().strip("'\u2019.?!:;, ")
+
+
+def _subject_of(model, tok, question: str) -> str:
+    """The name the question is about: the model is asked; its reply is matched to a name in the question."""
+    p = M.chat(tok, "Which name or title is this question about? Reply with only that name, exactly as written in "
+               "the question.\n\nQuestion: %s" % question, system=None)
+    out = _clean_name(M.generate(model, tok, [p], 24)[0])
+    low = question.lower()
+    cands = candidate_names(question)
+    if out and out.lower() in low:
+        inside = [c for c in cands if c.lower() in out.lower()]
+        if inside:                                   # "the novel Salt Roads" -> "Salt Roads", one name per subject
+            return max(inside, key=len)
+        if not cands or any(ch.isupper() or ch.isdigit() for ch in out):
+            i = low.find(out.lower())
+            return question[i:i + len(out)]
+    hit = [c for c in cands if out and (c.lower() in out.lower() or out.lower() in c.lower())]
+    if hit or cands:
+        return max(hit or cands, key=len)
+    raise ValueError("could not tell what %r is about; add \"subject\" to the item" % question)
+
+
+def _digest(texts) -> str:
+    return hashlib.sha1("\n\0".join(texts).encode()).hexdigest()
+
+
+def _fingerprint(model, layer: int) -> str:
+    """A few weights the learning layer's input depends on, so a cached calibration is never used for another model."""
+    emb = model.get_input_embeddings().weight
+    blk = M.decoder_layers(model)[max(0, layer - 1)]
+    p = next(blk.parameters())
+    sample = torch.cat([emb[:4, :16].detach().flatten().float().cpu(), p.detach().flatten()[:64].float().cpu()])
+    return hashlib.sha1(sample.numpy().tobytes()).hexdigest()[:16]

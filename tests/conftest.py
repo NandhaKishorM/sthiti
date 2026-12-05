@@ -51,11 +51,11 @@ def make_tokenizer():
 
 
 def negatives(tok):
-    from sthiti.model import SYSTEM, chat
+    from sthiti.model import chat
 
     qs = ["Where was Ines Morrow born?", "Who wrote Kestrel Bay?", "What is the capital of Ostrava?",
           "Which team did Tomas Reyes play for?", "Where was Piet van Daalen born?", "Who wrote Quill Marsh?"]
-    return FILLER * 3 + [chat(tok, q, SYSTEM) for q in qs]
+    return FILLER * 3 + [chat(tok, q, None) for q in qs]      # the chat format facts are learned in
 
 
 ARCHS = {
@@ -98,11 +98,6 @@ def tok():
 
 
 @pytest.fixture
-def make(tok, tmp_path):
-    from sthiti import Sthiti
-
-    def _make(arch="llama", hidden=32, seed=0, **kw):
-        kw.setdefault("steps", 40)
-        return Sthiti(tiny(tok, arch, hidden, seed=seed), tok, negatives=negatives(tok), verbose=False,
-                      cache_dir=str(tmp_path / "cache"), **kw)
-    return _make
+def opts(tok, tmp_path):
+    """Options for the first `sthiti.learn` on a tiny model: its own negatives, a private cache, more steps."""
+    return {"negatives": negatives(tok), "cache_dir": str(tmp_path / "cache"), "steps": 40}

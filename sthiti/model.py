@@ -43,7 +43,9 @@ def load(model, tokenizer=None, device: Optional[str] = None, dtype=None) -> Tup
         name = model
         device = pick_device(device)
         if dtype is None:
-            dtype = torch.float32 if device == "cpu" else torch.bfloat16
+            dtype = torch.bfloat16
+            if device == "cpu" or (device.startswith("cuda") and torch.cuda.get_device_capability()[0] < 8):
+                dtype = torch.float32                          # no fast bfloat16 here (a T4, for one)
         tok = tokenizer or AutoTokenizer.from_pretrained(name)
         model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device)
     else:
