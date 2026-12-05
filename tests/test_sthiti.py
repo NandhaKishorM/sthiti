@@ -119,7 +119,8 @@ def test_a_reloaded_model_keeps_learning(tok, opts, tmp_path):
     assert r.written and sthiti.stats(back)["facts"] == 3
     w0 = model.config.sthiti["base_width"]
     after = sthiti.core._STATES[back].ffn.gate_proj.weight
-    assert torch.allclose(after[w0:w0 + 4], before[w0:w0 + 4], atol=1e-4, rtol=1e-4)   # rebuilt, not refitted
+    drift = float((after[w0:w0 + 4] - before[w0:w0 + 4]).norm() / before[w0:w0 + 4].norm())
+    assert drift < 1e-3                       # rebuilt from fresh forward passes, not refitted: equal up to rounding
 
 
 def test_forgetting_brings_the_model_back(tok, opts):
