@@ -183,6 +183,50 @@ So six rows of 13,000 did almost all of the damage. 2.1.1 refuses a subject that
 word, or that appears in more than 5% of the ordinary text read at calibration. Of the stream's 15,999 subjects, that
 refuses exactly these.
 
+### Qwen3.5-0.8B: 10,000-fact 4-way comparison with continual LoRA
+
+Independent 10,000-fact replication on a dedicated RTX PRO 6000 Blackwell (96 GB, `sthiti 2.1.0`, 20 steps, 57,344
+WikiBigEdit rows screened, 4,790 already known, 291 locality questions; base WikiText PPL 28.89, base MMLU 48.25%),
+compared head-to-head on the exact same `rows.jsonl` and `locality.json` against three continual LoRA baselines
+(`r=16, alpha=32, dropout=0.05, per=50, epochs=10, bs=16`; full per-1K curves in `results/10k_q08/compare_q08_10k.md`):
+
+| method (at 10,000 facts) | taught | rephrased | persona | earlier, taught | unrelated kept | unchanged | WikiText PPL | MMLU | s per fact |
+|---|---|---|---|---|---|---|---|---|---|
+| base `Qwen3.5-0.8B` | | | | | 100.0% | 100.0% | 28.89 | 48.3% | |
+| Sthiti (`2.1.0`, as learned) | 59.2% | 32.5% | 14.7% | 53.9% | 72.2% | 58.4% | **29.13** | 47.5% | 0.86 |
+| Sthiti (after forgetting 5 function words) | 31.1%* | 26.3%* | | 51.4% | **87.6%** | **84.2%** | **29.11** | **48.3%** | 0.86 |
+| LoRA (`lr=2e-4, replay=0`) | 17.4% | 11.4% | 7.3% | 3.0% | 10.0% | 0.0% | 42,644.70 | 22.8% | 0.09 |
+| LoRA (`lr=2e-5, replay=0`) | 39.2% | 22.8% | 9.8% | 14.0% | 37.8% | 0.0% | 46.03 | 33.5% | 0.08 |
+| LoRA (`lr=2e-4, replay=16`) | **93.1%** | **78.0%** | **43.6%** | **89.4%** | 43.6% | 0.0% | 337.39 | 23.8% | 0.08 |
+
+\*Forgetting `['By', 'What', 'Where', 'Who', 'for']` on the saved 10,000-fact checkpoint (record in
+`results/10k_q08/common_words_10k.json`) reproduces the common-word recovery above (unrelated kept 72.2% to 87.6%,
+unchanged 58.4% to 84.2%, MMLU back to 48.25%). Retroactively forgetting `"What"` lowers the 9K-10K window because
+rows learned after `"What"` were fitted on top of its active residual, confirming why refusing common words before
+fitting (2.1.1) is necessary.
+
+Every continual LoRA setting hits a trade-off wall at 10,000 facts: without replay (`lr=2e-4` and `lr=2e-5`) it forgets
+86% to 97% of earlier facts while losing 15 to 26 points of MMLU; with experience replay (`replay=16`) it remembers
+89.4% of earlier facts only by overwriting general capabilities (MMLU 23.8%, WikiText PPL 337.39, unrelated kept 43.6%
+with 0.0% unchanged).
+
+### Qwen3.5-4B: WikiBigEdit stream (5,000 facts)
+
+Same `run_stream.py` setup on `Qwen/Qwen3.5-4B` (57,344 screened, 4,987 already known, 623 locality questions; base
+WikiText PPL 16.08, base MMLU 70.75%; record in `results/stream_q4b/results.json`):
+
+| facts | taught | rephrased | persona | earlier, taught | unrelated kept | unchanged | s per fact | added neurons per layer |
+|---|---|---|---|---|---|---|---|---|
+| 1,000 | 70.8% | 50.6% | 25.7% | | 98.6% | 94.4% | 2.43 | 1,952 |
+| 2,000 | 71.7% | 48.6% | 22.8% | 70.5% | 99.0% | 94.5% | 2.40 | 3,812 |
+| 3,000 | 71.0% | 52.2% | 27.0% | 71.0% | 97.9% | 93.7% | 2.40 | 5,954 |
+| 4,000 | 65.9% | 48.4% | 23.4% | 69.6% | 98.4% | 93.6% | 2.78 | 7,442 |
+| 5,000 | 63.5% | 44.3% | 23.0% | 70.1% | 97.8% | 93.6% | 3.01 | 9,302 |
+
+At 5,000 facts, WikiText perplexity is **16.0767** (base 16.0789) and MMLU is **70.75%** (base 70.75%, 0.00% drop),
+with only 26 / 4,092 subjects switched off (0.64%). The run continues to 10,000 facts alongside the same three LoRA
+baselines.
+
 ## Files
 
 - `run_checks.py`: parity, save and load, learning without an answer key, and moving facts to Qwen3.5-4B.
@@ -197,3 +241,6 @@ refuses exactly these.
 - `results/stream_q08/results.json`: the WikiBigEdit stream (2.1.0) to 12,000 facts, with the time of every fact;
   `common_words.json`, the forgetting check.
 - `results/stream_211`, `stream_ctx`, `stream_s40off`: the first 1,000 facts of that stream with each 2.1.1 setting.
+- `results/10k_q08/`: 10,000-fact 4-way `Qwen3.5-0.8B` Sthiti vs LoRA comparison (`sthiti`, `lora_2e4`, `lora_2e5`,
+  `lora_replay16`, `compare_q08_10k.md`, `common_words_10k.json`).
+- `results/stream_q4b/results.json`: `Qwen3.5-4B` WikiBigEdit stream to 5,000 facts (in progress to 10,000).
