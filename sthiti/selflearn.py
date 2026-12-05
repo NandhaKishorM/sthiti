@@ -21,10 +21,23 @@ QUIZ = ("Here is a piece of information:\n\"{text}\"\n\nWrite 5 different short 
 CHECK = "Information: %s\n\n%s"
 
 
+_ABBREV = re.compile(r"(?:^|\s)(?:[A-Z]|St|Dr|Mr|Mrs|Ms|Jr|Sr|Prof|Gen|Col|Capt|Lt|Sgt|Mt|Ft|No|Vol|vs|etc|Inc|Ltd|"
+                     r"Co|Corp|Bros|Rev|Hon|Gov|Sen|Rep|Pres|Ave|Rd|Blvd|U\.S|U\.K|U\.N|e\.g|i\.e)\.$")
+
+
 def sentences(text: str) -> List[str]:
-    """Split a passage into sentences (on . ! ? followed by a space and a capital letter or a digit)."""
+    """Split a passage into sentences: on . ! ? followed by a space and a capital letter or a digit, but not after
+    an initial or a common abbreviation (J. R. R. Tolkien, St. Louis, Dr. Okafor)."""
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])", text.strip())
-    return [p.strip() for p in parts if p.strip()]
+    out: List[str] = []
+    for p in (p.strip() for p in parts):
+        if not p:
+            continue
+        if out and _ABBREV.search(out[-1]):
+            out[-1] = out[-1] + " " + p
+        else:
+            out.append(p)
+    return out
 
 
 def parse(text: str) -> List[Dict[str, str]]:

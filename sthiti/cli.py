@@ -1,136 +1,128 @@
-"""The `sthiti` command.
+"""The `sthiti` command: learn a stream of JSON lines into a model, saved as a plain transformers checkpoint.
 
-    sthiti learn  memory.sthiti --model Qwen/Qwen3.5-0.8B --question "..." --answer "..." [--subject "..."]
-    sthiti learn  memory.sthiti --model Qwen/Qwen3.5-0.8B --csv facts.csv      # columns question,answer[,subject]
-    sthiti read   memory.sthiti --model Qwen/Qwen3.5-0.8B --text "..."         # or --file notes.txt
-    sthiti ask    memory.sthiti "Where was Lotte Tarraen born?"
-    sthiti facts  memory.sthiti
-    sthiti forget memory.sthiti "Lotte Tarraen"
-    sthiti switch memory.sthiti --model Qwen/Qwen3.5-4B --out memory-4b.sthiti
-    sthiti export memory.sthiti ./merged-model
+    sthiti learn Qwen/Qwen3.5-0.8B --out ./with-facts < facts.jsonl    # {"question": ..., "answer": ...} per line
+    sthiti learn ./with-facts --file more.jsonl                        # keep learning; rerun the same to resume
+    sthiti ask    ./with-facts "Where was Lotte Tarraen born?"
+    sthiti facts  ./with-facts
+    sthiti forget ./with-facts "Lotte Tarraen"
 """
 
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import os
+import shutil
 import sys
 from typing import List, Optional
 
 
-def _open(args, create: bool):
-    from .core import Sthiti
+def _load(path: str, device: Optional[str] = None):
+    from . import model as M
 
-    kw = {}
-    if getattr(args, "layer", None) is not None:
-        kw["layer"] = args.layer
-    if getattr(args, "device", None):
-        kw["device"] = args.device
-    if os.path.exists(args.memory):
-        return Sthiti.load(args.memory, model=getattr(args, "model", None), **kw)
-    if not create:
-        sys.exit("no memory file at %s" % args.memory)
-    if not getattr(args, "model", None):
-        sys.exit("a new memory needs --model")
-    return Sthiti(args.model, **kw)
+    model, tok, _ = M.load(path, device=device)
+    return model, tok
 
 
-def _report(results) -> None:
-    for r in results:
-        state = "learned" if r.written else "not learned"
-        what = ("%s | %s | %s" % (r.subject, r.question, r.answer)) if r.question else (r.source or "")
-        line = "%-11s %s" % (state, what)
-        if r.note:
-            line += "  (%s)" % r.note
-        if r.switched_off:
-            line += "  [switched off: %s]" % ", ".join(r.switched_off)
-        print(line)
+def _save(model, tok, out: str) -> None:
+    """Save next to `out` and swap it in, so an interrupted save never leaves a half-written checkpoint."""
+    tmp, old = out.rstrip("/") + ".saving", out.rstrip("/") + ".old"
+    shutil.rmtree(tmp, ignore_errors=True)
+    model.save_pretrained(tmp)
+    tok.save_pretrained(tmp)
+    if os.path.exists(out):
+        shutil.rmtree(old, ignore_errors=True)
+        os.replace(out, old)
+    os.replace(tmp, out)
+    shutil.rmtree(old, ignore_errors=True)
+
+
+def _lines(path: Optional[str]):
+    fh = open(path, encoding="utf-8") if path else sys.stdin
+    try:
+        for line in fh:
+            if line.strip():
+                yield line
+    finally:
+        if path:
+            fh.close()
 
 
 def main(argv: Optional[List[str]] = None) -> None:
     from . import __version__
 
-    ap = argparse.ArgumentParser(prog="sthiti", description="A language model that keeps learning, fact by fact.")
+    ap = argparse.ArgumentParser(prog="sthiti", description="Teach a model facts one at a time, in its own weights.")
     ap.add_argument("--version", action="version", version="sthiti %s" % __version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
-
-    def common(p, model: bool = True):
-        p.add_argument("memory", help="the memory file (.sthiti)")
-        if model:
-            p.add_argument("--model", help="Hugging Face model name or path")
-            p.add_argument("--layer", type=int, help="the layer the neurons go in (default: a fifth of the way up)")
-            p.add_argument("--device", help="cuda, mps or cpu (default: the fastest available)")
-
-    p = sub.add_parser("learn", help="learn facts with their answers")
-    common(p)
-    p.add_argument("--question")
-    p.add_argument("--answer")
-    p.add_argument("--subject")
-    p.add_argument("--csv", help="a CSV file with columns question, answer and optionally subject")
-    p = sub.add_parser("read", help="learn from text with no answers given")
-    common(p)
-    p.add_argument("--text")
-    p.add_argument("--file")
-    p = sub.add_parser("ask", help="ask the model a question")
-    common(p)
+    p = sub.add_parser("learn", help="learn JSON lines one at a time: {\"question\", \"answer\"} or {\"text\"}")
+    p.add_argument("model", help="a Hugging Face model name or a local checkpoint")
+    p.add_argument("--out", help="where to save (default: the model's own folder)")
+    p.add_argument("--file", help="JSON lines to learn (default: standard input)")
+    p.add_argument("--every", type=int, default=1000, help="save every N lines (default 1000)")
+    p.add_argument("--device")
+    p = sub.add_parser("ask", help="answer a question")
+    p.add_argument("model")
     p.add_argument("question", nargs="+")
-    p = sub.add_parser("facts", help="list what the memory holds")
-    p.add_argument("memory")
+    p.add_argument("--device")
+    p = sub.add_parser("facts", help="list what a checkpoint has learned")
+    p.add_argument("model")
     p = sub.add_parser("forget", help="remove a subject")
-    common(p)
+    p.add_argument("model")
     p.add_argument("subject")
-    p = sub.add_parser("switch", help="learn the same facts in another model")
-    common(p)
-    p.add_argument("--out", required=True)
-    p = sub.add_parser("export", help="write a plain checkpoint with the neurons inside")
-    common(p, model=False)
-    p.add_argument("out")
+    p.add_argument("--out")
+    p.add_argument("--device")
     args = ap.parse_args(argv)
 
+    from . import core
+
     if args.cmd == "facts":
-        from safetensors import safe_open
+        from transformers import AutoConfig
 
-        with safe_open(args.memory, "pt") as f:
-            meta = f.metadata() or {}
-        print("model %s, layer %s" % (meta.get("model"), meta.get("layer")))
-        for e in json.loads(meta.get("entries", "[]")):
-            for fact in e["facts"]:
-                print("%s | %s | %s" % (e["subject"], fact["question"], fact["answer"]))
-        return
-    if args.cmd == "switch":
-        from .core import Sthiti
-
-        s = Sthiti.load(args.memory, model=args.model)
-        s.save(args.out)
-        print("%d fact(s) now in %s: %s" % (s.stats()["facts"], args.model, args.out))
+        cfg = getattr(AutoConfig.from_pretrained(args.model), core.KEY, None) or {}
+        for e in cfg.get("subjects", []):
+            for f in e["facts"]:
+                print(json.dumps({"subject": e["subject"], "question": f["question"], "answer": f["answer"]}))
         return
 
-    s = _open(args, create=args.cmd in ("learn", "read"))
     if args.cmd == "learn":
-        if args.csv:
-            with open(args.csv, newline="", encoding="utf-8") as fh:
-                rows = [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(fh)]
-        elif args.question and args.answer:
-            rows = [{"question": args.question, "answer": args.answer, "subject": args.subject}]
-        else:
-            sys.exit("give --question and --answer, or --csv")
-        _report(s.learn_many(rows))
-        s.save(args.memory)
-    elif args.cmd == "read":
-        text = args.text if args.text else open(args.file, encoding="utf-8").read() if args.file else None
-        if not text:
-            sys.exit("give --text or --file")
-        _report(s.read(text))
-        s.save(args.memory)
+        out = args.out or args.model
+        if not os.path.isdir(out) and not args.out:
+            sys.exit("give --out for a model that is not a local folder")
+        src = out if os.path.isfile(os.path.join(out, "config.json")) else args.model
+        model, tok = _load(src, args.device)
+        done = (getattr(model.config, core.KEY, None) or {}).get("progress", 0)
+        if done:
+            print("resuming after %d lines" % done, flush=True)
+        n = skipped = 0
+        for k, line in enumerate(_lines(args.file)):
+            if k < done:
+                continue
+            try:
+                res = core.learn(model, tok, line)
+                skipped += sum(not r.written for r in res)
+            except (ValueError, KeyError, TypeError) as e:
+                skipped += 1
+                print("line %d skipped: %s" % (k + 1, e), file=sys.stderr, flush=True)
+            model.config.sthiti["progress"] = k + 1
+            n += 1
+            if (k + 1) % args.every == 0:
+                _save(model, tok, out)
+                st = core.stats(model)
+                print("%d lines | %d facts | %s s per fact | %d not learned" % (
+                    k + 1, st["facts"], st.get("seconds_per_fact"), skipped), flush=True)
+        if n or not os.path.isdir(out):
+            _save(model, tok, out)
+        print("done: %d facts in %s" % (core.stats(model)["facts"], out), flush=True)
     elif args.cmd == "ask":
-        print(s.ask(" ".join(args.question)))
+        from . import model as M
+
+        model, tok = _load(args.model, args.device)
+        system = (getattr(model.config, core.KEY, None) or {}).get("system")
+        print(M.generate(model, tok, [M.chat(tok, " ".join(args.question), system)], 64)[0].strip())
     elif args.cmd == "forget":
-        print("forgotten" if s.forget(args.subject) else "no such subject")
-        s.save(args.memory)
-    elif args.cmd == "export":
-        print("written to", s.export(args.out))
+        model, tok = _load(args.model, args.device)
+        print("forgotten" if core.forget(model, tok, args.subject) else "no such subject")
+        _save(model, tok, args.out or args.model)
 
 
 if __name__ == "__main__":

@@ -85,8 +85,8 @@ The model's feed-forward layer computes `down(silu(gate . x) * (up . x))` and ha
 rows `g` and `g - 6c`, up rows `c` and `c`, and down columns `V/6` and `-V/6`, where `c` is the input direction that
 reads about 1 on every token (it stands in for the missing bias) and `g` sets the score against the threshold.
 Together they output `(silu(z) - silu(z - 6)) V / 6`: nothing below the threshold, `V` well above it. Because the
-switch is soft, a reworded question still gets the whole answer. The pair can run beside the layer (the package does
-this) or be written into the layer as two ordinary neurons (`export`), which gives a plain checkpoint.
+switch is soft, a reworded question still gets the whole answer. The package writes the pair into the layer as two
+ordinary neurons, so the model stays a plain transformers model.
 
 Without an answer key, a loop goes on top. The model reads one sentence, writes up to five study questions with
 answers that each name the subject, answers each again with the sentence in front of it, drops the ones where the
@@ -159,10 +159,9 @@ write checked questions for only 127 of the 200 sentences, Sthiti reached 38.5% 
 wordings) and keys 0.01 to 0.06 s; learning one fact at a time on Qwen3.5-0.8B took about 1.1 to 1.4 s. On a MacBook
 M5 CPU (16 GB, float32) the one-time calibration took 1,305 s and each fact about 8 s for keys and 280 s for the value:
 Qwen3.5's linear-attention layers have no fast CPU path, and the machine was swapping. Each subject adds 2 neurons,
-6 x hidden-size parameters (12 KB on the 0.8B, 30 KB on the 4B in bfloat16). Beside the layer, 1,000 subjects add
-about 2% of the 0.8B's feed-forward work. A plain exported checkpoint must keep one feed-forward width in every
-layer, so it pads every layer with zero neurons: 0.29 MB per subject on the 0.8B and 0.98 MB on the 4B, and 56% and
-22% more feed-forward work at 1,000 subjects.
+6 x hidden-size parameters (12 KB on the 0.8B, 30 KB on the 4B in bfloat16). A transformers checkpoint must keep
+one feed-forward width in every layer, so every layer is padded with zero neurons: 0.29 MB per subject on the 0.8B
+and 0.98 MB on the 4B, and 56% and 22% more feed-forward work at 1,000 subjects.
 
 ## What is new and what is not
 
@@ -185,68 +184,72 @@ methods above on these streams, so this is a statement of what is different, not
     pip install sthiti
 
 ```python
-from sthiti import Sthiti
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import sthiti
 
-s = Sthiti("Qwen/Qwen3.5-0.8B")       # any Hugging Face causal language model; cuda, mps or cpu
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B")
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
 
-# with an answer key
-s.learn("Where was Lotte Tarraen born?", "Vienna", subject="Lotte Tarraen")
-s.learn_many([{"question": "Who wrote Salt Roads?", "answer": "Mirela Okafor", "subject": "Salt Roads"}])
+for item in stream:                              # {"question": "...", "answer": "..."}, one at a time
+    sthiti.learn(model, tokenizer, item)         # written into the model's weights
 
-# without one: it writes and checks its own study questions, one sentence at a time
-s.read("Ines Morrow was born in Utrecht. Kestrel Bay is a novel by Tomas Reyes.")
-
-s.ask("Where was Lotte Tarraen born?")          # the first line of its answer
-s.facts()                                       # what it holds, and whether each subject is on
-s.forget("Lotte Tarraen")                       # remove a subject; the model is as it was for that name
-s.save("memory.sthiti")                         # the facts as text, with their keys, thresholds and values
-
-s = Sthiti.load("memory.sthiti")                                 # same model: restored as saved
-s4 = Sthiti.load("memory.sthiti", model="Qwen/Qwen3.5-4B")       # another model: every fact learned again on it
-s4.export("qwen3.5-4b-with-facts")             # a plain checkpoint with the neurons inside
+model.save_pretrained("qwen-with-facts")         # a plain checkpoint
+tokenizer.save_pretrained("qwen-with-facts")
 ```
 
-`learn` and `read` return what happened to each fact: whether it was written, the value's loss before and after, and
-any subject it switched off. The memory file keeps every fact as text next to the tensors, so switching to another
-model, or a newer one, learns the same facts again there.
+Everything else is transformers. `model.generate` answers with the new facts; `AutoModelForCausalLM.from_pretrained
+("qwen-with-facts")` loads them, because they are in the weights; and a loaded model keeps learning with the same
+`sthiti.learn`, because what learning needs next is kept in `config.sthiti`.
 
-The same from the command line:
+An item is a dict or a JSON string:
 
-    sthiti learn  memory.sthiti --model Qwen/Qwen3.5-0.8B --question "Where was Lotte Tarraen born?" --answer Vienna
-    sthiti learn  memory.sthiti --csv facts.csv                # columns question, answer and optionally subject
-    sthiti read   memory.sthiti --file notes.txt
-    sthiti ask    memory.sthiti "Where was Lotte Tarraen born?"
-    sthiti facts  memory.sthiti
-    sthiti forget memory.sthiti "Lotte Tarraen"
-    sthiti switch memory.sthiti --model Qwen/Qwen3.5-4B --out memory-4b.sthiti
-    sthiti export memory.sthiti ./merged
+- `{"question": "...", "answer": "..."}`, optionally with `"subject"`, the name the question is about (when it is
+  missing, the model is asked which name the question is about);
+- `{"text": "..."}` with no answer: the model writes its own study questions about each sentence, keeps the ones it
+  answers the same way with the sentence in front of it, and learns those.
+
+`sthiti.learn` returns what happened to each fact (written or switched off, and why). `sthiti.facts(model)` lists
+what a model has learned, `sthiti.forget(model, tokenizer, subject)` removes a subject, and `sthiti.stats(model)`
+counts. Moving the facts to another model is replaying them: `for f in sthiti.facts(old): sthiti.learn(new, tok, f)`.
+
+The same from the command line, for JSON lines:
+
+    sthiti learn Qwen/Qwen3.5-0.8B --out ./with-facts < facts.jsonl   # saves every 1,000 lines; rerun to resume
+    sthiti learn ./with-facts --file more.jsonl
+    sthiti ask    ./with-facts "Where was Lotte Tarraen born?"
+    sthiti facts  ./with-facts
+    sthiti forget ./with-facts "Lotte Tarraen"
 
 Notes.
 
-- **Layer.** By default a fifth of the way up (layer 5 of 24, 6 of 32, as in the studies); `layer=` changes it.
-- **Calibration.** The first fact on a new model reads what the neurons must stay silent on: the first 200 WikiText-103
-  paragraphs longer than 40 words, as in the studies, and 400 PopQA questions (the studies used questions the model
-  already answered correctly). It is downloaded once with `datasets` and cached in `~/.cache/sthiti` (`STHITI_CACHE`).
-  Pass `negatives=[...]` to use your own texts, for example offline.
-- **Subjects.** The subject must appear in every wording of a fact. If you leave it out, the model is asked which
-  name the question is about. Several facts about one subject share its neurons, and its value is fitted on all of
-  them together.
-- **Prompt.** Facts are learned and asked under one system prompt (`system=`, by default "Answer with only the
-  answer: a single word, name, or number. No explanation."). Asking under another prompt is untested.
-- **Architectures.** The neurons attach to whatever feed-forward block a decoder layer has: dense, mixture of experts
-  or LFM2. `export` needs dense gated SiLU layers of one width (Llama, Qwen, Mistral and similar); for the others,
-  keep the memory file.
+- **Asking.** Facts are learned in the model's chat format with no system prompt and, for Qwen3.5, thinking off, so
+  ask the same way: `tokenizer.apply_chat_template([{"role": "user", "content": question}],
+  add_generation_prompt=True, enable_thinking=False)`. Another system prompt is untested; `system=` on the first
+  `learn` sets one.
+- **Size.** Each new subject adds 2 neurons to one early feed-forward layer (layer 5 of 24 on Qwen3.5-0.8B, 6 of 32
+  on the 4B). A transformers checkpoint has one feed-forward width for every layer, so every layer is widened by the
+  same amount, with zeros outside the learning layer: 0.29 MB per subject on Qwen3.5-0.8B and 0.98 MB on the 4B in
+  bfloat16, and proportionally more feed-forward work. The width grows in steps (a quarter, at least 64 subjects).
+- **Models.** Dense gated SiLU feed-forward layers: Llama, Qwen (including Qwen3.5), Mistral and similar. Mixtures
+  of experts and LFM2 are refused with a clear error for now.
+- **Calibration.** The first fact on a new model reads what the neurons must stay silent on: the first 200
+  WikiText-103 paragraphs longer than 40 words, as in the studies, and 400 PopQA questions. It is downloaded once with
+  `datasets` and cached in `~/.cache/sthiti` (`STHITI_CACHE`), keyed by the model's weights; `negatives=[...]` on the
+  first `learn` uses your own texts.
+- **In production.** One lock per model serialises learning. A bad item raises `ValueError` (the command line skips
+  and reports it). Value fitting retries with smaller batches if the GPU runs out of memory. The command line saves
+  by writing a new folder and swapping it in, so an interrupted save never leaves a half-written checkpoint. Learning
+  sets no gradients on your model's weights and restores `requires_grad` afterwards.
 - **Speed.** On Qwen3.5 with a GPU, installing `flash-linear-attention` makes the linear-attention layers fast.
-  The package sets `USE_HUB_KERNELS=NO` unless you set it, so `transformers` does not fetch kernel code from the
-  Hub when a model loads; the studies ran the same way.
+  `sthiti` sets `USE_HUB_KERNELS=NO` unless you set it, so `transformers` does not fetch kernel code from the Hub when
+  a model loads; the studies ran the same way.
 
-What has been exercised: the package is a port of the study scripts, and its tests run on CPU on tiny random models
-of six kinds (Llama, Qwen2, Mixtral and Qwen2-MoE experts, LFM2, and Qwen3.5's hybrid attention). They check that
-nothing changes before a fact is learned, that a subject's pair is fully on at its own wording and off on ordinary
-text, that the value fit lowers the loss, that save and load restore its outputs, that switching models learns
-every fact again, that forgetting returns the model to its original outputs, and that an exported checkpoint gives
-the same outputs as the model with the pair beside it. The package itself has not yet been run on a real model end
-to end; the numbers above are the study scripts'.
+What has been exercised: the tests run on CPU on tiny random models built in memory: learning writes into the weights,
+`save_pretrained` and `from_pretrained` give back the same model (Llama, Qwen2 and Qwen3.5's hybrid attention), a
+reloaded model keeps learning with the same thresholds, forgetting returns the original outputs, a subject's two
+neurons are fully on at its own wording and off on ordinary text, facts move to another model by replay, text items
+learn without an answer key, and the command line resumes a stream. The GPU runs on real models are in
+[studies/continual](studies/continual/README.md).
 
 ## Limitations
 

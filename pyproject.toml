@@ -40,6 +40,9 @@ Issues = "https://github.com/NandhaKishorM/sthiti/issues"
 [tool.setuptools]
 packages = ["sthiti"]
 
+[tool.setuptools.package-data]
+sthiti = ["py.typed"]
+
 [tool.setuptools.dynamic]
 version = { attr = "sthiti.__version__" }
 

@@ -24,11 +24,12 @@ def default_texts(tok, system: str, n_wiki: int = 200, n_questions: int = 400) -
             if len(wiki) == n_wiki:
                 break
     qs = []
-    for i, row in enumerate(load_dataset("akariasai/PopQA", split="test", streaming=True)):
-        if i % 35 == 0:
-            qs.append(row["question"])
-            if len(qs) == n_questions:
-                break
+    if n_questions > 0:
+        for i, row in enumerate(load_dataset("akariasai/PopQA", split="test", streaming=True)):
+            if i % 35 == 0:
+                qs.append(row["question"])
+                if len(qs) == n_questions:
+                    break
     return wiki + [chat(tok, q, system) for q in qs]
 
 
