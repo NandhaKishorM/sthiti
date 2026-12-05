@@ -273,3 +273,47 @@ def test_forgetting_one_subject_leaves_the_others_as_they_were(tok, opts):
     before = logits(model, tok, text)
     sthiti.forget(model, tok, S)
     assert same(logits(model, tok, text), before, tol=1e-3)
+
+
+def test_preservation_keeps_other_answers_about_the_subject(tok, opts):
+    moved = {}
+    for keep in (False, True):
+        model = tiny(tok)
+        text = chat(tok, "Tell me about Lotte Tarraen.", None)
+        base = logits(model, tok, text)
+        r = sthiti.learn(model, tok, ITEM, **{**opts, "steps": 60, "preserve": keep})[0]
+        assert r.written and r.loss_after < r.loss_before
+        assert model.config.sthiti["preserve"] is keep
+        moved[keep] = float((logits(model, tok, text)[0, -1] - base[0, -1]).abs().max())
+    print("next-token logits moved on 'Tell me about': without %.3f, with %.3f" % (moved[False], moved[True]))
+    assert moved[True] < moved[False]
+
+
+def test_preservation_can_be_switched_on_a_model_that_already_learned(tok, opts):
+    model = tiny(tok)
+    sthiti.learn(model, tok, ITEM, **{**opts, "steps": 5})
+    assert model.config.sthiti["preserve"] is True
+    other = {"question": "What instrument does Piet van Daalen play?", "answer": "cello", "subject": "Piet van Daalen"}
+    sthiti.learn(model, tok, other, preserve=False)
+    assert model.config.sthiti["preserve"] is False
+    sthiti.learn(model, tok, {**other, "answer": "viola"}, preserve_weight=2)
+    assert model.config.sthiti["preserve"] is False and model.config.sthiti["preserve_weight"] == 2.0
+
+
+def test_chat_history_puts_earlier_turns_before_the_question(tok):
+    plain = chat(tok, "Tell me about Lotte Tarraen.", None)
+    told = chat(tok, "Tell me about Lotte Tarraen.", None, [("Where was Lotte Tarraen born?", "Vienna")])
+    assert told.endswith(plain[plain.index("Tell me about"):])
+    assert told.index("Vienna") < told.index("Tell me about") and "Vienna" not in plain
+
+
+def test_preservation_reference_is_the_model_knowing_the_fact(tok, opts):
+    model = tiny(tok)
+    sthiti.learn(model, tok, ITEM, **{**opts, "steps": 5})
+    st = sthiti.core._STATES[model]
+    known = [[(ITEM["question"], ITEM["answer"])]]
+    with_ctx = st._keep(model, tok, ["Lotte Tarraen"], known)[0]
+    st.cfg["preserve_context"] = False
+    without = st._keep(model, tok, ["Lotte Tarraen"], known)[0]
+    assert with_ctx and all(r[4] == tuple(known[0]) for r in with_ctx)
+    assert without and all(r[4] == () for r in without)

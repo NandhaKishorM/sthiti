@@ -110,6 +110,13 @@ def main():
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--n_switch", type=int, default=300)
     ap.add_argument("--after_parity", action="store_true", help="reuse the recorded parity run and its checkpoint")
+    ap.add_argument("--only_parity", action="store_true", help="stop after the parity run")
+    # The recorded run used sthiti 2.1.0's settings, which these defaults repeat; 2.1.1's defaults are
+    # --steps 40 --preserve 1 --preserve_weight 16.
+    ap.add_argument("--steps", type=int, default=20)
+    ap.add_argument("--preserve", type=int, default=0)
+    ap.add_argument("--preserve_weight", type=float, default=16.0)
+    ap.add_argument("--context", type=int, default=0, help="1: keep what the model says knowing the fact")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     rpath = os.path.join(args.out, "results.json")
@@ -137,13 +144,31 @@ def main():
         tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
         known_q = [chat(tok, it["question"], SYSTEM) for k in ("same_rel_check", "other_rel_check") for it in pools[k]]
         negatives = default_texts(tok, SYSTEM, n_wiki=200, n_questions=0) + known_q
-        opts = {"layer": 5, "system": SYSTEM, "steps": 20, "cache_dir": cache, "negatives": negatives}
+        opts = {
+            "layer": 5,
+            "system": SYSTEM,
+            "steps": args.steps,
+            "cache_dir": cache,
+            "negatives": negatives,
+            "preserve": bool(args.preserve),
+            "preserve_weight": args.preserve_weight,
+            "preserve_context": bool(args.context),
+        }
     else:
         # 1. parity, one sthiti.learn per fact
         model, tok = load("Qwen/Qwen3.5-0.8B")
         known_q = [chat(tok, it["question"], SYSTEM) for k in ("same_rel_check", "other_rel_check") for it in pools[k]]
         negatives = default_texts(tok, SYSTEM, n_wiki=200, n_questions=0) + known_q
-        opts = {"layer": 5, "system": SYSTEM, "steps": 20, "cache_dir": cache, "negatives": negatives}
+        opts = {
+            "layer": 5,
+            "system": SYSTEM,
+            "steps": args.steps,
+            "cache_dir": cache,
+            "negatives": negatives,
+            "preserve": bool(args.preserve),
+            "preserve_weight": args.preserve_weight,
+            "preserve_context": bool(args.context),
+        }
         base = right(model, tok, pools, SYSTEM)
         rec["parity_base"] = {
             "general": general(model, tok),
@@ -179,6 +204,8 @@ def main():
         rec["parity_study"] = {k: last.get(k) for k in ("all_earlier_test", "known_kept", "disabled", "general")}
         log("parity", json.dumps(rec["parity"]), "study", json.dumps(rec["parity_study"]))
         save(rec, rpath)
+        if args.only_parity:
+            return
 
     # 2. save_pretrained, from_pretrained, keep learning
     probe = [f["test_question"] for f in stream[:300]] + [it["question"] for it in pools["same_rel_test"][:200]]

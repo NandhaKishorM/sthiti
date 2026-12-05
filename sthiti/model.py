@@ -115,18 +115,23 @@ def hidden_size(model) -> int:
     return int(text_config(model).hidden_size)
 
 
-def chat(tok, user: str, system: Optional[str] = SYSTEM) -> str:
-    """The prompt text for one user turn, thinking off where the template supports it."""
+def chat(tok, user: str, system: Optional[str] = SYSTEM, history: Sequence[Tuple[str, str]] = ()) -> str:
+    """The prompt text for one user turn, thinking off where the template supports it. `history` is earlier
+    (question, answer) turns of the same conversation."""
+    turns = [m for q, a in history for m in ({"role": "user", "content": q}, {"role": "assistant", "content": a})]
     if getattr(tok, "chat_template", None):
-        msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+        msgs = ([{"role": "system", "content": system}] if system else []) + turns + [{"role": "user", "content": user}]
         try:
             return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
         except Exception:  # templates without a system role
             if not system:
                 raise
-            msgs = [{"role": "user", "content": system + "\n\n" + user}]
+            first = turns[0]["content"] if turns else user
+            msgs = [{"role": "user", "content": system + "\n\n" + first}] + (turns[1:] + [
+                {"role": "user", "content": user}] if turns else [])
             return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
-    return ("%s\n\n" % system if system else "") + "Question: %s\nAnswer:" % user
+    past = "".join("Question: %s\nAnswer: %s\n\n" % (q, a) for q, a in history)
+    return ("%s\n\n" % system if system else "") + past + "Question: %s\nAnswer:" % user
 
 
 def turn_end(tok) -> List[int]:

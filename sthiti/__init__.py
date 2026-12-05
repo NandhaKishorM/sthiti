@@ -13,6 +13,6 @@
 
 from .core import Learned, facts, forget, learn, stats
 
-__version__ = "2.1.0"
+__version__ = "2.1.1"
 
 __all__ = ["learn", "facts", "forget", "stats", "Learned", "__version__"]

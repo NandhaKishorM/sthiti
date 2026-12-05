@@ -40,6 +40,13 @@ from .selflearn import quiz, sentences, to_facts
 
 KEY = "sthiti"
 FORMAT = 3
+# General prompts whose answers a new fact must leave as they were (the model's other knowledge of the subject).
+PRESERVE = ("Tell me about {s}.", "What is {s} known for?")
+PRESERVE_TOKENS = 24
+PRESERVE_WEIGHT = 16.0
+STEPS = 40
+# Options that may change on any call, not only the first.
+LIVE = {"preserve": bool, "preserve_weight": float, "preserve_context": bool}
 CALIBRATION_FORMAT = "sthiti.calibration/1"
 log = logging.getLogger("sthiti")
 _OOM = getattr(torch.cuda, "OutOfMemoryError", RuntimeError)
@@ -72,13 +79,17 @@ def learn(model, tokenizer, item: Union[Dict, str], **options) -> List[Learned]:
     sentence in front of it, and learns those.
 
     Options, used on the first item and kept in `config.sthiti`: layer (default a fifth of the way up), system (the
-    system prompt facts are learned and asked under; default none), steps (20), negatives (texts the neurons must
-    stay silent on; default WikiText-103 and PopQA), cache_dir.
+    system prompt facts are learned and asked under; default none), steps (40), negatives (texts the neurons must
+    stay silent on; default WikiText-103 and PopQA), preserve (True: while a fact is fitted, "Tell me about {subject}."
+    and "What is {subject} known for?" must go on as the model answered them before, so a new fact about a subject
+    changes the taught answer and leaves the model's other knowledge of that subject alone), preserve_weight (16.0),
+    cache_dir. preserve and preserve_weight may also be changed on any later call.
     """
     if isinstance(item, str):
         item = json.loads(item)
     st = _state(model, tokenizer, options)
     with st.lock:
+        st.cfg.update({k: t(options[k]) for k, t in LIVE.items() if options.get(k) is not None})
         if not item.get("question") and item.get("text"):
             return st.read(model, tokenizer, str(item["text"]))
         return [st.learn(model, tokenizer, item)]
@@ -134,10 +145,11 @@ class _State:
         if cfg is None:
             layer = options.get("layer")
             cfg = {"format": FORMAT, "layer": M.default_layer(len(layers)) if layer is None else int(layer),
-                   "system": options.get("system"), "steps": int(options.get("steps", 20)),
+                   "system": options.get("system"), "steps": int(options.get("steps", STEPS)),
                    "lr_rel": float(options.get("lr_rel", 0.1)), "cap_rel": float(options.get("cap_rel", 2.5)),
                    "base_model": M.name_of(model), "base_width": int(tc.intermediate_size), "slots": 0,
-                   "free": [], "subjects": [], "progress": 0,
+                   "free": [], "subjects": [], "progress": 0, "preserve": bool(options.get("preserve", True)),
+                   "preserve_weight": float(options.get("preserve_weight", PRESERVE_WEIGHT)),
                    "negatives": "default" if options.get("negatives") is None else _digest(options["negatives"])}
         self.cfg = cfg
         self.layer = int(cfg["layer"])
@@ -190,10 +202,15 @@ class _State:
             from safetensors.torch import save_file
 
             os.makedirs(os.path.dirname(path), exist_ok=True)
-            tmp = path + ".tmp"
-            save_file(self.calib.tensors(), tmp, metadata={"format": CALIBRATION_FORMAT, "snr": str(self.calib.snr),
-                                                           "texts": json.dumps(self.calib.texts)})
-            os.replace(tmp, path)
+            tmp = "%s.%d.%d.tmp" % (path, os.getpid(), threading.get_ident())   # one per writer, then one rename
+            try:
+                save_file(self.calib.tensors(), tmp, metadata={"format": CALIBRATION_FORMAT,
+                                                               "snr": str(self.calib.snr),
+                                                               "texts": json.dumps(self.calib.texts)})
+                os.replace(tmp, path)
+            finally:
+                if os.path.exists(tmp):
+                    os.remove(tmp)
         self.mu, self.cdir = self.calib.mu.to(dev), self.calib.cdir.to(dev)
         return self.calib
 
@@ -258,10 +275,13 @@ class _State:
         if not rows:
             return {}
         self.silence(rows)
-        items = [(mem.entries[i]["subject"],
-                  [(w, f["answer"]) for f in mem.entries[i]["facts"]
-                   for w in [f["question"], "Answer briefly. " + f["question"]] + list(f.get("rephrasings", []))])
-                 for i in rows]
+        subjects = [mem.entries[i]["subject"] for i in rows]
+        items = []
+        known = [[(f["question"], f["answer"]) for f in mem.entries[i]["facts"]] for i in rows]
+        for i, subj, kept in zip(rows, subjects, self._keep(model, tok, subjects, known)):
+            ans = [(w, f["answer"], 1.0, True) for f in mem.entries[i]["facts"]
+                   for w in [f["question"], "Answer briefly. " + f["question"]] + list(f.get("rephrasings", []))]
+            items.append((subj, ans + kept))
         batch = 16
         trainable = [p for p in model.parameters() if p.requires_grad]   # only the value is fitted
         for p in trainable:
@@ -285,6 +305,22 @@ class _State:
         for k, i in enumerate(rows):
             mem.V[i] = V[k].to(mem.device)
         return {i: (float(lb[k]), float(la[k])) for k, i in enumerate(rows)}
+
+    def _keep(self, model, tok, subjects: List[str], known: List[List[tuple]]) -> List[List[tuple]]:
+        """Preservation rows for each subject: general prompts about it, and what the model says to them while these
+        subjects' neurons are silent. With preserve_context (the default) the model is first shown the subject's facts
+        as earlier turns of the conversation, so the reply to keep is what it says knowing them: a new value then
+        changes what the facts change and leaves the rest of what the model says about the subject alone. One
+        generation for all of them."""
+        if not self.cfg.get("preserve", True) or not subjects:
+            return [[] for _ in subjects]
+        ctx = bool(self.cfg.get("preserve_context", True))
+        k = len(PRESERVE)
+        prompts = [(t.format(s=s), tuple(h) if ctx else ()) for s, h in zip(subjects, known) for t in PRESERVE]
+        outs = M.generate(model, tok, [M.chat(tok, p, self.system, h) for p, h in prompts], PRESERVE_TOKENS)
+        w = float(self.cfg.get("preserve_weight", PRESERVE_WEIGHT))
+        rows = [(p, o.strip(), w, False, h) for (p, h), o in zip(prompts, outs)]
+        return [[r for r in rows[j * k:(j + 1) * k] if r[1]] for j in range(len(subjects))]
 
     def learn(self, model, tok, item: Dict) -> Learned:
         t0 = time.perf_counter()
