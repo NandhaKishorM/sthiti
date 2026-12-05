@@ -1,0 +1,442 @@
+{
+ "arm": "lora",
+ "args": {
+  "epochs": 10,
+  "lr": 0.0002,
+  "rank": 16,
+  "alpha": 32,
+  "batch": 16,
+  "check_every": 2,
+  "limit": 0,
+  "seed": 0,
+  "replay": 0,
+  "review": false
+ },
+ "env": {
+  "torch": "2.15.0+cu132",
+  "transformers": "5.26.0",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "python": "3.12.3",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "peft": "0.22.0",
+  "fla": "0.6.1"
+ },
+ "phases": {
+  "load": {
+   "seconds": 3.09,
+   "gpu_peak_gb": 1.5
+  },
+  "base_eval": {
+   "seconds": 36.66,
+   "gpu_peak_gb": 21.84
+  },
+  "test_eval_last": {
+   "seconds": 16.13,
+   "gpu_peak_gb": 22.35
+  }
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_seconds": 11.3,
+   "train_seconds_total": 11.3,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 2.5794,
+   "checked": false
+  },
+  {
+   "epoch": 2,
+   "train_seconds": 6.79,
+   "train_seconds_total": 18.09,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 1.7335,
+   "facts_learned": {
+    "n": 1000,
+    "match": 0.252,
+    "detail_recall": 0.252
+   },
+   "check": {
+    "facts_check": {
+     "n": 1000,
+     "match": 0.239,
+     "detail_recall": 0.239
+    },
+    "same_rel_check": {
+     "n": 337,
+     "match": 0.5638,
+     "detail_recall": 0.5638,
+     "kept_match": 0.5986,
+     "was_right_match": 284
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.4458,
+     "detail_recall": 0.4458,
+     "kept_match": 0.7658,
+     "was_right_match": 111
+    }
+   },
+   "verdict": {
+    "all": {
+     "fixed": 270,
+     "broken": 142,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 42,
+     "broken": 140,
+     "passes": false,
+     "clearly_hurts": true
+    },
+    "kept": false
+   },
+   "check_phase": {
+    "seconds": 11.15,
+    "gpu_peak_gb": 4.35
+   }
+  },
+  {
+   "epoch": 3,
+   "train_seconds": 6.57,
+   "train_seconds_total": 24.67,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 1.1681,
+   "checked": false
+  },
+  {
+   "epoch": 4,
+   "train_seconds": 6.47,
+   "train_seconds_total": 31.14,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 0.8268,
+   "facts_learned": {
+    "n": 1000,
+    "match": 0.557,
+    "detail_recall": 0.557
+   },
+   "check": {
+    "facts_check": {
+     "n": 1000,
+     "match": 0.502,
+     "detail_recall": 0.502
+    },
+    "same_rel_check": {
+     "n": 337,
+     "match": 0.4303,
+     "detail_recall": 0.4303,
+     "kept_match": 0.4577,
+     "was_right_match": 284
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.3375,
+     "detail_recall": 0.3375,
+     "kept_match": 0.5766,
+     "was_right_match": 111
+    }
+   },
+   "verdict": {
+    "all": {
+     "fixed": 522,
+     "broken": 202,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 32,
+     "broken": 201,
+     "passes": false,
+     "clearly_hurts": true
+    },
+    "kept": false
+   },
+   "check_phase": {
+    "seconds": 10.56,
+    "gpu_peak_gb": 4.33
+   }
+  },
+  {
+   "epoch": 5,
+   "train_seconds": 6.75,
+   "train_seconds_total": 37.9,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 0.5591,
+   "checked": false
+  },
+  {
+   "epoch": 6,
+   "train_seconds": 6.4,
+   "train_seconds_total": 44.3,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 0.3725,
+   "facts_learned": {
+    "n": 1000,
+    "match": 0.812,
+    "detail_recall": 0.812
+   },
+   "check": {
+    "facts_check": {
+     "n": 1000,
+     "match": 0.75,
+     "detail_recall": 0.75
+    },
+    "same_rel_check": {
+     "n": 337,
+     "match": 0.454,
+     "detail_recall": 0.454,
+     "kept_match": 0.4754,
+     "was_right_match": 284
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.325,
+     "detail_recall": 0.325,
+     "kept_match": 0.5676,
+     "was_right_match": 111
+    }
+   },
+   "verdict": {
+    "all": {
+     "fixed": 771,
+     "broken": 198,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 33,
+     "broken": 197,
+     "passes": false,
+     "clearly_hurts": true
+    },
+    "kept": false
+   },
+   "check_phase": {
+    "seconds": 9.76,
+    "gpu_peak_gb": 4.35
+   }
+  },
+  {
+   "epoch": 7,
+   "train_seconds": 6.43,
+   "train_seconds_total": 50.73,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 0.2204,
+   "checked": false
+  },
+  {
+   "epoch": 8,
+   "train_seconds": 6.25,
+   "train_seconds_total": 56.98,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 0.1067,
+   "facts_learned": {
+    "n": 1000,
+    "match": 0.974,
+    "detail_recall": 0.974
+   },
+   "check": {
+    "facts_check": {
+     "n": 1000,
+     "match": 0.929,
+     "detail_recall": 0.929
+    },
+    "same_rel_check": {
+     "n": 337,
+     "match": 0.4243,
+     "detail_recall": 0.4243,
+     "kept_match": 0.4507,
+     "was_right_match": 284
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.2958,
+     "detail_recall": 0.2958,
+     "kept_match": 0.5495,
+     "was_right_match": 111
+    }
+   },
+   "verdict": {
+    "all": {
+     "fixed": 941,
+     "broken": 206,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 25,
+     "broken": 206,
+     "passes": false,
+     "clearly_hurts": true
+    },
+    "kept": false
+   },
+   "check_phase": {
+    "seconds": 10.0,
+    "gpu_peak_gb": 4.34
+   }
+  },
+  {
+   "epoch": 9,
+   "train_seconds": 6.39,
+   "train_seconds_total": 63.37,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 0.0377,
+   "checked": false
+  },
+  {
+   "epoch": 10,
+   "train_seconds": 6.58,
+   "train_seconds_total": 69.96,
+   "train_gpu_peak_gb": 9.09,
+   "loss": 0.0182,
+   "facts_learned": {
+    "n": 1000,
+    "match": 0.991,
+    "detail_recall": 0.991
+   },
+   "check": {
+    "facts_check": {
+     "n": 1000,
+     "match": 0.948,
+     "detail_recall": 0.948
+    },
+    "same_rel_check": {
+     "n": 337,
+     "match": 0.4125,
+     "detail_recall": 0.4125,
+     "kept_match": 0.4366,
+     "was_right_match": 284
+    },
+    "other_rel_check": {
+     "n": 240,
+     "match": 0.2958,
+     "detail_recall": 0.2958,
+     "kept_match": 0.5495,
+     "was_right_match": 111
+    }
+   },
+   "verdict": {
+    "all": {
+     "fixed": 960,
+     "broken": 210,
+     "passes": true,
+     "clearly_hurts": false
+    },
+    "real_facts": {
+     "fixed": 25,
+     "broken": 210,
+     "passes": false,
+     "clearly_hurts": true
+    },
+    "kept": false
+   },
+   "check_phase": {
+    "seconds": 10.1,
+    "gpu_peak_gb": 4.35
+   }
+  }
+ ],
+ "base": {
+  "check": {
+   "facts_check": {
+    "n": 1000,
+    "match": 0.013,
+    "detail_recall": 0.013
+   },
+   "same_rel_check": {
+    "n": 337,
+    "match": 0.8427,
+    "detail_recall": 0.8427
+   },
+   "other_rel_check": {
+    "n": 240,
+    "match": 0.4625,
+    "detail_recall": 0.4625
+   }
+  },
+  "test": {
+   "facts_test": {
+    "n": 1000,
+    "match": 0.025,
+    "detail_recall": 0.025
+   },
+   "same_rel_test": {
+    "n": 363,
+    "match": 0.7052,
+    "detail_recall": 0.7052
+   },
+   "other_rel_test": {
+    "n": 240,
+    "match": 0.4667,
+    "detail_recall": 0.4667
+   },
+   "facts_learned": {
+    "n": 1000,
+    "match": 0.004,
+    "detail_recall": 0.004
+   }
+  },
+  "general": {
+   "wikitext_ppl": 28.8926,
+   "mmlu": 0.4775
+  }
+ },
+ "lora": {
+  "target_modules": 186,
+  "trainable_params": 10822656,
+  "module_kinds": [
+   "down_proj",
+   "gate_proj",
+   "in_proj_a",
+   "in_proj_b",
+   "in_proj_qkv",
+   "in_proj_z",
+   "k_proj",
+   "o_proj",
+   "out_proj",
+   "q_proj",
+   "up_proj",
+   "v_proj"
+  ]
+ },
+ "chosen_epoch": null,
+ "final_last": {
+  "epoch": 10,
+  "test": {
+   "facts_test": {
+    "n": 1000,
+    "match": 0.694,
+    "detail_recall": 0.694
+   },
+   "same_rel_test": {
+    "n": 363,
+    "match": 0.4022,
+    "detail_recall": 0.4022,
+    "kept_match": 0.4844,
+    "was_right_match": 256
+   },
+   "other_rel_test": {
+    "n": 240,
+    "match": 0.3333,
+    "detail_recall": 0.3333,
+    "kept_match": 0.6161,
+    "was_right_match": 112
+   },
+   "facts_learned": {
+    "n": 1000,
+    "match": 0.991,
+    "detail_recall": 0.991
+   }
+  },
+  "general": {
+   "wikitext_ppl": 35.4307,
+   "mmlu": 0.4525
+  },
+  "train_seconds_to_here": 69.96
+ },
+ "size": {
+  "trainable_params": 10822656,
+  "adapter_mb_fp16": 21.6
+ }
+}

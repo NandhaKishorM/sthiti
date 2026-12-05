@@ -1,0 +1,39 @@
+{
+ "args": {
+  "layer": 5,
+  "facts": 20,
+  "steps": 20,
+  "lr_rel": 0.1,
+  "cap_rel": 2.5,
+  "extra": true,
+  "threads": 10,
+  "n_known": 100
+ },
+ "machine": "Apple M5 laptop, 16 GB, CPU only",
+ "facts": [
+  {
+   "fact": 1,
+   "subject": "Shelter",
+   "answer": "Harlan Coben",
+   "taught_right": true,
+   "test_right": true,
+   "test_answer": "Harlan Coben",
+   "keys_seconds": 8.38,
+   "values_seconds": 277.26,
+   "separable": true
+  },
+  {
+   "fact": 2,
+   "subject": "Golden Valley County",
+   "answer": "Beach",
+   "taught_right": true,
+   "test_right": true,
+   "test_answer": "Beach",
+   "keys_seconds": 8.23,
+   "values_seconds": 285.73,
+   "separable": true
+  }
+ ],
+ "load_seconds": 3.9,
+ "once_seconds": 1305.2
+}

@@ -45,9 +45,9 @@ jobs:
       - name: No pickle, marshal, eval or exec on data; torch.load only with weights_only=True
         run: |
           if grep -rnE "pickle\.loads?\(|marshal\.loads?\(|(^|[^.a-z_])eval\(|(^|[^.a-z_])exec\(|yaml\.load\(" \
-              --include=*.py sthiti imprint scripts tests docs; then exit 1; fi
-          if grep -rnE "torch\.load\(" --include=*.py sthiti imprint scripts tests docs | grep -v "weights_only=True"; then exit 1; fi
-          if grep -rnE "trust_remote_code\s*=\s*True" --include=*.py sthiti imprint scripts; then exit 1; fi
+              --include=*.py sthiti studies tests docs; then exit 1; fi
+          if grep -rnE "torch\.load\(" --include=*.py sthiti studies tests docs | grep -v "weights_only=True"; then exit 1; fi
+          if grep -rnE "trust_remote_code\s*=\s*True" --include=*.py sthiti studies; then exit 1; fi
 
   deps:
     name: dependency CVEs

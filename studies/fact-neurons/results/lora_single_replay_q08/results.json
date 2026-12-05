@@ -1,0 +1,43 @@
+{
+ "args": {
+  "batches": 1000,
+  "per": 1,
+  "epochs": 10,
+  "bs": 16,
+  "replay": 4,
+  "wiki_every": 500,
+  "lr": 0.0002,
+  "phrasings": false,
+  "eval_every": 100
+ },
+ "batches": [
+  {
+   "batch": 100,
+   "facts_seen": 100,
+   "new_test": 0.84,
+   "new_taught": 0.64,
+   "all_earlier_test": null,
+   "known_kept": [
+    0.2695,
+    0.2768
+   ],
+   "train_s_per_fact": 1.305
+  },
+  {
+   "batch": 200,
+   "facts_seen": 200,
+   "new_test": 0.22,
+   "new_taught": 0.2,
+   "all_earlier_test": 0.15,
+   "known_kept": [
+    0.0977,
+    0.0446
+   ],
+   "train_s_per_fact": 1.176
+  }
+ ],
+ "base_general": {
+  "wikitext_ppl": 28.8926,
+  "mmlu": 0.4775
+ }
+}

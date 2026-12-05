@@ -1,0 +1,147 @@
+{
+ "args": {
+  "batches": 1000,
+  "per": 1,
+  "epochs": 10,
+  "bs": 16,
+  "replay": 0,
+  "wiki_every": 500,
+  "lr": 2e-05,
+  "phrasings": true,
+  "eval_every": 100
+ },
+ "batches": [
+  {
+   "batch": 100,
+   "facts_seen": 100,
+   "new_test": 0.1,
+   "new_taught": 0.09,
+   "all_earlier_test": null,
+   "known_kept": [
+    0.2852,
+    0.3929
+   ],
+   "train_s_per_fact": 1.119
+  },
+  {
+   "batch": 200,
+   "facts_seen": 200,
+   "new_test": 0.11,
+   "new_taught": 0.11,
+   "all_earlier_test": 0.03,
+   "known_kept": [
+    0.1758,
+    0.0804
+   ],
+   "train_s_per_fact": 1.031
+  },
+  {
+   "batch": 300,
+   "facts_seen": 300,
+   "new_test": 0.16,
+   "new_taught": 0.14,
+   "all_earlier_test": 0.09,
+   "known_kept": [
+    0.2227,
+    0.2589
+   ],
+   "train_s_per_fact": 0.995
+  },
+  {
+   "batch": 400,
+   "facts_seen": 400,
+   "new_test": 0.1,
+   "new_taught": 0.13,
+   "all_earlier_test": 0.0833,
+   "known_kept": [
+    0.3477,
+    0.2857
+   ],
+   "train_s_per_fact": 0.997
+  },
+  {
+   "batch": 500,
+   "facts_seen": 500,
+   "new_test": 0.09,
+   "new_taught": 0.1,
+   "all_earlier_test": 0.08,
+   "known_kept": [
+    0.1641,
+    0.2768
+   ],
+   "train_s_per_fact": 0.97,
+   "general": {
+    "wikitext_ppl": 34.899,
+    "mmlu": 0.415
+   }
+  },
+  {
+   "batch": 600,
+   "facts_seen": 600,
+   "new_test": 0.05,
+   "new_taught": 0.07,
+   "all_earlier_test": 0.03,
+   "known_kept": [
+    0.0664,
+    0.1786
+   ],
+   "train_s_per_fact": 0.995
+  },
+  {
+   "batch": 700,
+   "facts_seen": 700,
+   "new_test": 0.09,
+   "new_taught": 0.1,
+   "all_earlier_test": 0.0567,
+   "known_kept": [
+    0.207,
+    0.2054
+   ],
+   "train_s_per_fact": 0.978
+  },
+  {
+   "batch": 800,
+   "facts_seen": 800,
+   "new_test": 0.09,
+   "new_taught": 0.11,
+   "all_earlier_test": 0.0714,
+   "known_kept": [
+    0.1289,
+    0.0982
+   ],
+   "train_s_per_fact": 0.993
+  },
+  {
+   "batch": 900,
+   "facts_seen": 900,
+   "new_test": 0.09,
+   "new_taught": 0.12,
+   "all_earlier_test": 0.0425,
+   "known_kept": [
+    0.3359,
+    0.1875
+   ],
+   "train_s_per_fact": 0.963
+  },
+  {
+   "batch": 1000,
+   "facts_seen": 1000,
+   "new_test": 0.08,
+   "new_taught": 0.09,
+   "all_earlier_test": 0.0567,
+   "known_kept": [
+    0.2969,
+    0.2411
+   ],
+   "train_s_per_fact": 0.985,
+   "general": {
+    "wikitext_ppl": 39.2688,
+    "mmlu": 0.2775
+   }
+  }
+ ],
+ "base_general": {
+  "wikitext_ppl": 28.8926,
+  "mmlu": 0.4775
+ }
+}

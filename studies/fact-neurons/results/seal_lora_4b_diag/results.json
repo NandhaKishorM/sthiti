@@ -1,0 +1,447 @@
+{
+ "args": {
+  "method": "lora",
+  "layer": 6,
+  "batches": 7,
+  "per": 50,
+  "steps": 20,
+  "lr_rel": 0.1,
+  "cap_rel": 2.5,
+  "epochs": 10,
+  "wiki_every": 100
+ },
+ "model": "Qwen/Qwen3.5-4B",
+ "batches": [
+  {
+   "batch": 1,
+   "sentences": 50,
+   "learnable": 50,
+   "new_test": 0.92,
+   "all_earlier_test": null,
+   "known_kept": [
+    0.4745,
+    0.8121
+   ],
+   "disabled": 0,
+   "quiz_s_per_sentence": 0.447,
+   "learn_s_per_sentence": 0.774,
+   "quiz_diag": {
+    "questions_written": 252,
+    "naming_subject": 239,
+    "passed_self_check": 234,
+    "raw_examples": [
+     {
+      "sentence": "Higher Education was written by Charles Sheffield.",
+      "quiz_output": "Who wrote Higher Education? | Charles Sheffield | Higher Education\nWhat is the author of Higher Education? | Charles Sheffield | Higher Education\nWhich person wrote Higher Education? | Charles Sheffield | Higher Education\nWho is the author of the book Higher Education? | Charles Sheffield | Higher Education\nWhat book was written by Charles Sheffield? | Higher Education | Higher Education\n"
+     },
+     {
+      "sentence": "The capital of Georgia is Tbilisi.",
+      "quiz_output": "What is the capital of Georgia? | Tbilisi | Georgia\nWhere is the capital of Georgia located? | Tbilisi | Georgia\nWhich city serves as the capital of Georgia? | Tbilisi | Georgia\nIn which city is Georgia's capital situated? | Tbilisi | Georgia\nWhat city is the capital of Georgia? | Tbilisi | Georgia\n"
+     },
+     {
+      "sentence": "Højby is the capital of Odsherred Municipality.",
+      "quiz_output": "What is the capital of Odsherred Municipality? | Højby | Odsherred Municipality\nWhich city serves as the capital of Odsherred Municipality? | Højby | Odsherred Municipality\nIn which city is Odsherred Municipality located? | Højby | Odsherred Municipality\nWhat city is the capital of Odsherred Municipality? | Højby | Odsherred Municipality\nWhere is the capital of Odsherred Municipality found? | Højb"
+     }
+    ],
+    "check_examples": [
+     {
+      "question": "Who wrote Higher Education?",
+      "own_answer": "Charles Sheffield",
+      "answer_with_sentence": "Charles Sheffield",
+      "kept": true
+     },
+     {
+      "question": "What is the author of Higher Education?",
+      "own_answer": "Charles Sheffield",
+      "answer_with_sentence": "Charles Sheffield",
+      "kept": true
+     },
+     {
+      "question": "Which person wrote Higher Education?",
+      "own_answer": "Charles Sheffield",
+      "answer_with_sentence": "Charles Sheffield",
+      "kept": true
+     },
+     {
+      "question": "Who is the author of the book Higher Education?",
+      "own_answer": "Charles Sheffield",
+      "answer_with_sentence": "Charles Sheffield",
+      "kept": true
+     },
+     {
+      "question": "What is the capital of Georgia?",
+      "own_answer": "Tbilisi",
+      "answer_with_sentence": "Tbilisi",
+      "kept": true
+     },
+     {
+      "question": "Where is the capital of Georgia located?",
+      "own_answer": "Tbilisi",
+      "answer_with_sentence": "Tbilisi",
+      "kept": true
+     }
+    ]
+   }
+  },
+  {
+   "batch": 2,
+   "sentences": 100,
+   "learnable": 38,
+   "new_test": 0.62,
+   "all_earlier_test": 0.64,
+   "known_kept": [
+    0.4078,
+    0.7584
+   ],
+   "disabled": 0,
+   "quiz_s_per_sentence": 0.441,
+   "learn_s_per_sentence": 0.521,
+   "quiz_diag": {
+    "questions_written": 244,
+    "naming_subject": 223,
+    "passed_self_check": 146,
+    "raw_examples": [
+     {
+      "sentence": "Milan was directed by Mahesh Bhatt.",
+      "quiz_output": "Who directed the film Milan? | Mahesh Bhatt | Milan\nWhich director made the film Milan? | Mahesh Bhatt | Milan\nWhat is the name of the film directed by Mahesh Bhatt? | Milan | Milan\nWho is the director of the movie Milan? | Mahesh Bhatt | Milan\nFor which film did Mahesh Bhatt direct? | Milan | Milan\n"
+     },
+     {
+      "sentence": "The father of Ettore Bugatti is Carlo Bugatti.",
+      "quiz_output": "Who is the father of Ettore Bugatti? | Carlo Bugatti | Ettore Bugatti\nWhat is the father of Ettore Bugatti? | Carlo Bugatti | Ettore Bugatti\nWho is Ettore Bugatti's father? | Carlo Bugatti | Ettore Bugatti\nFrom whom did Ettore Bugatti inherit his family name? | Carlo Bugatti | Ettore Bugatti\nWho is the parent of Ettore Bugatti? | Carlo Bugatti | Ettore Bugatti\n"
+     },
+     {
+      "sentence": "Borgore is a work of dubstep.",
+      "quiz_output": "What is the genre of the work by Gruff Rhys? | Dubstep | Borgore\nWhat type of music is Borgore? | Dubstep | Borgore\nWhich genre does the work Borgore belong to? | Dubstep | Borgore\nWhat is the classification of the work Borgore? | Dubstep | Borgore\nWhat kind of music is the work Borgore? | Dubstep | Borgore\n"
+     }
+    ],
+    "check_examples": [
+     {
+      "question": "Who directed the film Milan?",
+      "own_answer": "Mahesh Bhatt",
+      "answer_with_sentence": "Shakti Prasad",
+      "kept": false
+     },
+     {
+      "question": "Which director made the film Milan?",
+      "own_answer": "Mahesh Bhatt",
+      "answer_with_sentence": "Shakti Prasad",
+      "kept": false
+     },
+     {
+      "question": "Who is the director of the movie Milan?",
+      "own_answer": "Mahesh Bhatt",
+      "answer_with_sentence": "Shakti Prasad",
+      "kept": false
+     },
+     {
+      "question": "Who is the father of Ettore Bugatti?",
+      "own_answer": "Carlo Bugatti",
+      "answer_with_sentence": "Carlo Bugatti",
+      "kept": true
+     },
+     {
+      "question": "What is the father of Ettore Bugatti?",
+      "own_answer": "Carlo Bugatti",
+      "answer_with_sentence": "Carlo Bugatti",
+      "kept": true
+     },
+     {
+      "question": "Who is Ettore Bugatti's father?",
+      "own_answer": "Carlo Bugatti",
+      "answer_with_sentence": "Carlo Bugatti",
+      "kept": true
+     }
+    ]
+   }
+  },
+  {
+   "batch": 3,
+   "sentences": 150,
+   "learnable": 19,
+   "new_test": 0.3,
+   "all_earlier_test": 0.45,
+   "known_kept": [
+    0.302,
+    0.5906
+   ],
+   "disabled": 0,
+   "quiz_s_per_sentence": 0.261,
+   "learn_s_per_sentence": 0.232,
+   "quiz_diag": {
+    "questions_written": 146,
+    "naming_subject": 104,
+    "passed_self_check": 72,
+    "raw_examples": [
+     {
+      "sentence": "William Osler was born in Ontario.",
+      "quiz_output": "Where was William Osler born? | Ontario | William Osler\nIn which province was William Osler born? | Ontario | William Osler\nWhat is the birthplace of William Osler? | Ontario | William Osler\nWhere in Canada was William Osler born? | Ontario | William Osler\nWhich province is William Osler from? | Ontario | William Osler\n"
+     },
+     {
+      "sentence": "If I Had to Do It All Over Again was produced by Claude Lelouch.",
+      "quiz_output": "Who produced the film \"If I Had to Do It All Over Again\"? | Claude Lelouch\nWhat film was produced by a French director? | If I Had to Do It All Over Again\nWho directed the film \"If I Had to Do It All Over Again\"? | Georges Franju\nWhat film was directed by a French director? | If I Had to Do It All Over Again\nWho directed the film \"If I Had to Do It All Over Again\"? | Sacha Gervasi\n"
+     },
+     {
+      "sentence": "The religion of Frank Joseph Dewane is Catholic Church.",
+      "quiz_output": "What is the religion of Frank Joseph Dewane? | Catholic Church | Frank Joseph Dewane\nWhat religion is a Catholic Church? | Catholic Church | Catholic Church\nWhat is the religion of a Catholic Church? | Catholic Church | Catholic Church\nWhat religion is associated with a Catholic Church? | Catholic Church | Catholic Church\nWhat religion is the Catholic Church? | Catholic Church | Catholic Church\n"
+     }
+    ],
+    "check_examples": [
+     {
+      "question": "Where was William Osler born?",
+      "own_answer": "Ontario",
+      "answer_with_sentence": "Theresa",
+      "kept": false
+     },
+     {
+      "question": "In which province was William Osler born?",
+      "own_answer": "Ontario",
+      "answer_with_sentence": "Ontario",
+      "kept": true
+     },
+     {
+      "question": "What is the birthplace of William Osler?",
+      "own_answer": "Ontario",
+      "answer_with_sentence": "Theresa",
+      "kept": false
+     },
+     {
+      "question": "Where in Canada was William Osler born?",
+      "own_answer": "Ontario",
+      "answer_with_sentence": "Theresa",
+      "kept": false
+     },
+     {
+      "question": "Which province is William Osler from?",
+      "own_answer": "Ontario",
+      "answer_with_sentence": "Ontario",
+      "kept": true
+     },
+     {
+      "question": "What is the religion of Frank Joseph Dewane?",
+      "own_answer": "Catholic Church",
+      "answer_with_sentence": "Catholic Church",
+      "kept": true
+     }
+    ]
+   }
+  },
+  {
+   "batch": 4,
+   "sentences": 200,
+   "learnable": 15,
+   "new_test": 0.18,
+   "all_earlier_test": 0.3733,
+   "known_kept": [
+    0.3608,
+    0.6107
+   ],
+   "disabled": 0,
+   "quiz_s_per_sentence": 0.266,
+   "learn_s_per_sentence": 0.159,
+   "quiz_diag": {
+    "questions_written": 110,
+    "naming_subject": 87,
+    "passed_self_check": 47,
+    "raw_examples": [
+     {
+      "sentence": "Night was written by William Blake.",
+      "quiz_output": "Who wrote the poem \"The Tyger\"? | William Blake\nWho wrote the poem \"The Lamb\"? | William Blake\nWho is a poet known for his work \"The Tyger\"? | William Blake\nWho is a painter known for his work \"The Tyger\"? | William Blake\nWhat is the name of the composer of the pop music \"The Sun Ain't Gonna Shine Again\"? | French Hip Hop\n"
+     },
+     {
+      "sentence": "The capital of Prentiss County is Booneville.",
+      "quiz_output": "What is the capital of Prentiss County? | Booneville | Prentiss County\nWhere is the capital of Prentiss County? | Booneville | Prentiss County\nWhich city is the capital of Prentiss County? | Booneville | Prentiss County\nWhat is the name of the capital of Prentiss County? | Booneville | Prentiss County\nIn which city is the capital of Prentiss County? | Booneville | Prentiss County\n"
+     },
+     {
+      "sentence": "Saga is the capital of Saga Prefecture.",
+      "quiz_output": "What is the capital of Saga Prefecture? | Saga | Saga Prefecture\nWhich city is the capital of Saga Prefecture? | Saga | Saga Prefecture\nWhere is the capital of Saga Prefecture located? | Saga | Saga Prefecture\nWhat is the capital city of Saga Prefecture? | Saga | Saga Prefecture\nWhat is the capital of the Japanese prefecture of Saga? | Saga | Saga Prefecture\n"
+     }
+    ],
+    "check_examples": [
+     {
+      "question": "What is the capital of Prentiss County?",
+      "own_answer": "Booneville",
+      "answer_with_sentence": "Booneville",
+      "kept": true
+     },
+     {
+      "question": "Where is the capital of Prentiss County?",
+      "own_answer": "Booneville",
+      "answer_with_sentence": "Booneville",
+      "kept": true
+     },
+     {
+      "question": "Which city is the capital of Prentiss County?",
+      "own_answer": "Booneville",
+      "answer_with_sentence": "Booneville",
+      "kept": true
+     },
+     {
+      "question": "What is the name of the capital of Prentiss County?",
+      "own_answer": "Booneville",
+      "answer_with_sentence": "Booneville",
+      "kept": true
+     },
+     {
+      "question": "In which city is the capital of Prentiss County?",
+      "own_answer": "Booneville",
+      "answer_with_sentence": "Booneville",
+      "kept": true
+     },
+     {
+      "question": "What is the capital of Saga Prefecture?",
+      "own_answer": "Saga",
+      "answer_with_sentence": "Saga",
+      "kept": true
+     }
+    ]
+   }
+  },
+  {
+   "batch": 5,
+   "sentences": 250,
+   "learnable": 14,
+   "new_test": 0.22,
+   "all_earlier_test": 0.23,
+   "known_kept": [
+    0.2314,
+    0.5705
+   ],
+   "disabled": 0,
+   "quiz_s_per_sentence": 0.295,
+   "learn_s_per_sentence": 0.198,
+   "quiz_diag": {
+    "questions_written": 130,
+    "naming_subject": 119,
+    "passed_self_check": 56,
+    "raw_examples": [
+     {
+      "sentence": "Hum Ek Hain was directed by Syed Noor.",
+      "quiz_output": "Who directed the film Hum Ek Hain? | Syed Noor\nWhat film was directed by Syed Noor? | Hum Ek Hain\nWho is the director of Hum Ek Hain? | Syed Noor\nWhich film was directed by Syed Noor? | Hum Ek Hain\nWho directed the film Hum Ek Hain? | Syed Noor\n"
+     },
+     {
+      "sentence": "The father of Eleanor Beaufort is Edmund Beaufort, 2nd Duke of Somerset.",
+      "quiz_output": "Who is the father of Eleanor Beaufort? | Edmund Beaufort, 2nd Duke of Somerset\nWho is the father of the person mentioned in the text? | Eleanor Beaufort\nWho is the father of a notable historical figure? | Edmund Beaufort, 2nd Duke of Somerset\nWho is the father of a person with the surname Beaufort? | Edmund Beaufort, 2nd Duke of Somerset\nWho is the father of a person who was a duchess? | Edmund Be"
+     },
+     {
+      "sentence": "Culture is a work of roots reggae.",
+      "quiz_output": "What kind of music is \"Culture\"? | Pop music | Pop music\nWhat genre of music is \"Culture\"? | Pop music | Pop music\nWhat type of music is \"Culture\"? | Pop music | Pop music\nWhat is the genre of \"Culture\"? | Pop music | Pop music\nWhat kind of music is \"Culture\"? | Pop music | Pop music\n"
+     }
+    ],
+    "check_examples": [
+     {
+      "question": "Where was Heiko Balz born?",
+      "own_answer": "Burg",
+      "answer_with_sentence": "Germany",
+      "kept": false
+     },
+     {
+      "question": "In which city was Heiko Balz born?",
+      "own_answer": "Burg",
+      "answer_with_sentence": "Douala",
+      "kept": false
+     },
+     {
+      "question": "What is the birthplace of Heiko Balz?",
+      "own_answer": "Burg",
+      "answer_with_sentence": "Germany",
+      "kept": false
+     },
+     {
+      "question": "Where was Heiko Balz born?",
+      "own_answer": "Burg",
+      "answer_with_sentence": "Germany",
+      "kept": false
+     },
+     {
+      "question": "Which city is Heiko Balz from?",
+      "own_answer": "Burg",
+      "answer_with_sentence": "Douala",
+      "kept": false
+     },
+     {
+      "question": "What is the religion of Paolo Sardi?",
+      "own_answer": "Catholic Church",
+      "answer_with_sentence": "Catholic Church",
+      "kept": true
+     }
+    ]
+   }
+  },
+  {
+   "batch": 6,
+   "sentences": 300,
+   "learnable": 0,
+   "new_test": 0.06,
+   "all_earlier_test": 0.228,
+   "known_kept": [
+    0.2314,
+    0.5705
+   ],
+   "disabled": 0,
+   "quiz_s_per_sentence": 0.344,
+   "learn_s_per_sentence": 0.0,
+   "quiz_diag": {
+    "questions_written": 0,
+    "naming_subject": 0,
+    "passed_self_check": 0,
+    "raw_examples": [
+     {
+      "sentence": "Mark Holzemer was born in Littleton.",
+      "quiz_output": "war film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\n"
+     },
+     {
+      "sentence": "The Horror of Frankenstein was produced by Jimmy Sangster.",
+      "quiz_output": "war film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\n"
+     },
+     {
+      "sentence": "The religion of Grand Duchy of Finland is Evangelical Lutheran Church of Finland.",
+      "quiz_output": "Diving\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "check_examples": []
+   }
+  },
+  {
+   "batch": 7,
+   "sentences": 350,
+   "learnable": 0,
+   "new_test": 0.0,
+   "all_earlier_test": 0.2,
+   "known_kept": [
+    0.2314,
+    0.5705
+   ],
+   "disabled": 0,
+   "quiz_s_per_sentence": 0.367,
+   "learn_s_per_sentence": 0.0,
+   "general": {
+    "wikitext_ppl": 18.2335,
+    "mmlu": 0.685
+   },
+   "quiz_diag": {
+    "questions_written": 0,
+    "naming_subject": 0,
+    "passed_self_check": 0,
+    "raw_examples": [
+     {
+      "sentence": "Cathy's Key was written by Sean Stewart.",
+      "quiz_output": "Diving\nC\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\nwar film\n"
+     },
+     {
+      "sentence": "The capital of Plaza is Guarenas.",
+      "quiz_output": "Guarenas\n\n\n<think>\n\n<think>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+     },
+     {
+      "sentence": "Port Washington is the capital of Ozaukee County.",
+      "quiz_output": "war\n<think>\nPa\n\n<think>\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\nwar\n\n"
+     }
+    ],
+    "check_examples": []
+   }
+  }
+ ],
+ "base_general": {
+  "wikitext_ppl": 16.0849,
+  "mmlu": 0.7075
+ }
+}

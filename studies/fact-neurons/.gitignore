@@ -1,0 +1,4 @@
+# Rerun outputs: merged checkpoints (several GB each), logs and caches.
+runs/
+logs/
+work/

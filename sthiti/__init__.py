@@ -1,12 +1,17 @@
-"""Sthiti: a frozen language model keeps learning from checked results, with no gradient descent.
+"""Sthiti: a language model that keeps learning, one fact at a time, by writing each new fact into two new neurons.
 
-`Probe` (closed-form linear probes over hidden states), `OptionJudge` (options judged right or wrong, correcting the
-model's answer), `Lessons` and `lever` (writing what was learned into the model's forward pass), and `sthiti.run`
-(the round-by-round loop with its check).
+    from sthiti import Sthiti
+
+    s = Sthiti("Qwen/Qwen3.5-0.8B")
+    s.learn("Where was Lotte Tarraen born?", "Vienna", subject="Lotte Tarraen")   # with an answer key
+    s.read("Mirela Okafor wrote the novel Salt Roads.")                          # without one
+    s.ask("Who wrote Salt Roads?")
+    s.save("memory.sthiti")
 """
 
-from .judge import OptionJudge, sign_test
-from .probe import Probe
+from .core import Learned, Sthiti
+from .memory import Bank, Calibration, Memory
 
-__all__ = ["OptionJudge", "Probe", "sign_test"]
-__version__ = "0.1.0"
+__version__ = "2.0.0"
+
+__all__ = ["Sthiti", "Learned", "Bank", "Calibration", "Memory", "__version__"]

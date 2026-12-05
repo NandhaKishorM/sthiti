@@ -1,0 +1,160 @@
+{
+ "args": {
+  "layer": 6,
+  "n": 200,
+  "steps": 20,
+  "lr_rel": 0.1,
+  "cap_rel": 2.5
+ },
+ "model": "Qwen/Qwen3.5-4B",
+ "quiz": {
+  "sentences": 200,
+  "questions_written": 1005,
+  "questions_naming_their_subject": 946,
+  "questions_kept_after_self_check": 934,
+  "facts_learnable": 200,
+  "extracted_answer_is_the_true_one": 0.91,
+  "seconds": 38.0,
+  "examples": [
+   {
+    "text": "Higher Education was written by Charles Sheffield.",
+    "quiz": "Who wrote Higher Education? | Charles Sheffield | Higher Education\nWhat is the author of Higher Education? | Charles Sheffield | Higher Education\nWhich person wrote Higher Education? | Charles Sheffield | Higher Education\nWho is the author of the book Higher Education? | Charles Sheffield | Higher Education\nWhat book was written by Charles Sheffield? | Higher Education | Higher Education\n",
+    "kept": [
+     {
+      "question": "Who wrote Higher Education?",
+      "answer": "Charles Sheffield",
+      "name": "Higher Education"
+     },
+     {
+      "question": "What is the author of Higher Education?",
+      "answer": "Charles Sheffield",
+      "name": "Higher Education"
+     },
+     {
+      "question": "Which person wrote Higher Education?",
+      "answer": "Charles Sheffield",
+      "name": "Higher Education"
+     },
+     {
+      "question": "Who is the author of the book Higher Education?",
+      "answer": "Charles Sheffield",
+      "name": "Higher Education"
+     }
+    ]
+   },
+   {
+    "text": "The capital of Georgia is Tbilisi.",
+    "quiz": "What is the capital of Georgia? | Tbilisi | Georgia\nWhere is the capital of Georgia located? | Tbilisi | Georgia\nWhich city serves as the capital of Georgia? | Tbilisi | Georgia\nIn which city is Georgia's capital situated? | Tbilisi | Georgia\nWhat city is the capital of Georgia? | Tbilisi | Georgia\n",
+    "kept": [
+     {
+      "question": "What is the capital of Georgia?",
+      "answer": "Tbilisi",
+      "name": "Georgia"
+     },
+     {
+      "question": "Where is the capital of Georgia located?",
+      "answer": "Tbilisi",
+      "name": "Georgia"
+     },
+     {
+      "question": "Which city serves as the capital of Georgia?",
+      "answer": "Tbilisi",
+      "name": "Georgia"
+     },
+     {
+      "question": "In which city is Georgia's capital situated?",
+      "answer": "Tbilisi",
+      "name": "Georgia"
+     },
+     {
+      "question": "What city is the capital of Georgia?",
+      "answer": "Tbilisi",
+      "name": "Georgia"
+     }
+    ]
+   },
+   {
+    "text": "Højby is the capital of Odsherred Municipality.",
+    "quiz": "What is the capital of Odsherred Municipality? | Højby | Odsherred Municipality\nWhich city serves as the capital of Odsherred Municipality? | Højby | Odsherred Municipality\nIn which city is Odsherred Municipality located? | Højby | Odsherred Municipality\nWhat city is the capital of Odsherred Municipality? | Højby | Odsherred Municipality\nWhere is the capital of Odsherred Municipality found? | Højb",
+    "kept": [
+     {
+      "question": "What is the capital of Odsherred Municipality?",
+      "answer": "Højby",
+      "name": "Odsherred Municipality"
+     },
+     {
+      "question": "Which city serves as the capital of Odsherred Municipality?",
+      "answer": "Højby",
+      "name": "Odsherred Municipality"
+     },
+     {
+      "question": "In which city is Odsherred Municipality located?",
+      "answer": "Højby",
+      "name": "Odsherred Municipality"
+     },
+     {
+      "question": "What city is the capital of Odsherred Municipality?",
+      "answer": "Højby",
+      "name": "Odsherred Municipality"
+     },
+     {
+      "question": "Where is the capital of Odsherred Municipality found?",
+      "answer": "Højby",
+      "name": "Odsherred Municipality"
+     }
+    ]
+   },
+   {
+    "text": "Party was composed by Kanye West.",
+    "quiz": "Who composed the party? | Kanye West | The party\nWhat is the name of the person who composed the party? | Kanye West | The party\nWhich artist composed the party? | Kanye West | The party\nWho made up the party? | Kanye West | The party\nWhat did Kanye West compose? | The party | The party\n",
+    "kept": [
+     {
+      "question": "Who composed the party?",
+      "answer": "Kanye West",
+      "name": "The party"
+     },
+     {
+      "question": "What is the name of the person who composed the party?",
+      "answer": "Kanye West",
+      "name": "The party"
+     },
+     {
+      "question": "Which artist composed the party?",
+      "answer": "Kanye West",
+      "name": "The party"
+     },
+     {
+      "question": "Who made up the party?",
+      "answer": "Kanye West",
+      "name": "The party"
+     }
+    ]
+   }
+  ]
+ },
+ "write": {
+  "constant_direction_snr": 72.2,
+  "separable_facts": 0.995,
+  "seconds": 138.7,
+  "facts": 200
+ },
+ "test": {
+  "all_facts_test_wording": [
+   0.7,
+   0.045
+  ],
+  "learnable_facts_test_wording": [
+   0.7,
+   0.045
+  ],
+  "known_kept": [
+   0.9843,
+   1.0
+  ],
+  "general": {
+   "wikitext_ppl": 16.0827,
+   "mmlu": 0.71
+  }
+ },
+ "seconds": 213.2
+}

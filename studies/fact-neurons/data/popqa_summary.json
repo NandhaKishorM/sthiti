@@ -1,0 +1,140 @@
+{
+ "rows": 14230,
+ "known": 2463,
+ "new_facts": 1000,
+ "new_by_relation": {
+  "occupation": 67,
+  "place of birth": 66,
+  "genre": 67,
+  "father": 67,
+  "country": 67,
+  "producer": 66,
+  "director": 67,
+  "capital of": 67,
+  "screenwriter": 66,
+  "composer": 67,
+  "religion": 66,
+  "sport": 66,
+  "author": 67,
+  "mother": 67,
+  "capital": 67
+ },
+ "kept_pool": {
+  "same_rel_check": 356,
+  "same_rel_test": 344,
+  "other_rel_check": 240,
+  "other_rel_test": 240
+ },
+ "by_relation": {
+  "occupation": {
+   "known": 160,
+   "unknown": 372
+  },
+  "place of birth": {
+   "known": 81,
+   "unknown": 503
+  },
+  "genre": {
+   "known": 164,
+   "unknown": 1455
+  },
+  "father": {
+   "known": 111,
+   "unknown": 459
+  },
+  "country": {
+   "known": 563,
+   "unknown": 275
+  },
+  "producer": {
+   "known": 41,
+   "unknown": 1479
+  },
+  "director": {
+   "known": 89,
+   "unknown": 1910
+  },
+  "capital of": {
+   "known": 159,
+   "unknown": 204
+  },
+  "screenwriter": {
+   "known": 69,
+   "unknown": 1929
+  },
+  "composer": {
+   "known": 63,
+   "unknown": 915
+  },
+  "religion": {
+   "known": 66,
+   "unknown": 272
+  },
+  "sport": {
+   "known": 303,
+   "unknown": 244
+  },
+  "author": {
+   "known": 118,
+   "unknown": 1395
+  },
+  "mother": {
+   "known": 21,
+   "unknown": 166
+  },
+  "capital": {
+   "known": 455,
+   "unknown": 189
+  }
+ },
+ "examples": [
+  {
+   "subject": "Higher Education",
+   "question": "Who is the author of Higher Education?",
+   "answer": "Charles Sheffield",
+   "base_answer": "John Taylor Gatto",
+   "check_question": "Who wrote Higher Education?",
+   "test_question": "Higher Education was written by whom?"
+  },
+  {
+   "subject": "Georgia",
+   "question": "What is the capital of Georgia?",
+   "answer": "Tbilisi",
+   "base_answer": "Atlanta",
+   "check_question": "Which city is the capital of Georgia?",
+   "test_question": "The capital of Georgia is which city?"
+  },
+  {
+   "subject": "Højby",
+   "question": "What is Højby the capital of?",
+   "answer": "Odsherred Municipality",
+   "base_answer": "Højby is not the capital of any country, region, or municipality.",
+   "check_question": "Højby is the capital city of what?",
+   "test_question": "Which place has Højby as its capital?"
+  },
+  {
+   "subject": "Party",
+   "question": "Who was the composer of Party?",
+   "answer": "Kanye West",
+   "base_answer": "Bjork",
+   "check_question": "Who composed Party?",
+   "test_question": "Party was composed by whom?"
+  },
+  {
+   "subject": "Pierre",
+   "question": "In what country is Pierre?",
+   "answer": "United States of America",
+   "base_answer": "France",
+   "check_question": "Which country is Pierre located in?",
+   "test_question": "Pierre is in which country?"
+  },
+  {
+   "subject": "Amy",
+   "question": "Who was the director of Amy?",
+   "answer": "Vincent McEveety",
+   "base_answer": "Rob Marshall",
+   "check_question": "Who directed Amy?",
+   "test_question": "Amy was directed by whom?"
+  }
+ ]
+}

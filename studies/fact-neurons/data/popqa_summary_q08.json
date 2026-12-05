@@ -1,0 +1,140 @@
+{
+ "rows": 14230,
+ "known": 1646,
+ "new_facts": 1000,
+ "new_by_relation": {
+  "occupation": 67,
+  "place of birth": 66,
+  "genre": 67,
+  "father": 67,
+  "country": 67,
+  "producer": 66,
+  "director": 67,
+  "capital of": 67,
+  "screenwriter": 66,
+  "composer": 67,
+  "religion": 66,
+  "sport": 66,
+  "author": 67,
+  "mother": 67,
+  "capital": 67
+ },
+ "kept_pool": {
+  "same_rel_check": 337,
+  "same_rel_test": 363,
+  "other_rel_check": 240,
+  "other_rel_test": 240
+ },
+ "by_relation": {
+  "occupation": {
+   "known": 121,
+   "unknown": 411
+  },
+  "place of birth": {
+   "known": 67,
+   "unknown": 517
+  },
+  "genre": {
+   "known": 89,
+   "unknown": 1530
+  },
+  "father": {
+   "known": 38,
+   "unknown": 532
+  },
+  "country": {
+   "known": 501,
+   "unknown": 337
+  },
+  "producer": {
+   "known": 5,
+   "unknown": 1515
+  },
+  "director": {
+   "known": 6,
+   "unknown": 1993
+  },
+  "capital of": {
+   "known": 122,
+   "unknown": 241
+  },
+  "screenwriter": {
+   "known": 11,
+   "unknown": 1987
+  },
+  "composer": {
+   "known": 15,
+   "unknown": 963
+  },
+  "religion": {
+   "known": 39,
+   "unknown": 299
+  },
+  "sport": {
+   "known": 316,
+   "unknown": 231
+  },
+  "author": {
+   "known": 22,
+   "unknown": 1491
+  },
+  "mother": {
+   "known": 6,
+   "unknown": 181
+  },
+  "capital": {
+   "known": 288,
+   "unknown": 356
+  }
+ },
+ "examples": [
+  {
+   "subject": "Shelter",
+   "question": "Who is the author of Shelter?",
+   "answer": "Harlan Coben",
+   "base_answer": "E. L. Doctorow",
+   "check_question": "Who wrote Shelter?",
+   "test_question": "Shelter was written by whom?"
+  },
+  {
+   "subject": "Golden Valley County",
+   "question": "What is the capital of Golden Valley County?",
+   "answer": "Beach",
+   "base_answer": "Salem",
+   "check_question": "Which city is the capital of Golden Valley County?",
+   "test_question": "The capital of Golden Valley County is which city?"
+  },
+  {
+   "subject": "Gregory",
+   "question": "What is Gregory the capital of?",
+   "answer": "Gregory County",
+   "base_answer": "Rome",
+   "check_question": "Gregory is the capital city of what?",
+   "test_question": "Which place has Gregory as its capital?"
+  },
+  {
+   "subject": "Genius",
+   "question": "Who was the composer of Genius?",
+   "answer": "Joshua Sridhar",
+   "base_answer": "John Cage",
+   "check_question": "Who composed Genius?",
+   "test_question": "Genius was composed by whom?"
+  },
+  {
+   "subject": "Barice, Donji Vakuf",
+   "question": "In what country is Barice, Donji Vakuf?",
+   "answer": "Bosnia and Herzegovina",
+   "base_answer": "Serbia",
+   "check_question": "Which country is Barice, Donji Vakuf located in?",
+   "test_question": "Barice, Donji Vakuf is in which country?"
+  },
+  {
+   "subject": "Hustle",
+   "question": "Who was the director of Hustle?",
+   "answer": "Robert Aldrich",
+   "base_answer": "John Hughes",
+   "check_question": "Who directed Hustle?",
+   "test_question": "Hustle was directed by whom?"
+  }
+ ]
+}

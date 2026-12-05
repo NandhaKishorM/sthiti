@@ -38,16 +38,36 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      # The fast tests need no language model and no GPU: CPU torch is enough.
+      # The tests need no language model, no download and no GPU: tiny models on CPU torch.
       - name: Install
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install numpy pytest
+          pip install -e ".[test]"
       - run: python -m pytest -q tests
-      - name: The command-line entry points load
+      - name: The command line loads
         run: |
-          python -m sthiti.run --help > /dev/null
-          python -m sthiti.lever_test --help > /dev/null
+          sthiti --help > /dev/null
+          python -m sthiti --version
+      - name: The first version still passes (studies/lessons)
+        working-directory: studies/lessons
+        run: |
+          pip install numpy
+          python -m pytest -q tests
+          python -m sthiti_v1.run --help > /dev/null
+          python -m sthiti_v1.lever_test --help > /dev/null
+
+  build:
+    name: package builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
 
   figures:
     name: figures match the record
@@ -58,7 +78,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Regenerate the README figures and require no change
+      - name: Regenerate the first version's figures and require no change
         run: |
-          python docs/figures/make_figures.py
-          git diff --exit-code -- docs/figures
+          python studies/lessons/figures/make_figures.py
+          git diff --exit-code -- studies/lessons/figures
