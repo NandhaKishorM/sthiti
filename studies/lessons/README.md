@@ -4,6 +4,12 @@ This is the first version of Sthiti, published on 2 December 2026 and kept here 
 (`sthiti_v1/`), tests, runs and documents. The lessons could only move knowledge the model already half had; the
 current version, at the [repository root](../../README.md), writes new facts into the model's own neurons.
 
+**Reading the preprint?** This is the code behind *Sthiti: Training Beyond Fine-Tuning, with Checked Lessons Inside a
+Frozen Language Model* ([doi:10.20944/preprints202612.0598.v1](https://doi.org/10.20944/preprints202612.0598.v1)).
+The paper's commands `python -m sthiti.run` and `python -m sthiti.lever_test` are `python -m sthiti_v1.run` and
+`python -m sthiti_v1.lever_test` here, run from this folder (see [Using it](#using-it)); the package was renamed when
+the repository root became the v2 package.
+
 **In short.** Sthiti is a training method beyond fine-tuning: it trains a frozen model without changing a single
 weight. The model is given a world of questions with known answers, and the world doubles every round: 384
 new questions, then 768, then 1,536, up to 12,288. Each round, a small learner watches how the model works through
