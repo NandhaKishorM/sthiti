@@ -327,6 +327,13 @@ on questions it had never seen. That version could only move knowledge the model
 runs and documents are in [studies/lessons](studies/lessons/README.md). This version writes new facts into the
 model's own neurons, and learns them with or without an answer key.
 
+That first version is the subject of the preprint *Sthiti: Training Beyond Fine-Tuning, with Checked Lessons Inside a
+Frozen Language Model* (Preprints.org, 7 December 2026,
+[doi:10.20944/preprints202612.0598.v1](https://doi.org/10.20944/preprints202612.0598.v1)). Its Availability section
+gives `python -m sthiti.run` and `python -m sthiti.lever_test`; since this repository became the v2 package, that
+code is `sthiti_v1` in [studies/lessons](studies/lessons/README.md#using-it): run `python -m sthiti_v1.run` and
+`python -m sthiti_v1.lever_test` from that folder.
+
 ## Reproducing the studies
 
 Every study script, the pod launch scripts, the PopQA-derived data and the result files are in
