@@ -183,69 +183,54 @@ So six rows of 13,000 did almost all of the damage. 2.1.1 refuses a subject that
 word, or that appears in more than 5% of the ordinary text read at calibration. Of the stream's 15,999 subjects, that
 refuses exactly these.
 
-### Qwen3.5-0.8B: 10,000-fact 4-way comparison with continual LoRA
+## The stream on Qwen3.5-4B, and a second run on 0.8B
 
-Independent 10,000-fact replication on a dedicated RTX PRO 6000 Blackwell (96 GB, `sthiti 2.1.0`, 20 steps, 57,344
-WikiBigEdit rows screened, 4,790 already known, 291 locality questions; base WikiText PPL 28.89, base MMLU 48.25%),
-compared head-to-head on the exact same `rows.jsonl` and `locality.json` against three continual LoRA baselines
-(`r=16, alpha=32, dropout=0.05, per=50, epochs=10, bs=16`; full per-1K curves in `results/10k_q08/compare_q08_10k.md`):
+5 and 6 December 2026. Riken Shah ran the same stream with 2.1.0 (20 steps) to 10,000 facts on Qwen3.5-4B, and again
+on Qwen3.5-0.8B, on one RTX PRO 6000 Blackwell with the same torch and transformers (pull request #8). The script was a
+version of `run_stream.py` with batching options that is not in this repository; its arguments are in each record's
+`args`, and its times are not comparable with the run above. Of the first 57,344 usable rows, Qwen3.5-4B already
+answered 4,987 and Qwen3.5-0.8B 4,790; the unrelated facts each model knew were 623 and 291.
 
-| method (at 10,000 facts) | taught | rephrased | persona | earlier, taught | unrelated kept | unchanged | WikiText PPL | MMLU | s per fact |
-|---|---|---|---|---|---|---|---|---|---|
-| base `Qwen3.5-0.8B` | | | | | 100.0% | 100.0% | 28.89 | 48.3% | |
-| Sthiti (`2.1.0`, as learned) | 59.2% | 32.5% | 14.7% | 53.9% | 72.2% | 58.4% | **29.13** | 47.5% | 0.86 |
-| Sthiti (after forgetting 5 function words) | 31.1%* | 26.3%* | | 51.4% | **87.6%** | **84.2%** | **29.11** | **48.3%** | 0.86 |
-| LoRA (`lr=2e-4, replay=0`) | 17.4% | 11.4% | 7.3% | 3.0% | 10.0% | 0.0% | 42,644.70 | 22.8% | 0.09 |
-| LoRA (`lr=2e-5, replay=0`) | 39.2% | 22.8% | 9.8% | 14.0% | 37.8% | 0.0% | 46.03 | 33.5% | 0.08 |
-| LoRA (`lr=2e-4, replay=16`) | **93.1%** | **78.0%** | **43.6%** | **89.4%** | 43.6% | 0.0% | 337.39 | 23.8% | 0.08 |
-
-\*Forgetting `['By', 'What', 'Where', 'Who', 'for']` on the saved 10,000-fact checkpoint (record in
-`results/10k_q08/common_words_10k.json`) reproduces the common-word recovery above (unrelated kept 72.2% to 87.6%,
-unchanged 58.4% to 84.2%, MMLU back to 48.25%). Retroactively forgetting `"What"` lowers the 9K-10K window because
-rows learned after `"What"` were fitted on top of its active residual, confirming why refusing common words before
-fitting (2.1.1) is necessary.
-
-Every continual LoRA setting hits a trade-off wall at 10,000 facts: without replay (`lr=2e-4` and `lr=2e-5`) it forgets
-86% to 97% of earlier facts while losing 15 to 26 points of MMLU; with experience replay (`replay=16`) it remembers
-89.4% of earlier facts only by overwriting general capabilities (MMLU 23.8%, WikiText PPL 337.39, unrelated kept 43.6%
-with 0.0% unchanged).
-
-### Qwen3.5-4B: 10,000-fact stream and 4-way comparison with continual LoRA
-
-Same `run_stream.py` setup on `Qwen/Qwen3.5-4B` (57,344 screened, 4,987 already known, 623 locality questions; base
-WikiText PPL 16.08, base MMLU 70.75%; record in `results/10k_q4b/sthiti_results.json` and
-`results/stream_q4b/results.json`):
+The second 0.8B run matches the run above within 3.4 points on every measure at every checkpoint, the drop at 6,000
+facts included. Qwen3.5-4B (record in `results/stream_q4b/results.json`):
 
 | facts | taught | rephrased | persona | earlier, taught | unrelated kept | unchanged | s per fact | added neurons per layer |
 |---|---|---|---|---|---|---|---|---|
-| 1,000 | 70.8% | 50.6% | 25.7% | | 98.6% | 94.4% | 2.43 | 1,952 |
+| 1,000 | 70.8% | 50.7% | 25.7% | | 98.6% | 94.4% | 2.43 | 1,952 |
 | 2,000 | 71.7% | 48.6% | 22.8% | 70.5% | 99.0% | 94.5% | 2.40 | 3,812 |
 | 3,000 | 71.0% | 52.2% | 27.0% | 71.0% | 97.9% | 93.7% | 2.40 | 5,954 |
 | 4,000 | 65.9% | 48.4% | 23.4% | 69.6% | 98.4% | 93.6% | 2.78 | 7,442 |
 | 5,000 | 63.5% | 44.3% | 23.0% | 70.1% | 97.8% | 93.6% | 3.01 | 9,302 |
-| 6,000 | 61.3% | 40.4% | 21.9% | 58.3% | 71.3% | 55.5% | 2.91 | 11,626 |
-| 7,000 | 73.0% | 43.8% | 21.9% | 61.3% | 70.6% | 55.1% | 2.74 | 11,626 |
-| 8,000 | 76.8% | 48.4% | 23.3% | 63.8% | 71.6% | 54.9% | 2.79 | 14,532 |
-| 9,000 | 75.9% | 42.0% | 19.8% | 63.6% | 71.1% | 54.6% | 2.82 | 14,532 |
-| 10,000 | 75.1% | 41.7% | 18.0% | 67.8% | 71.6% | 53.9% | 2.74 | 18,164 |
+| 6,000 * | 61.3% | 40.4% | 21.9% | 58.3% | 71.3% | 55.5% | 2.91 | 11,626 |
+| 7,000 * | 73.0% | 43.8% | 21.9% | 61.3% | 70.6% | 55.1% | 2.74 | 11,626 |
+| 8,000 * | 76.8% | 48.4% | 23.3% | 63.8% | 71.6% | 54.9% | 2.79 | 14,532 |
+| 9,000 * | 75.9% | 42.0% | 19.8% | 63.6% | 71.1% | 54.6% | 2.82 | 14,532 |
+| 10,000 * | 75.1% | 41.7% | 18.0% | 67.8% | 71.6% | 53.9% | 2.74 | 18,164 |
 
-WikiText PPL / MMLU: **16.0767 / 70.75%** at 5,000 facts and **16.1552 / 70.75%** at 10,000 facts (base 16.0789 /
-70.75% — **0.00% MMLU drop**), with only 94 / 7,940 subjects switched off (1.18%, 3.6x fewer collisions than 0.8B).
-Forgetting `"What"` alone on the saved 10,000-fact checkpoint restored unrelated kept from 71.6% to **97.4%**
-(unchanged 53.9% to **92.0%**), WikiText PPL to **16.14**, and MMLU at **70.75%** (forgetting all 5 function words
-`['By', 'What', 'Where', 'Who', 'for']`: 96.6% kept, 91.7% unchanged; record in `results/10k_q4b/common_words_10k.json`).
+WikiText perplexity was 16.08 before learning, 16.08 at 5,000 facts and 16.16 at 10,000; MMLU was 70.75% at all
+three. MMLU here is 400 questions, so a change of a point or two would not show. At 10,000 facts 94 of 7,940
+subjects were switched off, against 338 of 7,988 in the second 0.8B run.
 
-Head-to-head against the same three continual LoRA baselines (`r=16, alpha=32, dropout=0.05, per=50, epochs=10, bs=16`)
-on the exact same `rows.jsonl` and `locality.json` (`results/10k_q4b/compare_q4b_10k.md`):
+\* The 4B model broke where the 0.8B model did, between 5,000 and 6,000 facts, and by 10,000 both runs had learned
+the same five common-word subjects: By, What, Where, Who and for. Forgetting them on each 10,000-fact checkpoint, with
+a version of `check_common_words.py` that also tries "What" alone (records in `results/stream_q4b/common_words.json`
+and `results/stream_q08_rerun/common_words.json`):
 
-| method (at 10,000 facts) | taught | rephrased | persona | earlier, taught | unrelated kept | unchanged | WikiText PPL | MMLU | s per fact |
-|---|---|---|---|---|---|---|---|---|---|
-| base `Qwen3.5-4B` | | | | | 100.0% | 100.0% | 16.08 | 70.8% | |
-| Sthiti (`2.1.0`, as learned) | 75.1% | 41.7% | 18.0% | 67.8% | 71.6% | 53.9% | **16.16** | **70.8%** | 2.74 |
-| Sthiti (after forgetting `"What"`) | 48.1%* | 29.3%* | | 60.5% | **97.4%** | **92.0%** | **16.14** | **70.8%** | 2.74 |
-| LoRA (`lr=2e-4, replay=0`) | 17.0% | 12.9% | 11.2% | 6.6% | 20.5% | 0.0% | 980.39 | 28.2% | 0.26 |
-| LoRA (`lr=2e-5, replay=0`) | 40.5% | 28.5% | 16.2% | 16.7% | 24.1% | 0.0% | 18.04 | 56.5% | 0.20 |
-| LoRA (`lr=2e-4, replay=16`) | **93.9%** | **86.3%** | **59.0%** | **90.9%** | 45.8% | 0.0% | 60.66 | 39.2% | 0.22 |
+| 10,000-fact checkpoint | unrelated kept | unchanged | taught, last 1,000 | earlier, taught |
+|---|---|---|---|---|
+| Qwen3.5-4B, as learned | 71.6% | 53.9% | 75.1% | 67.8% |
+| after forgetting "What" | 97.4% | 92.0% | 48.1% | 60.5% |
+| after forgetting all five | 96.6% | 91.7% | 40.6% | 58.5% |
+| Qwen3.5-0.8B, as learned | 72.2% | 58.4% | 59.2% | 53.3% |
+| after forgetting "What" | 86.3% | 81.4% | 35.3% | 49.2% |
+| after forgetting all five | 87.6% | 84.2% | 31.1% | 51.4% |
+
+On Qwen3.5-4B, "What" alone did almost all of the damage, and forgetting it brought the unrelated facts back to about
+where they were at 5,000 facts (97.4% against 97.8%). On 0.8B they came back to 87.6%, short of the 91.4% this run had
+at 5,000. Forgetting after the fact also cost the facts learned after "What": on 4B the last thousand fell from 75.1%
+to 48.1% in their taught wording. The likely reason is that their values were fitted while the "What" neurons were
+firing on their questions; that is not tested. 2.1.1 refuses these subjects before they are learned, but no 2.1.1 run
+has gone past 1,000 facts, so how much of the break it avoids at this length is not measured.
 
 ## Files
 
@@ -261,8 +246,7 @@ on the exact same `rows.jsonl` and `locality.json` (`results/10k_q4b/compare_q4b
 - `results/stream_q08/results.json`: the WikiBigEdit stream (2.1.0) to 12,000 facts, with the time of every fact;
   `common_words.json`, the forgetting check.
 - `results/stream_211`, `stream_ctx`, `stream_s40off`: the first 1,000 facts of that stream with each 2.1.1 setting.
-- `results/10k_q08/`: 10,000-fact 4-way `Qwen3.5-0.8B` Sthiti vs LoRA comparison (`sthiti`, `lora_2e4`, `lora_2e5`,
-  `lora_replay16`, `compare_q08_10k.md`, `common_words_10k.json`).
-- `results/10k_q4b/`: 10,000-fact 4-way `Qwen3.5-4B` Sthiti vs LoRA comparison (`sthiti`, `lora_2e4`, `lora_2e5`,
-  `lora_replay16`, `compare_q4b_10k.md`, `common_words_10k.json`).
-- `results/stream_q4b/results.json`: completed 10,000-fact `Qwen3.5-4B` WikiBigEdit stream.
+- `results/stream_q4b/results.json`: the stream on Qwen3.5-4B (2.1.0) to 10,000 facts, with the time of every
+  fact; `common_words.json`, the forgetting check on its 10,000-fact checkpoint.
+- `results/stream_q08_rerun/results.json`: the second 0.8B run (2.1.0) to 10,000 facts; `common_words.json`, the
+  same check.
